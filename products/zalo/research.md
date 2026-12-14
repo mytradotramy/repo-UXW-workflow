@@ -5,9 +5,81 @@ Không đọc file này khi viết copy.
 ## Tổng quan
 | Lần | Ngày | Chủ đề | Đề xuất | Đã duyệt | Còn chờ |
 | --- | --- | --- | --- | --- | --- |
+| [4](#lan-4) | 14/12/2026 | Tìm kiếm trò chuyện | R-008 → R-011 | 0 | 4 |
 | [3](#lan-3) | 14/12/2026 | Xóa tin nhắn (chạy thử luồng ảnh) | — | 0 | 0 |
 | [2](#lan-2) | 14/12/2026 | Xóa và thu hồi tin nhắn | R-005 → R-007 | 3 | 0 |
 | [1](#lan-1) | 14/12/2026 | Thêm bạn bè vào nhóm | R-001 → R-004 | 4 | 0 |
+
+## <a id="lan-4"></a>Lần 4 — 14/12/2026 — Tìm kiếm trò chuyện
+
+### Phạm vi
+- Tính năng: `search` (mới thêm vào catalog lần này) → tìm bạn bè, nhóm, tin nhắn
+- Nguồn: Mobbin (iOS); 3 ảnh người dùng (`research-images/lan-4-20261214/`, đã che tên, ảnh đại diện, icon server, nội dung tin nhắn). Chưa dùng web search.
+- Mạnh: Messenger, LINE, WeChat, KakaoTalk. Ngoài danh sách: Discord (ảnh người dùng).
+- Màn đã xem:
+  - Messenger — kết quả theo tab, nhóm người: [1](https://mobbin.com/screens/dcc8a67b-4098-42e2-bad7-1738235e343e), [2](https://mobbin.com/screens/1aa9da89-e485-4cb3-9d87-9bcbb7f11fa5)
+  - LINE — kết quả chung, tìm trong trò chuyện, không có kết quả: [1](https://mobbin.com/screens/5b6f9869-e81e-4111-912c-4c208bd7ffa3), [2](https://mobbin.com/screens/f4757345-bae2-4637-8fe0-b2bccc9565fc), [3](https://mobbin.com/screens/780a37b4-7e05-44ea-8a9b-947adddc2ffb)
+  - WeChat — trước khi gõ, kết quả theo nhóm, tìm tài khoản trên mạng: [1](https://mobbin.com/screens/3877d0b2-bd77-4275-811c-c83ed9b556b6), [2](https://mobbin.com/screens/a958d10e-18ad-4a38-8d09-305ec2b07d22), [3](https://mobbin.com/screens/d64d32ab-fb62-4fc3-8600-ca44d035e452)
+  - KakaoTalk — kết quả chung và tab tin nhắn: [1](https://mobbin.com/screens/1e94bb10-7019-4fbd-924d-d5e889661dc5), [2](https://mobbin.com/screens/29ab1457-ee75-41cb-a1fe-2b8c0be1da3c)
+  - Discord — ô tìm kiếm, kết quả theo tab có số, mở kết quả: `research-images/lan-4-20261214/discord-search-entry-1.png`, `discord-search-results-2.png`, `discord-search-open-3.png`
+
+### Không tìm được
+- Kết quả rỗng: chỉ LINE có trên Mobbin.
+- Tìm theo số điện thoại (người chưa kết bạn), chặn tìm theo số do cài đặt quyền riêng tư. Cần ảnh chụp từ app thật.
+- Chuyển qua lại kết quả khi tìm trong trò chuyện: chỉ LINE (bộ đếm "vị trí / tổng").
+
+### Luật đề xuất
+#### <a id="r-008"></a>R-008 Kết quả chia nhóm theo loại, tên nhóm là danh từ chỉ loại
+- Mô tả: Kết quả tìm kiếm chung chia nhóm theo loại (bạn bè, nhóm, tin nhắn). Tên nhóm là danh từ chỉ loại, 1–2 từ; bản en dùng số nhiều. Nhóm dài thì chỉ hiện vài mục đầu kèm "Xem thêm".
+  - Đúng: "Bạn bè", "Nhóm", "Tin nhắn" … "Xem thêm" / "Friends", "Groups", "Messages" … "See more"
+  - Sai: một danh sách trộn lẫn không tiêu đề; "Kết quả liên quan đến bạn bè của bạn" / "Results related to your friends".
+- Tầng đề xuất: domain (social)
+- lang: all (chưa kiểm chứng với tiếng Việt)
+- Bằng chứng: cả 4 app mạnh chia tab hoặc tiêu đề nhóm theo loại, tên nhóm 1–2 từ dạng danh từ. Messenger, KakaoTalk có "xem thêm" cuối nhóm. Discord cùng mẫu (tiêu đề nhóm là loại kênh, số nhiều), ảnh: `research-images/lan-4-20261214/discord-search-results-2.png`
+- Nguồn: Mobbin — Messenger, LINE, WeChat, KakaoTalk; ảnh người dùng — Discord
+- Độ chắc: cao (4 mạnh)
+- Status: đề xuất
+
+#### <a id="r-009"></a>R-009 Khớp ngoài tên thì nói khớp ở đâu
+- Mô tả: Kết quả hiện ra vì từ khóa khớp ở chỗ khác tên (thành viên trong nhóm, người trong ảnh) thì thêm một dòng phụ nói chỗ khớp, theo mẫu "nhãn ngắn + phần khớp".
+  - Đúng: nhóm "Gia đình" kèm dòng "Có thành viên: Lan" / "Includes: Lan"
+  - Sai: chỉ hiện "Gia đình", người dùng không hiểu vì sao nhóm này hiện ra.
+- Tầng đề xuất: domain (social)
+- lang: all (chưa kiểm chứng với tiếng Việt)
+- Bằng chứng: WeChat ghi dòng phụ "bao gồm: + tên thành viên khớp" dưới nhóm chat. Messenger có dòng "ảnh có: + tên người" khi tìm tên một người.
+- Nguồn: Mobbin — WeChat, Messenger
+- Độ chắc: vừa (2 mạnh)
+- Status: đề xuất
+
+#### <a id="r-010"></a>R-010 Tìm ngoài danh bạ: dòng hành động lặp lại từ khóa
+- Mô tả: Ngoài kết quả trong danh bạ, có một dòng hành động để tìm người chưa kết bạn, theo mẫu "Tìm + loại định danh + từ khóa đang gõ". Không tự tìm ra người lạ khi người dùng chưa bấm.
+  - Đúng: "Tìm số điện thoại 0901 234 567" / "Search phone number 0901 234 567"
+  - Sai: "Tìm thêm" / "Search more" (không nói tìm gì, ở đâu).
+- Tầng đề xuất: domain (social)
+- lang: all (chưa kiểm chứng với tiếng Việt)
+- Bằng chứng: LINE có dòng "tìm theo ID + từ khóa", WeChat có dòng "tìm tài khoản trên mạng: + từ khóa". Cả hai lặp từ khóa và đặt riêng dưới kết quả danh bạ.
+- Nguồn: Mobbin — LINE, WeChat
+- Độ chắc: vừa (2 mạnh)
+- Status: đề xuất
+
+#### <a id="r-011"></a>R-011 Ghi số kết quả cạnh tên nhóm hoặc tab
+- Mô tả: Mỗi nhóm hoặc tab kết quả ghi số kết quả ngay sau tên, để người dùng biết nên mở nhóm nào. Kết quả rất nhiều thì vẫn ghi số thật, không làm tròn mơ hồ.
+  - Đúng: "Tin nhắn (24)" / "Messages (24)"
+  - Sai: "Tin nhắn (nhiều)" / "Messages (lots)"; tab không có số khi các tab khác có.
+- Tầng đề xuất: domain (social)
+- lang: all (chưa kiểm chứng với tiếng Việt)
+- Bằng chứng: LINE ghi số sau tiêu đề nhóm (danh từ + số). Discord ghi số trong ngoặc sau tên tab, ảnh: `research-images/lan-4-20261214/discord-search-results-2.png`
+- Nguồn: Mobbin — LINE; ảnh người dùng — Discord
+- Độ chắc: vừa (1 mạnh + 1 ngoài danh sách)
+- Status: đề xuất
+
+### Ghi chú (một sản phẩm làm, chưa thành luật)
+- Cả 4 app mạnh tô màu phần khớp từ khóa trong kết quả. Là định dạng hiển thị chung, không riêng social; cân nhắc đưa lên `rules/general.md` nếu muốn.
+- LINE: kết quả rỗng gồm một câu báo không có kết quả + 2 gợi ý cách tìm lại. Khớp G-009, không cần luật mới.
+- Ô tìm kiếm ghi chung chung "Tìm kiếm" ở WeChat, Discord (`discord-search-entry-1.png`). G-017 đã nói gợi ý cụ thể thay nhãn chung; không đổi.
+- WeChat: trước khi gõ, hiện các lối tắt tìm theo loại (ngày, ảnh, file, link). Một sản phẩm.
+- Discord: kết quả kênh có dòng phụ thời gian hoạt động tương đối. D-SOC-008 đã có.
+- `discord-search-open-3.png`: màn mở kết quả, không dùng làm bằng chứng (không thấy vị trí khớp được đánh dấu). Giữ để lưu vết.
 
 ## <a id="lan-3"></a>Lần 3 — 14/12/2026 — Xóa tin nhắn (chạy thử luồng ảnh)
 

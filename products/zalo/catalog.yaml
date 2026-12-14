@@ -39,6 +39,12 @@ features:
       phone-input: Nhập số điện thoại
       code-input: Nhập mã xác thực
     actions: [đăng nhập, gửi lại mã]
+  search:
+    name: Tìm kiếm
+    screens:
+      search-global: Tìm kiếm chung (bạn bè, nhóm, tin nhắn)
+      search-in-chat: Tìm trong cuộc trò chuyện
+    actions: [tìm bạn bè, tìm nhóm, tìm tin nhắn, tìm theo số điện thoại]
 
 components:
   - dialog          # hộp thoại xác nhận / cảnh báo
