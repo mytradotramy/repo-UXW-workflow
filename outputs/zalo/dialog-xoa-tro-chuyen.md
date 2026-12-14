@@ -13,7 +13,7 @@ Title: Delete this conversation?
 Body: Messages will be deleted from your account for good. Others can still see them.
 Buttons: Delete | Cancel
 
-Ghi chú: Xóa chỉ ở phía người dùng, người khác vẫn thấy tin nhắn (đã xác nhận).
+Ghi chú: Xóa chỉ ở phía người dùng, người khác vẫn thấy tin nhắn; tin nhắn đã xóa không khôi phục được (đã xác nhận, ghi trong `behavior`).
 
 ## Luật đã áp dụng
 - [G-003](../../rules/general.md#g-003) [locked] Nói rõ hậu quả trước hành động không hoàn tác.
