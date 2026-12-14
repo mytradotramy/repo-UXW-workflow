@@ -1,4 +1,4 @@
-# {Tên} — Research (luật đề xuất, chưa duyệt)
+# MoMo — Research (luật đề xuất, chưa duyệt)
 
 Không đọc file này khi viết copy.
 
