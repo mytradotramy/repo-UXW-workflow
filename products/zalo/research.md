@@ -5,7 +5,7 @@ Không đọc file này khi viết copy.
 ## Tổng quan
 | Lần | Ngày | Chủ đề | Đề xuất | Đã duyệt | Còn chờ |
 | --- | --- | --- | --- | --- | --- |
-| [5](#lan-5) | 14/12/2026 | Đặt tên gợi nhớ cho bạn bè | R-012 → R-013 | 0 | 2 |
+| [5](#lan-5) | 14/12/2026 | Đặt tên gợi nhớ cho bạn bè | R-012 → R-013 | 2 | 0 |
 | [4](#lan-4) | 14/12/2026 | Tìm kiếm trò chuyện | R-008 → R-011 | 4 | 0 |
 
 ## <a id="lan-5"></a>Lần 5 — 14/12/2026 — Đặt tên gợi nhớ cho bạn bè
@@ -32,8 +32,8 @@ Không đọc file này khi viết copy.
 - Bằng chứng: Messenger đặt ngay dưới tiêu đề hộp sửa một câu "tên người kia + sẽ chỉ thấy tên này + trong trò chuyện này" (nói ai thấy, thấy ở đâu). WeChat không nói. Ảnh: `research-images/lan-5-20261214/messenger-nickname-03-edit-dialog.png`
 - Nguồn: ảnh người dùng — Messenger; Mobbin — WeChat (đối chiếu)
 - Độ chắc: thấp (1 mạnh). Lý do thêm: quyền riêng tư (G-004), cùng tinh thần D-SOC-002, D-SOC-003.
-- Cần xác nhận: tên gợi nhớ trên Zalo chỉ người đặt thấy, người kia không được báo?
-- Status: đề xuất
+- Đã xác nhận: tên gợi nhớ trên Zalo chỉ người đặt thấy.
+- Status: đã duyệt → D-SOC-020
 
 #### <a id="r-013"></a>R-013 Chưa đặt tên gợi nhớ thì hiện nhãn hành động
 - Mô tả: Chỗ hiện tên gợi nhớ mà chưa đặt thì hiện nhãn hành động "động từ + tên gợi nhớ", không để trống, không ghi "Chưa có".
@@ -44,10 +44,10 @@ Không đọc file này khi viết copy.
 - Bằng chứng: Messenger để dòng phụ "đặt + biệt danh" dưới tên mỗi người chưa có biệt danh. WeChat để dòng "tên ghi chú" có mũi tên ở hồ sơ bạn bè, bấm vào để đặt. Ảnh: `research-images/lan-5-20261214/messenger-nickname-02-nickname-list.png`
 - Nguồn: ảnh người dùng — Messenger; Mobbin — WeChat
 - Độ chắc: vừa (2 mạnh)
-- Status: đề xuất
+- Status: đã duyệt → D-SOC-021
 
 ### Ghi chú (một sản phẩm làm, chưa thành luật)
-- Thuật ngữ: Messenger gọi là "nickname", WeChat gọi là "tên ghi chú" (remark). Glossary Zalo chưa có mục này; cần chốt "tên gợi nhớ" / en.
+- Thuật ngữ: Messenger gọi là "nickname", WeChat gọi là "tên ghi chú" (remark). Đã chốt trong glossary: "tên gợi nhớ" / "alias".
 - WeChat: nút "Xong" mờ cho tới khi tên thay đổi; ô nhập điền sẵn tên hiện tại, có nút xóa nhanh. Messenger: hộp thoại Hủy / Lưu, ô nhập có nút xóa nhanh. Khớp G-006, G-007.
 - Messenger đặt lối vào "Biệt danh" ngay ở thông tin trò chuyện, cạnh Hồ sơ, Tìm kiếm, Tùy chỉnh (`messenger-nickname-01-chat-info.png`).
 | [3](#lan-3) | 14/12/2026 | Xóa tin nhắn (chạy thử luồng ảnh) | — | 0 | 0 |

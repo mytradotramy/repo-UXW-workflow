@@ -13,6 +13,7 @@ Mỗi khái niệm đúng một từ vi và một từ en. `[?]` = cần xác nh
 | Đưa người vào nhóm | thêm thành viên | add members | mời vào (khi vào ngay), add participants |
 | Người đã kết bạn | bạn bè | friends | liên hệ, contacts (khi nghĩa là bạn bè) |
 | Danh bạ điện thoại | danh bạ | contacts | phonebook |
+| Tên riêng người dùng đặt cho bạn bè, chỉ người đặt thấy | tên gợi nhớ | alias | biệt danh, nickname, remark |
 | Đưa cuộc trò chuyện lên đầu | ghim | pin | đánh dấu |
 | Giấu cuộc trò chuyện bằng mã PIN | ẩn trò chuyện | hide chat [?] | lưu trữ, archive |
 | Tắt thông báo | tắt thông báo | mute | im lặng, silence |

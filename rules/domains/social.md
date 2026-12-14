@@ -4,7 +4,7 @@
 
 Điểm chung của domain: copy luôn liên quan tới **người khác**. Mỗi hành động có thể ảnh hưởng, lộ thông tin, hoặc gửi tín hiệu tới người khác, nên người dùng cần biết rõ ai thấy gì, ai bị ảnh hưởng, ai được báo.
 
-Nguồn: D-SOC-001, 012 đến 019 từ research có dẫn chứng (`products/zalo/research.md`). D-SOC-002 đến 011 từ thông lệ phổ biến của Messenger, WhatsApp, Telegram, LINE, Instagram, Facebook. Chưa research có dẫn chứng từng luật.
+Nguồn: D-SOC-001, 012 đến 021 từ research có dẫn chứng (`products/zalo/research.md`). D-SOC-002 đến 011 từ thông lệ phổ biến của Messenger, WhatsApp, Telegram, LINE, Instagram, Facebook. Chưa research có dẫn chứng từng luật.
 
 ---
 
@@ -156,3 +156,23 @@ Mỗi nhóm hoặc tab kết quả ghi số kết quả ngay sau tên, ghi số 
 - Đúng: "Tin nhắn (24)" / "Messages (24)"
 - Sai: "Tin nhắn (nhiều)" / "Messages (lots)"; tab không có số khi các tab khác có.
 Nguồn: [research.md R-011](../../products/zalo/research.md#r-011) (Zalo, 14/12/2026).
+
+---
+
+## Tên riêng cho bạn bè
+
+Tên người dùng tự đặt cho bạn bè (Zalo: tên gợi nhớ; sản phẩm khác: biệt danh, tên ghi chú). Dùng đúng thuật ngữ trong `glossary.md` của sản phẩm.
+
+### <a id="d-soc-020"></a>D-SOC-020 Nói rõ ai thấy tên riêng
+`lang: all`
+Nơi đặt tên riêng cho bạn bè nói rõ ai thấy tên này và người kia có được báo không, đúng hành vi thật của sản phẩm (G-005). Mở rộng D-SOC-002, D-SOC-003, không ghi đè.
+- Đúng: "Chỉ bạn thấy tên này. Lan không được thông báo." / "Only you can see this name. Lan won't be notified."
+- Sai: chỉ có ô nhập và nút "Lưu" / "Save", không nói người kia có thấy không.
+Nguồn: [research.md R-012](../../products/zalo/research.md#r-012) (Zalo, 15/12/2026).
+
+### <a id="d-soc-021"></a>D-SOC-021 Chưa đặt tên riêng thì hiện nhãn hành động
+`lang: all`
+Chỗ hiện tên riêng mà chưa đặt thì hiện nhãn hành động "động từ + thuật ngữ", không để trống, không ghi "Chưa có".
+- Đúng: "Đặt tên gợi nhớ" / "Set alias"
+- Sai: dòng trống; "Chưa có tên gợi nhớ" / "No alias".
+Nguồn: [research.md R-013](../../products/zalo/research.md#r-013) (Zalo, 15/12/2026).
