@@ -24,3 +24,4 @@ Ghi chú: Xóa chỉ ở phía người dùng, người khác vẫn thấy tin n
 - [G-012](../../rules/general.md#g-012) Viết hoa kiểu câu.
 - [G-013](../../rules/general.md#g-013) Không dấu chấm cuối ở nút, tiêu đề.
 - [G-019](../../rules/general.md#g-019) Ý quan trọng nhất đứng đầu.
+- [D-SOC-001](../../rules/domains/social.md#d-soc-001) Nói rõ phạm vi: chỉ xóa ở phía bạn, người khác vẫn xem được.
