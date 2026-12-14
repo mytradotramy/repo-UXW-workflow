@@ -127,7 +127,7 @@ Lựa chọn của mỗi luật: **Duyệt / Sửa / Loại**. Chọn Sửa thì
 
 **Cách chính — form vẽ được giao diện** (có công cụ hiển thị HTML trong chat):
 - Một form cho cả lần research. Mỗi luật một thẻ, theo thứ tự R-xxx: tên luật, dòng phụ "Độ chắc · nguồn · lang", hai mockup **Đúng / Sai** đặt cạnh nhau (màn của sản phẩm x, copy vi), ngay dưới là 3 nút.
-- 3 nút to (cao ~44px), chia đều chiều ngang, trông rõ là nút. Màu theo nghĩa, **luôn hiện** kể cả khi chưa chọn: Duyệt xanh lá, Sửa vàng, Loại đỏ (viền + chữ màu). Nút đang chọn đổ đặc màu đó, chữ trắng. Màu gán bằng style trực tiếp có `!important`, vì style mặc định của nút trong khung chat sẽ đè màu đặt qua class. Ô nhập của Sửa có placeholder là một ví dụ sửa cụ thể.
+- 3 nút to (cao ~44px), chia đều chiều ngang, trông rõ là nút. Màu theo nghĩa, **luôn hiện** kể cả khi chưa chọn: Duyệt xanh lá, Sửa vàng, Loại đỏ: nền nhạt màu tương ứng + chữ màu, không viền. Nút đang chọn đổ đặc màu đó, chữ trắng. Màu gán bằng style trực tiếp có `!important`, vì style mặc định của nút trong khung chat sẽ đè màu đặt qua class. Ô nhập của Sửa có placeholder là một ví dụ sửa cụ thể.
 - Cuối form nút "Gửi kết quả" to nhất, primary, nền đen chữ trắng, rộng hết form. Bấm thì kiểm tra: còn luật chưa chọn, hoặc chọn Sửa mà ô nhập trống → báo ngay tại form, không gửi. Đủ rồi thì đưa kết quả vào ô chat dạng `Kết quả duyệt Lần {n} — R-xxx: duyệt; R-yyy: sửa — {nội dung}; …` để người dùng bấm gửi.
 
 **Cách dự phòng — form chữ** (không có công cụ hiển thị HTML): mỗi luật một câu hỏi, mỗi lựa chọn có phần xem trước chứa mockup khớp với lựa chọn đó (duyệt: màn đúng + dòng "Sai:"; loại: màn khi không có luật). Cuối mỗi preview ghi link Mobbin hoặc tên ảnh. Mockup vẽ bằng khung chữ (ASCII), ví dụ:
