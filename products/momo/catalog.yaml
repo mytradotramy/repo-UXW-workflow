@@ -39,7 +39,7 @@ features:
     actions: [gửi tin nhắn, chuyển tiền trong trò chuyện, gửi lì xì, xóa trò chuyện]
     # Hành vi đã xác nhận, copy phải nói đúng (write-microcopy không cần hỏi lại).
     behavior:
-      xóa trò chuyện: chỉ xóa tin nhắn ở phía người dùng, người kia vẫn xem được. Giao dịch đã chuyển / nhận vẫn còn trong lịch sử giao dịch.
+      xóa trò chuyện: chỉ xóa tin nhắn ở phía người dùng, người kia vẫn xem được. Giao dịch đã chuyển / nhận vẫn còn trong lịch sử giao dịch. Tin nhắn đã xóa không khôi phục được.
   login:
     name: Đăng nhập
     screens:
