@@ -123,12 +123,12 @@ Mỗi lần research là **một mục riêng**, thêm **lên trên** các lần
 
 **UI mẫu nằm ngay trong form duyệt**, không tách ra trước: người dùng không phải xem ở trên rồi nhớ để duyệt ở dưới.
 
-Lựa chọn của mỗi luật: duyệt giữ `all` / tách luật `vi` riêng / sửa / loại (luật không có cờ chưa kiểm chứng tiếng Việt thì bỏ "tách vi").
+Lựa chọn của mỗi luật: **Duyệt / Sửa / Loại**. Chọn Sửa thì hiện ô nhập nội dung muốn sửa (kể cả đổi `lang`, tách luật `vi`, đổi tầng). Luật có cờ chưa kiểm chứng tiếng Việt thì ghi cờ ở dòng phụ để người dùng thấy trước khi chọn.
 
 **Cách chính — form vẽ được giao diện** (có công cụ hiển thị HTML trong chat):
-- Một form cho cả lần research. Mỗi luật một thẻ, theo thứ tự R-xxx: tên luật, dòng phụ "Độ chắc + nguồn", hai mockup **Đúng / Sai** đặt cạnh nhau (màn của sản phẩm x, copy vi), ngay dưới là các nút lựa chọn.
-- Cuối form một nút "Gửi kết quả": kiểm tra luật nào chưa chọn thì báo ngay tại form, không gửi. Đủ rồi thì đưa kết quả vào ô chat dạng `Kết quả duyệt Lần {n} — R-xxx: {lựa chọn}; …` để người dùng bấm gửi.
-- Có luật chọn "sửa" → hỏi tiếp sửa gì, chỉ cho luật đó.
+- Một form cho cả lần research. Mỗi luật một thẻ, theo thứ tự R-xxx: tên luật, dòng phụ "Độ chắc · nguồn · lang", hai mockup **Đúng / Sai** đặt cạnh nhau (màn của sản phẩm x, copy vi), ngay dưới là 3 nút.
+- 3 nút to, chia đều chiều ngang, trông rõ là nút. Nút đang chọn đổi màu theo nghĩa: Duyệt xanh lá, Sửa vàng, Loại đỏ. Ô nhập của Sửa có placeholder là một ví dụ sửa cụ thể.
+- Cuối form nút "Gửi kết quả" to nhất, primary, nền đen chữ trắng, rộng hết form. Bấm thì kiểm tra: còn luật chưa chọn, hoặc chọn Sửa mà ô nhập trống → báo ngay tại form, không gửi. Đủ rồi thì đưa kết quả vào ô chat dạng `Kết quả duyệt Lần {n} — R-xxx: duyệt; R-yyy: sửa — {nội dung}; …` để người dùng bấm gửi.
 
 **Cách dự phòng — form chữ** (không có công cụ hiển thị HTML): mỗi luật một câu hỏi, mỗi lựa chọn có phần xem trước chứa mockup khớp với lựa chọn đó (duyệt: màn đúng + dòng "Sai:"; loại: màn khi không có luật). Cuối mỗi preview ghi link Mobbin hoặc tên ảnh. Mockup vẽ bằng khung chữ (ASCII), ví dụ:
 
