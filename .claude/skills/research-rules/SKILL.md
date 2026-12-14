@@ -25,9 +25,16 @@ Người dùng paste ảnh thẳng vào chat là đủ, agent tự lưu.
   ```
   products/{x}/research-images/
     lan-{n}-{yyyymmdd}/
-      {app}-{flow}-{k}.png   một bản duy nhất: nguyên khung, cao ≤720px,
-                             đã che dữ liệu cá nhân nếu người dùng muốn, có khung đỏ quanh bằng chứng
+      {app}-{flow}-{nn}-{tên-màn}.png   một bản duy nhất: nguyên khung, cao ≤720px,
+                                       đã che dữ liệu cá nhân nếu người dùng muốn, có khung đỏ quanh bằng chứng
   ```
+
+  Tên ảnh: kebab-case, không dấu, tiếng Anh.
+  - `{app}`: sản phẩm tham chiếu (`instagram`, `discord`).
+  - `{flow}`: flow hoặc tính năng (`delete-message`, `search`).
+  - `{nn}`: số thứ tự màn trong flow, 2 chữ số, theo thứ tự người dùng đi qua (không theo thứ tự paste).
+  - `{tên-màn}`: màn hoặc trạng thái (`menu`, `confirm-sheet`, `results`, `empty`).
+  - Ví dụ: `discord-search-01-entry.png`, `discord-search-02-results.png`.
 
 - Lưu (N ảnh paste gần nhất, theo thứ tự paste):
   `python3 .claude/skills/research-rules/images.py save products/{x}/research-images/lan-{n}-{yyyymmdd} {tên-1} {tên-2} …`
@@ -114,9 +121,30 @@ Mỗi lần research là **một mục riêng**, thêm **lên trên** các lần
 
 ## 7. Duyệt
 
-Trước khi hỏi, cho xem **UI mẫu** mỗi luật: mockup màn của sản phẩm x theo luật (đúng/sai, hoặc các phương án nếu luật có lựa chọn), kèm link màn tham chiếu trên Mobbin. Dùng công cụ vẽ giao diện nếu có, không thì mô tả bằng bảng.
+**UI mẫu nằm ngay trong form duyệt**, không tách ra trước: người dùng không phải xem ở trên rồi nhớ để duyệt ở dưới.
 
-Đưa từng luật cho người dùng: **đã duyệt / sửa / loại**. Luật có cờ chưa kiểm chứng tiếng Việt: hỏi giữ `all`, chỉnh, hay tách thành luật `vi` riêng.
+- Mỗi luật một câu hỏi, các lựa chọn: duyệt / sửa / loại. Luật có cờ chưa kiểm chứng tiếng Việt thì lựa chọn duyệt tách thành: giữ `all` / tách luật `vi` riêng.
+- Form có phần xem trước cho từng lựa chọn → đặt mockup màn của sản phẩm x vào đó, mỗi lựa chọn một mockup khớp với nó:
+  - Duyệt: màn **đúng** theo luật, kèm dòng "Sai:" ngắn để đối chiếu.
+  - Sửa / phương án khác: màn theo phương án đó.
+  - Loại: màn khi không có luật (thường là bản sai).
+  - Cuối mỗi preview: link màn tham chiếu trên Mobbin, hoặc tên ảnh trong `research-images/`.
+- Mockup trong preview vẽ bằng khung chữ (ASCII), dùng copy vi của sản phẩm x, ngắn đủ nhìn trong một khung. Ví dụ:
+
+  ```
+  ┌──────────────────────────┐
+  │ 🔍 lan                   │
+  │ Bạn bè                   │
+  │  ○ Lan Nguyễn            │
+  │ Tin nhắn (24)  Xem thêm  │
+  │  ○ Minh: Mai gặp lan nhé │
+  └──────────────────────────┘
+  Sai: một danh sách trộn, không tiêu đề nhóm.
+  Mobbin: LINE — kết quả chung
+  ```
+
+- Form không có phần xem trước → đặt mockup ngay trong nội dung câu hỏi của luật đó.
+- Mỗi lượt hỏi tối đa số câu form cho phép (thường 4). Nhiều luật hơn thì chia lượt, giữ thứ tự R-xxx.
 
 - Đã duyệt / sửa → chép sang `products/{x}/rules.md` (ID `P-{MÃ}-xxx` kế tiếp) hoặc `rules/domains/{domain}.md` (ID `D-{DOMAIN}-xxx`). Tiêu đề có anchor: `### <a id="p-zalo-003"></a>P-ZALO-003 Tên luật`. Ghi dòng nguồn có link tới luật gốc: `Nguồn: [research.md R-xxx](research.md#r-xxx)` trong `products/{x}/rules.md`, hoặc `Nguồn: [research.md R-xxx](../../products/{x}/research.md#r-xxx)` trong `rules/domains/`.
 - Cập nhật status ngay tại luật trong `research.md`: `đã duyệt → P-ZALO-003`, `sửa → …`, `loại: {lý do}`. Cập nhật cột "Đã duyệt", "Còn chờ" trong bảng Tổng quan.

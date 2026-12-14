@@ -21,7 +21,7 @@ Không đọc file này khi viết copy.
   - LINE — kết quả chung, tìm trong trò chuyện, không có kết quả: [1](https://mobbin.com/screens/5b6f9869-e81e-4111-912c-4c208bd7ffa3), [2](https://mobbin.com/screens/f4757345-bae2-4637-8fe0-b2bccc9565fc), [3](https://mobbin.com/screens/780a37b4-7e05-44ea-8a9b-947adddc2ffb)
   - WeChat — trước khi gõ, kết quả theo nhóm, tìm tài khoản trên mạng: [1](https://mobbin.com/screens/3877d0b2-bd77-4275-811c-c83ed9b556b6), [2](https://mobbin.com/screens/a958d10e-18ad-4a38-8d09-305ec2b07d22), [3](https://mobbin.com/screens/d64d32ab-fb62-4fc3-8600-ca44d035e452)
   - KakaoTalk — kết quả chung và tab tin nhắn: [1](https://mobbin.com/screens/1e94bb10-7019-4fbd-924d-d5e889661dc5), [2](https://mobbin.com/screens/29ab1457-ee75-41cb-a1fe-2b8c0be1da3c)
-  - Discord — ô tìm kiếm, kết quả theo tab có số, mở kết quả: `research-images/lan-4-20261214/discord-search-entry-1.png`, `discord-search-results-2.png`, `discord-search-open-3.png`
+  - Discord — ô tìm kiếm, kết quả theo tab có số, mở kết quả: `research-images/lan-4-20261214/discord-search-01-entry.png`, `discord-search-02-results.png`, `discord-search-03-open-result.png`
 
 ### Không tìm được
 - Kết quả rỗng: chỉ LINE có trên Mobbin.
@@ -35,7 +35,7 @@ Không đọc file này khi viết copy.
   - Sai: một danh sách trộn lẫn không tiêu đề; "Kết quả liên quan đến bạn bè của bạn" / "Results related to your friends".
 - Tầng đề xuất: domain (social)
 - lang: all (chưa kiểm chứng với tiếng Việt)
-- Bằng chứng: cả 4 app mạnh chia tab hoặc tiêu đề nhóm theo loại, tên nhóm 1–2 từ dạng danh từ. Messenger, KakaoTalk có "xem thêm" cuối nhóm. Discord cùng mẫu (tiêu đề nhóm là loại kênh, số nhiều), ảnh: `research-images/lan-4-20261214/discord-search-results-2.png`
+- Bằng chứng: cả 4 app mạnh chia tab hoặc tiêu đề nhóm theo loại, tên nhóm 1–2 từ dạng danh từ. Messenger, KakaoTalk có "xem thêm" cuối nhóm. Discord cùng mẫu (tiêu đề nhóm là loại kênh, số nhiều), ảnh: `research-images/lan-4-20261214/discord-search-02-results.png`
 - Nguồn: Mobbin — Messenger, LINE, WeChat, KakaoTalk; ảnh người dùng — Discord
 - Độ chắc: cao (4 mạnh)
 - Status: đã duyệt → D-SOC-016
@@ -68,7 +68,7 @@ Không đọc file này khi viết copy.
   - Sai: "Tin nhắn (nhiều)" / "Messages (lots)"; tab không có số khi các tab khác có.
 - Tầng đề xuất: domain (social)
 - lang: all (chưa kiểm chứng với tiếng Việt)
-- Bằng chứng: LINE ghi số sau tiêu đề nhóm (danh từ + số). Discord ghi số trong ngoặc sau tên tab, ảnh: `research-images/lan-4-20261214/discord-search-results-2.png`
+- Bằng chứng: LINE ghi số sau tiêu đề nhóm (danh từ + số). Discord ghi số trong ngoặc sau tên tab, ảnh: `research-images/lan-4-20261214/discord-search-02-results.png`
 - Nguồn: Mobbin — LINE; ảnh người dùng — Discord
 - Độ chắc: vừa (1 mạnh + 1 ngoài danh sách)
 - Status: đã duyệt → D-SOC-019
@@ -76,10 +76,10 @@ Không đọc file này khi viết copy.
 ### Ghi chú (một sản phẩm làm, chưa thành luật)
 - Cả 4 app mạnh tô màu phần khớp từ khóa trong kết quả. Là định dạng hiển thị chung, không riêng social; cân nhắc đưa lên `rules/general.md` nếu muốn.
 - LINE: kết quả rỗng gồm một câu báo không có kết quả + 2 gợi ý cách tìm lại. Khớp G-009, không cần luật mới.
-- Ô tìm kiếm ghi chung chung "Tìm kiếm" ở WeChat, Discord (`discord-search-entry-1.png`). G-017 đã nói gợi ý cụ thể thay nhãn chung; không đổi.
+- Ô tìm kiếm ghi chung chung "Tìm kiếm" ở WeChat, Discord (`discord-search-01-entry.png`). G-017 đã nói gợi ý cụ thể thay nhãn chung; không đổi.
 - WeChat: trước khi gõ, hiện các lối tắt tìm theo loại (ngày, ảnh, file, link). Một sản phẩm.
 - Discord: kết quả kênh có dòng phụ thời gian hoạt động tương đối. D-SOC-008 đã có.
-- `discord-search-open-3.png`: màn mở kết quả, không dùng làm bằng chứng (không thấy vị trí khớp được đánh dấu). Giữ để lưu vết.
+- `discord-search-03-open-result.png`: màn mở kết quả, không dùng làm bằng chứng (không thấy vị trí khớp được đánh dấu). Giữ để lưu vết.
 
 ## <a id="lan-3"></a>Lần 3 — 14/12/2026 — Xóa tin nhắn (chạy thử luồng ảnh)
 
@@ -88,8 +88,8 @@ Không đọc file này khi viết copy.
 - Nguồn: 2 ảnh người dùng (`research-images/lan-3-20261214/`, đã che tên, ảnh đại diện, nội dung tin nhắn và bài đăng chia sẻ). Không dùng Mobbin, web theo yêu cầu người dùng (chạy thử luồng lưu ảnh).
 - Mạnh: không. Ngoài danh sách: Instagram.
 - Màn đã xem:
-  - Instagram — menu tin nhắn nhận được: `research-images/lan-3-20261214/instagram-delete-menu-1.png`
-  - Instagram — chọn nhiều tin, nút xóa ở đáy màn: `research-images/lan-3-20261214/instagram-delete-sheet-2.png`
+  - Instagram — menu tin nhắn nhận được: `research-images/lan-3-20261214/instagram-delete-message-01-menu.png`
+  - Instagram — chọn nhiều tin, nút xóa ở đáy màn: `research-images/lan-3-20261214/instagram-delete-message-02-confirm-sheet.png`
 
 ### Không tìm được
 - Không có competitor mạnh nào trong lần này, nên không đủ căn cứ đề xuất luật (cần ≥ 2 sản phẩm, có ít nhất một competitor mạnh).
@@ -114,7 +114,7 @@ Chưa có.
   - WeChat — xác nhận thu hồi, dòng hệ thống sau thu hồi: [1](https://mobbin.com/screens/b7beda2d-17fd-42e0-b7d3-4ce801854660), [2](https://mobbin.com/screens/48abcff2-5416-4edb-9297-8f373cdcb9ac)
   - Telegram — chọn phạm vi xóa: [link](https://mobbin.com/screens/16aecf36-84ad-482e-91d8-f82be420805a)
   - WhatsApp — menu tin nhắn, xóa nhiều tin: [1](https://mobbin.com/screens/1fdae439-54a4-4f89-bbe1-3e758775514e), [2](https://mobbin.com/screens/11ae6c12-5e25-4090-bbcc-b476f73aa3de)
-  - Instagram — menu tin nhắn, nút xóa khi chọn nhiều tin: `research-images/lan-2-20261214/instagram-delete-for-you-menu-2.png`, `research-images/lan-2-20261214/instagram-delete-for-you-sheet-1.png` (chụp 14/12/2026)
+  - Instagram — menu tin nhắn, nút xóa khi chọn nhiều tin: `research-images/lan-2-20261214/instagram-delete-message-01-menu.png`, `research-images/lan-2-20261214/instagram-delete-message-02-confirm-sheet.png` (chụp 14/12/2026)
 
 ### Không tìm được
 - KakaoTalk: chưa tìm (giới hạn lượt Mobbin).
