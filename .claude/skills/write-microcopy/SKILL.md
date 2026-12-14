@@ -83,4 +83,4 @@ Ghi chú: (khác cấu trúc có chủ đích, luật bị phá có lý do, gi�
 - [P-ZALO-001](../../products/zalo/rules.md#p-zalo-001) {tóm tắt}.
 ```
 
-Chỉ ghi các trường component có. Trong chat: hiện copy, đường dẫn file, luật đã áp dụng, và giả định nếu có.
+Chỉ ghi các trường component có. Trong chat chỉ hiện: copy vi + en, link file, ghi chú. Không liệt kê luật, không đếm ký tự (đã có trong file).
