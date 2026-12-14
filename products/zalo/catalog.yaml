@@ -20,6 +20,7 @@ features:
     actions: [gửi tin nhắn, gửi ảnh, gửi file, trả lời, chuyển tiếp]
     behavior:
       mạng yếu: tin nhắn nằm chờ, Zalo tự gửi khi kết nối ổn định, người dùng không cần làm gì.
+      mất mạng: tin nhắn nằm chờ, Zalo tự gửi khi có mạng trở lại, người dùng không cần làm gì.
   calls:
     name: Gọi điện
     screens:
