@@ -1,0 +1,61 @@
+# Zalo — tính năng, màn hình, component, trạng thái.
+# write-microcopy lấy lựa chọn từ đây để hỏi bù.
+
+features:
+  chat-management:
+    name: Quản lý cuộc trò chuyện
+    screens:
+      chat-list: Danh sách cuộc trò chuyện
+      chat-detail: Màn cuộc trò chuyện
+      chat-options: Tùy chọn cuộc trò chuyện
+    actions: [xóa cuộc trò chuyện, thu hồi tin nhắn, xóa tin nhắn, ghim, ẩn trò chuyện, tắt thông báo]
+    # Hành vi đã xác nhận, copy phải nói đúng (write-microcopy không cần hỏi lại).
+    behavior:
+      xóa cuộc trò chuyện: chỉ xóa ở phía người dùng, người khác vẫn xem được.
+      thu hồi tin nhắn: chỉ thu hồi được trong 24 giờ sau khi gửi.
+  messaging:
+    name: Nhắn tin
+    screens:
+      chat-detail: Màn cuộc trò chuyện
+    actions: [gửi tin nhắn, gửi ảnh, gửi file, trả lời, chuyển tiếp]
+  calls:
+    name: Gọi điện
+    screens:
+      call-outgoing: Đang gọi đi
+      call-incoming: Cuộc gọi đến
+      call-in-progress: Đang trong cuộc gọi
+      call-ended: Kết thúc cuộc gọi
+      call-history: Lịch sử cuộc gọi
+    actions: [gọi thoại, gọi video, nhận cuộc gọi, từ chối cuộc gọi, kết thúc cuộc gọi, bật/tắt micro, bật/tắt camera, gọi nhóm, gọi lại]
+  groups:
+    name: Nhóm
+    screens:
+      group-create: Tạo nhóm
+      group-info: Thông tin nhóm
+    actions: [tạo nhóm, thêm thành viên, rời nhóm, giải tán nhóm]
+  login:
+    name: Đăng nhập
+    screens:
+      phone-input: Nhập số điện thoại
+      code-input: Nhập mã xác thực
+    actions: [đăng nhập, gửi lại mã]
+
+components:
+  - dialog          # hộp thoại xác nhận / cảnh báo
+  - bottom-sheet
+  - toast
+  - banner
+  - inline-error
+  - empty-state
+  - button
+  - placeholder
+  - push-notification
+
+states:
+  - default
+  - empty
+  - loading
+  - success
+  - error
+  - offline
+  - confirm         # trước hành động cần xác nhận

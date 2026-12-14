@@ -1,0 +1,48 @@
+# Phiếu thông tin cho một request viết copy.
+# Lựa chọn không liệt kê cứng: lấy từ products/{x}/catalog.yaml (from: ...).
+# Rút từ lần chạy thử đầu tiên: outputs/zalo/xoa-cuoc-tro-chuyen.md
+
+product:
+  required: true
+  from: products/          # tên thư mục sản phẩm
+  ask: Viết cho sản phẩm nào?
+
+feature:
+  required: true
+  from: catalog.features
+  ask: Thuộc tính năng nào?
+
+screen:
+  required: true
+  from: catalog.features.{feature}.screens
+  ask: Xuất hiện ở màn nào?
+
+component:
+  required: true
+  from: catalog.components
+  ask: Là component gì (hộp thoại, toast, empty state…)?
+
+state:
+  required: true
+  from: catalog.states
+  ask: Ở trạng thái nào (xác nhận, lỗi, trống…)?
+
+behavior:
+  # Lỗ hổng lần chạy thử: không file nào nói xóa cuộc trò chuyện có ảnh hưởng người khác không.
+  # Copy phải nói hậu quả (G-003) mà không được đoán (G-005).
+  required_when: state in [confirm, error] or action không hoàn tác được
+  ask: Sau hành động này chuyện gì xảy ra? Hoàn tác được không? Ảnh hưởng ai (chỉ người dùng, người khác, mọi thiết bị)?
+
+audience:
+  # Lỗ hổng: cuộc trò chuyện 1-1 và nhóm có thể cần copy khác nhau.
+  required: false
+  ask: Áp dụng cho trường hợp nào (1-1, nhóm, mọi trường hợp)?
+
+variables:
+  # Lỗ hổng: tiêu đề có thể chứa tên người/nhóm, ảnh hưởng độ dài.
+  required: false
+  ask: Có chèn dữ liệu động không (tên, số lượng, thời gian)? Độ dài tối đa?
+
+context:
+  required: false
+  ask: Bối cảnh thêm (người dùng vừa làm gì, ràng buộc UI, giới hạn ký tự riêng)?

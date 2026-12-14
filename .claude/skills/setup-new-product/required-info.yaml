@@ -1,0 +1,78 @@
+# Phiếu thông tin để onboard một sản phẩm.
+# Chia theo file đích trong products/{x}/. required: true = thiếu thì không viết copy được.
+# write-microcopy dùng phiếu này để kiểm tra sản phẩm đã đủ thông tin chưa.
+
+profile.md:
+  name:
+    required: true
+    ask: Tên sản phẩm?
+  rule_prefix:
+    required: true
+    ask: Mã ngắn cho ID luật (ví dụ ZALO → P-ZALO-001)? Agent đề xuất từ tên.
+  domain:
+    required: true
+    ask: Thuộc domain nào (social, finance, enterprise, e-commerce…)?
+  type:
+    required: true
+    ask: Là loại sản phẩm gì, làm gì cho người dùng (một câu)?
+  persona:
+    required: true
+    ask: Người dùng chính là ai? Mức rành công nghệ? Có nhiều tập người dùng không?
+  values:
+    required: true
+    ask: Sản phẩm coi trọng điều gì nhất (2–4 giá trị)? Khi xung đột thì ưu tiên gì?
+  competitors:
+    required: false
+    # research-rules dùng để chọn sản phẩm tham chiếu. Agent đề xuất trước, người dùng xác nhận.
+    ask: Competitor mạnh (vai trò tương đương, thị phần lớn, cùng persona) và yếu hơn (khác persona, khác thị trường)? Vì sao?
+  direction:
+    required: false
+    ask: Định hướng, mục tiêu dài hạn của sản phẩm?
+  sources:
+    required: false
+    ask: Có tài liệu, link nào mô tả sản phẩm không?
+
+voice.md:
+  personality:
+    required: true
+    ask: Tính cách thương hiệu bằng 3–5 tính từ?
+  formality:
+    required: true
+    ask: Mức thân mật (trang trọng / trung tính / thân mật)?
+  humor:
+    required: true
+    ask: Có đùa, có emoji không? Ở đâu được, ở đâu không?
+  never_say:
+    required: true
+    ask: Điều gì tuyệt đối không nói, không dùng?
+  vi_address:
+    required: true
+    ask: Bản vi gọi người dùng là gì? Sản phẩm tự xưng thế nào? Có dùng từ đệm (nhé, nha, ạ) không?
+  en_address:
+    required: true
+    # Người dùng không nói gì: agent đề xuất từ tính cách chung rồi hỏi xác nhận. Không tự điền im lặng.
+    ask: Bản en sản phẩm tự xưng thế nào ("we" hay tên sản phẩm)? Có dùng dạng rút gọn (can't, you'll) không?
+
+glossary.md:
+  terms:
+    required: true
+    ask: 5–10 khái niệm cốt lõi, mỗi cái một từ vi và một từ en?
+  banned_terms:
+    required: false
+    ask: Từ nào không được dùng (từ đồng nghĩa dễ lẫn, từ của đối thủ)?
+
+rules.md:
+  known_rules:
+    required: false
+    ask: Có luật viết riêng đã biết sẵn không (độ dài, cách viết lỗi, định dạng)? Có thể để trống.
+
+catalog.yaml:
+  features:
+    required: true
+    ask: Các tính năng chính? Mỗi tính năng có những màn và hành động nào?
+  components:
+    required: true
+    ask: Các component có chữ (dialog, toast, empty state…)? Agent đề xuất danh sách chuẩn để người dùng bỏ bớt.
+  states:
+    required: true
+    ask: Các trạng thái màn cần copy (default, empty, error, offline…)? Agent đề xuất danh sách chuẩn.

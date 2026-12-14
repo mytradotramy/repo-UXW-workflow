@@ -1,0 +1,13 @@
+# {Tên} — tính năng, màn hình, component, trạng thái.
+# write-microcopy lấy lựa chọn từ đây để hỏi bù.
+
+features:
+  {feature-id}:
+    name: {Tên tính năng}
+    screens:
+      {screen-id}: {Tên màn}
+    actions: []
+
+components: [dialog, bottom-sheet, toast, banner, inline-error, empty-state, button, placeholder, push-notification]
+
+states: [default, empty, loading, success, error, offline, confirm]

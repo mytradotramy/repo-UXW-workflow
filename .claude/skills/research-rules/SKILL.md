@@ -1,0 +1,101 @@
+---
+name: research-rules
+description: Research các sản phẩm tương tự (Mobbin, ảnh người dùng upload, web) để đề xuất luật UX writing có dẫn chứng cho một sản phẩm, rồi cho người dùng duyệt từng luật. Dùng khi người dùng nói "research luật", "tìm luật từ app tương tự", "duyệt luật đề xuất", hoặc đồng ý research sau setup-new-product.
+---
+
+# research-rules
+
+Biến luật cảm tính thành luật có căn cứ. Đề xuất vào `research.md`, chỉ vào `rules.md` / `rules/domains/` sau khi người dùng duyệt.
+
+Chỉ duyệt luật đã đề xuất trước đó → nhảy thẳng tới bước 7, lấy các lần còn luật chờ từ cột "Còn chờ" trong bảng Tổng quan của `research.md`.
+
+## 1. Nhận ảnh trước
+
+Hỏi ngay từ đầu, kể cả khi ảnh đã đính kèm cùng lệnh: có ảnh chụp màn hình từ sản phẩm tham chiếu không? Mobbin chủ yếu có luồng chính, ảnh người dùng bổ sung các flow chỉ gặp khi dùng thật (lỗi, trường hợp hiếm).
+
+- Nhắc: **che dữ liệu cá nhân trước khi gửi**, vì ảnh sẽ lưu trong repo.
+- Mỗi ảnh hỏi ngắn: của sản phẩm nào, thuộc flow hoặc trạng thái nào.
+- Lưu vào `products/{x}/research-images/` tên `{app}-{flow}-{yyyymmdd}-{n}.png`. Ảnh dán vào chat mà agent không có đường dẫn file → nhờ người dùng kéo file vào thư mục đó hoặc đưa đường dẫn để copy.
+
+## 2. Đọc sản phẩm
+
+Đọc `products/{x}/profile.md` và `catalog.yaml`: domain, tính năng, component cần luật. Đọc `rules/general.md`, `rules/domains/{domain}.md`, `products/{x}/rules.md` để không đề xuất trùng luật đã có.
+
+## 3. Chọn sản phẩm tham chiếu
+
+Lấy từ mục "Competitor" trong `profile.md`: chọn 3–5 sản phẩm, ưu tiên competitor **mạnh**. Competitor **yếu** chỉ để đối chiếu thêm: luật không được dựa riêng vào competitor yếu, và khi đếm "≥ 2 sản phẩm" ở bước 5 phải có ít nhất một competitor mạnh. Profile chưa có mục này → đề xuất danh sách mạnh/yếu kèm lý do, hỏi người dùng có muốn ghi vào profile không.
+
+Người dùng xác nhận danh sách rồi mới research. Mobbin ít app Việt: với app Việt, chọn app quốc tế có vai trò tương đương.
+
+## 4. Thu bằng chứng
+
+Theo từng tính năng trong catalog:
+
+- **Mobbin** (MCP): tìm flow và màn theo chủ đề, ví dụ "{app} delete chat confirmation". Dùng chế độ tìm sâu (lọc theo độ liên quan) nếu tool có, vì tìm nhanh hay trả màn lạc đề. Xem ảnh thật để đọc copy, không suy từ metadata. Ghi link Mobbin của màn để trích nguồn.
+- **Ảnh người dùng** ở bước 1.
+- **Web:** guideline công khai, help center của sản phẩm tham chiếu.
+
+Mobbin chưa kết nối hoặc lỗi → **báo người dùng**, dựa vào ảnh người dùng cung cấp. Không lặng lẽ chuyển sang chỉ web search. Tool Mobbin hiện có xem bằng `/mcp`.
+
+Agent đọc chữ trên ảnh có thể sai: ghi bằng chứng theo **mẫu cấu trúc** ("tiêu đề = động từ + đối tượng + ?, 3 từ"), không chép nguyên văn.
+
+## 5. Rút luật
+
+- Chỉ đề xuất khi **≥ 2 sản phẩm làm giống nhau**, hoặc có lý do rõ (accessibility, pháp lý). Chỉ một sản phẩm làm khác → ghi ở "Ghi chú", không thành luật.
+- Luật phải kiểm tra được đúng/sai. Chỉ mô tả cảm giác → đề xuất sửa `voice.md`, không phải luật.
+- Rút từ tham chiếu tiếng Anh → `lang: all` + cờ **chưa kiểm chứng với tiếng Việt**.
+- Đề xuất tầng: dùng được cho mọi sản phẩm cùng domain → `domain`; chỉ hợp sản phẩm này → `product`.
+
+## 6. Ghi `research.md`
+
+Mỗi lần research là **một mục riêng**, thêm **lên trên** các lần cũ (ngay dưới bảng Tổng quan). Không sửa nội dung các lần cũ, trừ status.
+
+- Mã `R-xxx` đánh **liên tục giữa các lần** (lần trước dừng ở R-004 thì lần này bắt đầu R-005), để `Nguồn: research.md R-xxx` luôn trỏ về một chỗ.
+- Trùng chủ đề lần trước vẫn mở lần mới. Luật mới ghi `Bổ sung R-xxx` hoặc `Thay thế R-xxx`; luật bị thay thế đổi status thành `thay bằng R-yyy`.
+- Thêm một dòng vào bảng Tổng quan, cột "Lần" link tới anchor của lần đó; cập nhật cột "Đã duyệt", "Còn chờ" sau bước 7.
+- Tiêu đề lần research và luật có anchor: `<a id="lan-2"></a>`, `<a id="r-005"></a>`.
+- ponytail: một file cho mọi lần research. Khi vượt ~5 lần hoặc ~500 dòng → báo người dùng, đề xuất tách thành `research/{yyyymmdd}-{chủ-đề}.md`, `research.md` giữ làm index.
+
+```markdown
+## Tổng quan
+| Lần | Ngày | Chủ đề | Đề xuất | Đã duyệt | Còn chờ |
+| --- | --- | --- | --- | --- | --- |
+| [2](#lan-2) | {dd/mm/yyyy} | {tính năng / flow} | R-005 → R-008 | 0 | 4 |
+| [1](#lan-1) | … | … | R-001 → R-004 | 4 | 0 |
+
+## <a id="lan-2"></a>Lần 2 — {dd/mm/yyyy} — {Chủ đề}
+
+### Phạm vi
+- Tính năng: `{feature}` → {hành động}
+- Nguồn: Mobbin ({nền tảng}) | ảnh người dùng ({số ảnh}) | web
+- Mạnh: {…}. Yếu: {…}.
+- Flow đã xem: {app — tên flow: link}
+
+### Không tìm được
+- {flow/trạng thái không có dữ liệu, cần nguồn gì để bổ sung}
+
+### Luật đề xuất
+#### <a id="r-005"></a>R-005 {Đề xuất ngắn}
+- Mô tả: {luật, kèm ví dụ đúng/sai tự viết}
+- Tầng đề xuất: product | domain
+- lang: all (chưa kiểm chứng với tiếng Việt) | vi | en
+- Bằng chứng: {mô tả flow bằng lời mình + mẫu cấu trúc}, ảnh: `research-images/...`
+- Nguồn: Mobbin — {app}, {flow} | web — {link} | ảnh người dùng
+- Độ chắc: cao (≥3 sp) | vừa (2 sp) | thấp (lý do, không có mẫu lặp)
+- Status: đề xuất
+
+### Ghi chú (một sản phẩm làm, chưa thành luật)
+- {…}
+```
+
+**Không chép text trong ảnh hay nguyên văn copy của sản phẩm khác.** Ví dụ đúng/sai do agent tự viết cho sản phẩm x.
+
+## 7. Duyệt
+
+Trước khi hỏi, cho xem **UI mẫu** mỗi luật: mockup màn của sản phẩm x theo luật (đúng/sai, hoặc các phương án nếu luật có lựa chọn), kèm link màn tham chiếu trên Mobbin. Dùng công cụ vẽ giao diện nếu có, không thì mô tả bằng bảng.
+
+Đưa từng luật cho người dùng: **đã duyệt / sửa / loại**. Luật có cờ chưa kiểm chứng tiếng Việt: hỏi giữ `all`, chỉnh, hay tách thành luật `vi` riêng.
+
+- Đã duyệt / sửa → chép sang `products/{x}/rules.md` (ID `P-{MÃ}-xxx` kế tiếp) hoặc `rules/domains/{domain}.md` (ID `D-{DOMAIN}-xxx`). Tiêu đề có anchor: `### <a id="p-zalo-003"></a>P-ZALO-003 Tên luật`. Ghi dòng nguồn có link tới luật gốc: `Nguồn: [research.md R-xxx](research.md#r-xxx)` trong `products/{x}/rules.md`, hoặc `Nguồn: [research.md R-xxx](../../products/{x}/research.md#r-xxx)` trong `rules/domains/`.
+- Cập nhật status ngay tại luật trong `research.md`: `đã duyệt → P-ZALO-003`, `sửa → …`, `loại: {lý do}`. Cập nhật cột "Đã duyệt", "Còn chờ" trong bảng Tổng quan.
+- Luật domain mà domain chưa có file → hỏi tạo file.
