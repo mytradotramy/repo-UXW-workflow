@@ -20,7 +20,7 @@ Không đọc file này khi viết copy.
   - WeChat — xác nhận thu hồi, dòng hệ thống sau thu hồi: [1](https://mobbin.com/screens/b7beda2d-17fd-42e0-b7d3-4ce801854660), [2](https://mobbin.com/screens/48abcff2-5416-4edb-9297-8f373cdcb9ac)
   - Telegram — chọn phạm vi xóa: [link](https://mobbin.com/screens/16aecf36-84ad-482e-91d8-f82be420805a)
   - WhatsApp — menu tin nhắn, xóa nhiều tin: [1](https://mobbin.com/screens/1fdae439-54a4-4f89-bbe1-3e758775514e), [2](https://mobbin.com/screens/11ae6c12-5e25-4090-bbcc-b476f73aa3de)
-  - Instagram — menu tin nhắn, nút xóa khi chọn nhiều tin: `research-images/instagram-delete-for-you-menu-20261214-2.png`, `research-images/instagram-delete-for-you-sheet-20261214-1.png` (chụp 14/12/2026)
+  - Instagram — menu tin nhắn, nút xóa khi chọn nhiều tin: `research-images/lan-2-20261214/instagram-delete-for-you-menu-2.box.png`, `research-images/lan-2-20261214/instagram-delete-for-you-sheet-1.box.png` (chụp 14/12/2026)
 
 ### Không tìm được
 - KakaoTalk: chưa tìm (giới hạn lượt Mobbin).

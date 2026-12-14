@@ -13,9 +13,26 @@ Chỉ duyệt luật đã đề xuất trước đó → nhảy thẳng tới b�
 
 Hỏi ngay từ đầu, kể cả khi ảnh đã đính kèm cùng lệnh: có ảnh chụp màn hình từ sản phẩm tham chiếu không? Mobbin chủ yếu có luồng chính, ảnh người dùng bổ sung các flow chỉ gặp khi dùng thật (lỗi, trường hợp hiếm).
 
-- Nhắc: **che dữ liệu cá nhân trước khi gửi**, vì ảnh sẽ lưu trong repo.
-- Mỗi ảnh hỏi ngắn: của sản phẩm nào, thuộc flow hoặc trạng thái nào.
-- Lưu vào `products/{x}/research-images/` tên `{app}-{flow}-{yyyymmdd}-{n}.png`. Ảnh dán vào chat mà agent không có đường dẫn file → nhờ người dùng kéo file vào thư mục đó hoặc đưa đường dẫn để copy.
+Người dùng paste ảnh thẳng vào chat là đủ, agent tự lưu.
+
+- Nhắc: **che dữ liệu cá nhân trước khi gửi**, vì ảnh lưu nguyên khung hình vào repo. Agent xem từng ảnh trước khi lưu: còn thấy tên, ảnh đại diện, số điện thoại, nội dung tin nhắn riêng → **không lưu**, báo vùng cần che và nhờ gửi lại.
+- Mỗi ảnh hỏi ngắn nếu chưa rõ: của sản phẩm nào, thuộc flow hoặc trạng thái nào.
+- Mỗi lần research một thư mục, số lần = dòng mới trong bảng Tổng quan của `research.md`:
+
+  ```
+  products/{x}/research-images/
+    lan-{n}-{yyyymmdd}/
+      {app}-{flow}-{k}.png       ảnh gốc, không cắt
+      {app}-{flow}-{k}.box.png   bản có khung đỏ quanh vùng dùng làm bằng chứng
+  ```
+
+- Lưu (N ảnh paste gần nhất, theo thứ tự paste):
+  `python3 .claude/skills/research-rules/images.py save products/{x}/research-images/lan-{n}-{yyyymmdd} {tên-1} {tên-2} …`
+  Script báo lỗi (không thấy ảnh) → nhờ người dùng kéo file vào thư mục đó.
+- Vẽ khung **sau bước 4**, khi đã biết vùng nào thành bằng chứng. Toạ độ là tỉ lệ 0–1 (x, y, rộng, cao, gốc trên-trái), một ảnh nhiều khung được:
+  `python3 .claude/skills/research-rules/images.py box {ảnh}.png 0.06,0.57,0.41,0.08`
+  Mở `.box.png` xem lại, khung lệch thì chạy lại với toạ độ mới (ghi đè bản box, ảnh gốc giữ nguyên). Lần đầu chạy mất ~30 giây, sau nhanh.
+- Ảnh không dùng làm bằng chứng cho luật nào → vẫn giữ, ghi ở "Ghi chú" để lưu vết.
 
 ## 2. Đọc sản phẩm
 
@@ -67,7 +84,7 @@ Mỗi lần research là **một mục riêng**, thêm **lên trên** các lần
 
 ### Phạm vi
 - Tính năng: `{feature}` → {hành động}
-- Nguồn: Mobbin ({nền tảng}) | ảnh người dùng ({số ảnh}) | web
+- Nguồn: Mobbin ({nền tảng}) | ảnh người dùng ({số ảnh}, `research-images/lan-{n}-{yyyymmdd}/`) | web
 - Mạnh: {…}. Yếu: {…}.
 - Flow đã xem: {app — tên flow: link}
 
@@ -79,7 +96,7 @@ Mỗi lần research là **một mục riêng**, thêm **lên trên** các lần
 - Mô tả: {luật, kèm ví dụ đúng/sai tự viết}
 - Tầng đề xuất: product | domain
 - lang: all (chưa kiểm chứng với tiếng Việt) | vi | en
-- Bằng chứng: {mô tả flow bằng lời mình + mẫu cấu trúc}, ảnh: `research-images/...`
+- Bằng chứng: {mô tả flow bằng lời mình + mẫu cấu trúc}, ảnh: `research-images/lan-{n}-{yyyymmdd}/{…}.box.png`
 - Nguồn: Mobbin — {app}, {flow} | web — {link} | ảnh người dùng
 - Độ chắc: cao (≥3 sp) | vừa (2 sp) | thấp (lý do, không có mẫu lặp)
 - Status: đề xuất
