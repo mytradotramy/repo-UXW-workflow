@@ -6,18 +6,19 @@
   python3 images.py blur <ảnh.png> x,y,w,h [x,y,w,h ...]
       Che mờ vùng có dữ liệu cá nhân. Ghi đè lên chính ảnh đó.
   python3 images.py box <ảnh.png> x,y,w,h [x,y,w,h ...]
-      Vẽ khung đỏ. Ghi <ảnh>.box.png cạnh ảnh gốc.
+      Vẽ khung đỏ, ghi đè lên chính ảnh đó. Chạy lại thì vẽ lại từ bản chưa khung.
   Toạ độ là tỉ lệ 0–1 theo chiều rộng/cao ảnh, gốc trên-trái.
 
 ponytail: tìm ảnh trong file transcript mới nhất của project (cách Claude Code lưu hiện nay).
 Claude Code đổi cách lưu thì `save` báo lỗi; khi đó nhờ người dùng kéo file vào thư mục.
 """
-import base64, json, re, subprocess, sys, tempfile
+import base64, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 MAX_H = 720
+RAW = Path(tempfile.gettempdir()) / "uxw-raw"
 
 
 def pasted_images():
@@ -55,6 +56,7 @@ def save(out_dir, names):
         h = int(subprocess.run(["sips", "-g", "pixelHeight", str(dst)], check=True, capture_output=True, text=True).stdout.split()[-1])
         if h > MAX_H:
             subprocess.run(["sips", "--resampleHeight", str(MAX_H), str(dst)], check=True, capture_output=True)
+        (RAW / str(dst.resolve()).lstrip("/")).unlink(missing_ok=True)
         print(dst)
 
 
@@ -62,8 +64,18 @@ def draw(mode, img, rects):
     for r in rects:
         v = [float(n) for n in r.split(",")]
         assert len(v) == 4 and all(0 <= n <= 1 for n in v), f"Sai toạ độ: {r} (cần x,y,w,h trong 0–1)"
-    src = Path(img)
-    dst = src.with_name(src.stem + ".box.png") if mode == "box" else src
+    dst = Path(img).resolve()
+    # Bản chưa khung để ngoài repo, nên vẽ lại nhiều lần vẫn đè lên ảnh sạch.
+    # ponytail: /tmp mất khi khởi động lại máy; khi đó xóa ảnh, chạy lại save + blur rồi box.
+    raw = RAW / str(dst).lstrip("/")
+    src = dst
+    if mode == "blur":
+        raw.unlink(missing_ok=True)
+    elif mode == "box":
+        src = raw
+        if not raw.exists():
+            raw.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(dst, raw)
     subprocess.run(["swift", str(HERE / "box.swift"), mode, str(src), str(dst), *rects], check=True)
     print(dst)
 

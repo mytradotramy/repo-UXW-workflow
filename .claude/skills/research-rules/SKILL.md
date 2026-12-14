@@ -25,8 +25,8 @@ Người dùng paste ảnh thẳng vào chat là đủ, agent tự lưu.
   ```
   products/{x}/research-images/
     lan-{n}-{yyyymmdd}/
-      {app}-{flow}-{k}.png       ảnh nguyên khung, cao ≤720px, đã che dữ liệu cá nhân nếu người dùng muốn
-      {app}-{flow}-{k}.box.png   bản có khung đỏ quanh vùng dùng làm bằng chứng
+      {app}-{flow}-{k}.png   một bản duy nhất: nguyên khung, cao ≤720px,
+                             đã che dữ liệu cá nhân nếu người dùng muốn, có khung đỏ quanh bằng chứng
   ```
 
 - Lưu (N ảnh paste gần nhất, theo thứ tự paste):
@@ -36,7 +36,7 @@ Người dùng paste ảnh thẳng vào chat là đủ, agent tự lưu.
   `python3 .claude/skills/research-rules/images.py blur {ảnh}.png 0.33,0.07,0.34,0.11 0.42,0.19,0.57,0.05`
 - Vẽ khung **sau bước 4**, khi đã biết vùng nào thành bằng chứng. Toạ độ là tỉ lệ 0–1 (x, y, rộng, cao, gốc trên-trái), một ảnh nhiều khung được:
   `python3 .claude/skills/research-rules/images.py box {ảnh}.png 0.06,0.57,0.41,0.08`
-  Mở `.box.png` xem lại, khung lệch thì chạy lại với toạ độ mới (ghi đè bản box, ảnh gốc giữ nguyên). Lần đầu chạy mất ~30 giây, sau nhanh.
+  Khung vẽ đè lên chính ảnh. Mở ảnh xem lại, khung lệch thì chạy lại với toạ độ mới: script vẽ lại từ bản chưa khung (giữ tạm ngoài repo), không chồng khung cũ. Lần đầu chạy mất ~30 giây, sau nhanh.
 - Ảnh không dùng làm bằng chứng cho luật nào → vẫn giữ, ghi ở "Ghi chú" để lưu vết.
 
 ## 2. Đọc sản phẩm
@@ -101,7 +101,7 @@ Mỗi lần research là **một mục riêng**, thêm **lên trên** các lần
 - Mô tả: {luật, kèm ví dụ đúng/sai tự viết}
 - Tầng đề xuất: product | domain
 - lang: all (chưa kiểm chứng với tiếng Việt) | vi | en
-- Bằng chứng: {mô tả flow bằng lời mình + mẫu cấu trúc}, ảnh: `research-images/lan-{n}-{yyyymmdd}/{…}.box.png`
+- Bằng chứng: {mô tả flow bằng lời mình + mẫu cấu trúc}, ảnh: `research-images/lan-{n}-{yyyymmdd}/{…}.png`
 - Nguồn: Mobbin — {app}, {flow} | web — {link} | ảnh người dùng
 - Độ chắc: cao (≥3 sp) | vừa (2 sp) | thấp (lý do, không có mẫu lặp)
 - Status: đề xuất

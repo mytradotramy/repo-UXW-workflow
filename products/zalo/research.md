@@ -5,8 +5,30 @@ Không đọc file này khi viết copy.
 ## Tổng quan
 | Lần | Ngày | Chủ đề | Đề xuất | Đã duyệt | Còn chờ |
 | --- | --- | --- | --- | --- | --- |
+| [3](#lan-3) | 14/12/2026 | Xóa tin nhắn (chạy thử luồng ảnh) | — | 0 | 0 |
 | [2](#lan-2) | 14/12/2026 | Xóa và thu hồi tin nhắn | R-005 → R-007 | 3 | 0 |
 | [1](#lan-1) | 14/12/2026 | Thêm bạn bè vào nhóm | R-001 → R-004 | 4 | 0 |
+
+## <a id="lan-3"></a>Lần 3 — 14/12/2026 — Xóa tin nhắn (chạy thử luồng ảnh)
+
+### Phạm vi
+- Tính năng: `chat-management` → xóa tin nhắn
+- Nguồn: 2 ảnh người dùng (`research-images/lan-3-20261214/`, đã che tên, ảnh đại diện, nội dung tin nhắn và bài đăng chia sẻ). Không dùng Mobbin, web theo yêu cầu người dùng (chạy thử luồng lưu ảnh).
+- Mạnh: không. Ngoài danh sách: Instagram.
+- Màn đã xem:
+  - Instagram — menu tin nhắn nhận được: `research-images/lan-3-20261214/instagram-delete-menu-1.png`
+  - Instagram — chọn nhiều tin, nút xóa ở đáy màn: `research-images/lan-3-20261214/instagram-delete-sheet-2.png`
+
+### Không tìm được
+- Không có competitor mạnh nào trong lần này, nên không đủ căn cứ đề xuất luật (cần ≥ 2 sản phẩm, có ít nhất một competitor mạnh).
+
+### Luật đề xuất
+Chưa có.
+
+### Ghi chú (một sản phẩm làm, chưa thành luật)
+- Củng cố D-SOC-001: nhãn xóa trong menu ghi rõ phạm vi theo mẫu "xóa + ở phía bạn", 3 từ. Trùng bằng chứng Instagram ở lần 2.
+- Menu của tin **nhận được** chỉ có xóa ở phía mình, không có thu hồi. Đúng logic, không cần luật copy.
+- Khi chọn nhiều tin, xác nhận xóa không có tiêu đề: chỉ một dòng giải thích và nút đỏ có số tin trong ngoặc. Không có tiêu đề để G-007 (nút lặp động từ của tiêu đề) áp vào; một sản phẩm, chưa thành luật.
 
 ## <a id="lan-2"></a>Lần 2 — 14/12/2026 — Xóa và thu hồi tin nhắn
 
@@ -20,7 +42,7 @@ Không đọc file này khi viết copy.
   - WeChat — xác nhận thu hồi, dòng hệ thống sau thu hồi: [1](https://mobbin.com/screens/b7beda2d-17fd-42e0-b7d3-4ce801854660), [2](https://mobbin.com/screens/48abcff2-5416-4edb-9297-8f373cdcb9ac)
   - Telegram — chọn phạm vi xóa: [link](https://mobbin.com/screens/16aecf36-84ad-482e-91d8-f82be420805a)
   - WhatsApp — menu tin nhắn, xóa nhiều tin: [1](https://mobbin.com/screens/1fdae439-54a4-4f89-bbe1-3e758775514e), [2](https://mobbin.com/screens/11ae6c12-5e25-4090-bbcc-b476f73aa3de)
-  - Instagram — menu tin nhắn, nút xóa khi chọn nhiều tin: `research-images/lan-2-20261214/instagram-delete-for-you-menu-2.box.png`, `research-images/lan-2-20261214/instagram-delete-for-you-sheet-1.box.png` (chụp 14/12/2026)
+  - Instagram — menu tin nhắn, nút xóa khi chọn nhiều tin: `research-images/lan-2-20261214/instagram-delete-for-you-menu-2.png`, `research-images/lan-2-20261214/instagram-delete-for-you-sheet-1.png` (chụp 14/12/2026)
 
 ### Không tìm được
 - KakaoTalk: chưa tìm (giới hạn lượt Mobbin).
