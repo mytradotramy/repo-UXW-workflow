@@ -1,5 +1,16 @@
+<meta charset="utf-8">
 <h2 class="sr-only">Form duyệt luật đề xuất Lần {n}: mỗi luật có mockup đúng và sai, ba nút Duyệt, Sửa, Loại.</h2>
 <style>
+@layer fallback{
+:root{--surface-1:#fafaf9;--surface-2:#fff;--bg-neutral:#f1efe8;--border:rgba(0,0,0,.1);--radius:8px;--text-primary:#1a1a1a;--text-secondary:#666;
+--text-success:#3b6d11;--bg-success:#eaf3de;--fill-success:#639922;--on-success:#fff;
+--text-warning:#854f0b;--bg-warning:#faeeda;--fill-warning:#ba7517;--on-warning:#fff;
+--text-danger:#a32d2d;--bg-danger:#fcebeb;--fill-danger:#e24b4a;--on-danger:#fff;
+--fill-primary:#191919;--on-primary:#fff}
+body{font-family:system-ui,-apple-system,sans-serif;color:var(--text-primary);max-width:680px;margin:24px auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input{height:36px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius);font:inherit}
+}
 .r{border:0.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;background:var(--surface-1)}
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 12px}
 .ph{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:10px 12px;font-size:13px}
@@ -46,6 +57,7 @@ document.getElementById('send').addEventListener('click',()=>{
     else out.push(id+': '+v+(v==='sửa'?' — '+t:''));});
   if(miss.length){err.textContent='Chưa chọn: '+miss.join(', ');return}
   if(empty.length){err.textContent='Nhập nội dung muốn sửa cho: '+empty.join(', ');return}
-  sendPrompt('Kết quả duyệt Lần '+LAN+' — '+out.join('; '));
+  const msg='Kết quả duyệt Lần '+LAN+' — '+out.join('; ');
+  if(typeof sendPrompt==='function')sendPrompt(msg);else err.textContent=msg;
 });
 </script>
