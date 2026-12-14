@@ -15,20 +15,25 @@ Hỏi ngay từ đầu, kể cả khi ảnh đã đính kèm cùng lệnh: có �
 
 Người dùng paste ảnh thẳng vào chat là đủ, agent tự lưu.
 
-- Nhắc: **che dữ liệu cá nhân trước khi gửi**, vì ảnh lưu nguyên khung hình vào repo. Agent xem từng ảnh trước khi lưu: còn thấy tên, ảnh đại diện, số điện thoại, nội dung tin nhắn riêng → **không lưu**, báo vùng cần che và nhờ gửi lại.
 - Mỗi ảnh hỏi ngắn nếu chưa rõ: của sản phẩm nào, thuộc flow hoặc trạng thái nào.
+- Ảnh lưu nguyên khung hình (không cắt), thu nhỏ còn cao tối đa 720px, giữ tỉ lệ.
+- **Dữ liệu cá nhân:** xem từng ảnh. Còn thấy tên, ảnh đại diện, số điện thoại, nội dung tin nhắn hay bài đăng riêng → liệt kê từng vùng, hỏi người dùng có muốn che không.
+  - Muốn che → `blur` các vùng đó ngay sau `save`, trước mọi bước khác. Mở ảnh xem lại, còn đọc được thì blur thêm.
+  - Không muốn che → lưu nguyên, ghi ở "Phạm vi" của lần research: "ảnh chưa che dữ liệu cá nhân, người dùng đồng ý".
 - Mỗi lần research một thư mục, số lần = dòng mới trong bảng Tổng quan của `research.md`:
 
   ```
   products/{x}/research-images/
     lan-{n}-{yyyymmdd}/
-      {app}-{flow}-{k}.png       ảnh gốc, không cắt
+      {app}-{flow}-{k}.png       ảnh nguyên khung, cao ≤720px, đã che dữ liệu cá nhân nếu người dùng muốn
       {app}-{flow}-{k}.box.png   bản có khung đỏ quanh vùng dùng làm bằng chứng
   ```
 
 - Lưu (N ảnh paste gần nhất, theo thứ tự paste):
   `python3 .claude/skills/research-rules/images.py save products/{x}/research-images/lan-{n}-{yyyymmdd} {tên-1} {tên-2} …`
   Script báo lỗi (không thấy ảnh) → nhờ người dùng kéo file vào thư mục đó.
+- Che dữ liệu cá nhân (ghi đè lên ảnh, toạ độ như `box` bên dưới):
+  `python3 .claude/skills/research-rules/images.py blur {ảnh}.png 0.33,0.07,0.34,0.11 0.42,0.19,0.57,0.05`
 - Vẽ khung **sau bước 4**, khi đã biết vùng nào thành bằng chứng. Toạ độ là tỉ lệ 0–1 (x, y, rộng, cao, gốc trên-trái), một ảnh nhiều khung được:
   `python3 .claude/skills/research-rules/images.py box {ảnh}.png 0.06,0.57,0.41,0.08`
   Mở `.box.png` xem lại, khung lệch thì chạy lại với toạ độ mới (ghi đè bản box, ảnh gốc giữ nguyên). Lần đầu chạy mất ~30 giây, sau nhanh.

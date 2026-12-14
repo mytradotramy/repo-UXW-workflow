@@ -2,9 +2,12 @@
 
   python3 images.py save <thư-mục-lần> <tên-1> [tên-2 ...]
       Lấy N ảnh paste gần nhất trong session hiện tại (N = số tên), theo thứ tự paste.
-      Ghi <tên>.png (ảnh gốc, không cắt).
+      Ghi <tên>.png: không cắt, thu nhỏ còn cao tối đa 720px, giữ tỉ lệ.
+  python3 images.py blur <ảnh.png> x,y,w,h [x,y,w,h ...]
+      Che mờ vùng có dữ liệu cá nhân. Ghi đè lên chính ảnh đó.
   python3 images.py box <ảnh.png> x,y,w,h [x,y,w,h ...]
-      Toạ độ là tỉ lệ 0–1 theo chiều rộng/cao ảnh. Ghi <ảnh>.box.png cạnh ảnh gốc.
+      Vẽ khung đỏ. Ghi <ảnh>.box.png cạnh ảnh gốc.
+  Toạ độ là tỉ lệ 0–1 theo chiều rộng/cao ảnh, gốc trên-trái.
 
 ponytail: tìm ảnh trong file transcript mới nhất của project (cách Claude Code lưu hiện nay).
 Claude Code đổi cách lưu thì `save` báo lỗi; khi đó nhờ người dùng kéo file vào thư mục.
@@ -14,6 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+MAX_H = 720
 
 
 def pasted_images():
@@ -48,16 +52,19 @@ def save(out_dir, names):
             tmp.write(data)
             tmp.flush()
             subprocess.run(["sips", "-s", "format", "png", tmp.name, "--out", str(dst)], check=True, capture_output=True)
+        h = int(subprocess.run(["sips", "-g", "pixelHeight", str(dst)], check=True, capture_output=True, text=True).stdout.split()[-1])
+        if h > MAX_H:
+            subprocess.run(["sips", "--resampleHeight", str(MAX_H), str(dst)], check=True, capture_output=True)
         print(dst)
 
 
-def box(img, rects):
+def draw(mode, img, rects):
     for r in rects:
         v = [float(n) for n in r.split(",")]
         assert len(v) == 4 and all(0 <= n <= 1 for n in v), f"Sai toạ độ: {r} (cần x,y,w,h trong 0–1)"
     src = Path(img)
-    dst = src.with_name(src.stem + ".box.png")
-    subprocess.run(["swift", str(HERE / "box.swift"), str(src), str(dst), *rects], check=True)
+    dst = src.with_name(src.stem + ".box.png") if mode == "box" else src
+    subprocess.run(["swift", str(HERE / "box.swift"), mode, str(src), str(dst), *rects], check=True)
     print(dst)
 
 
@@ -65,7 +72,7 @@ if __name__ == "__main__":
     cmd, *args = sys.argv[1:] or ["help"]
     if cmd == "save" and len(args) >= 2:
         save(args[0], args[1:])
-    elif cmd == "box" and len(args) >= 2:
-        box(args[0], args[1:])
+    elif cmd in ("box", "blur") and len(args) >= 2:
+        draw(cmd, args[0], args[1:])
     else:
         sys.exit(__doc__)
