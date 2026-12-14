@@ -8,7 +8,7 @@ features:
       chat-list: Danh sách cuộc trò chuyện
       chat-detail: Màn cuộc trò chuyện
       chat-options: Tùy chọn cuộc trò chuyện
-    actions: [xóa cuộc trò chuyện, thu hồi tin nhắn, xóa tin nhắn, ghim, ẩn trò chuyện, tắt thông báo]
+    actions: [xóa cuộc trò chuyện, thu hồi tin nhắn, xóa tin nhắn, ghim, ẩn trò chuyện, tắt thông báo, đặt tên gợi nhớ]
     # Hành vi đã xác nhận, copy phải nói đúng (write-microcopy không cần hỏi lại).
     behavior:
       xóa cuộc trò chuyện: chỉ xóa ở phía người dùng, người khác vẫn xem được.

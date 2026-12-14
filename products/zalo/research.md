@@ -5,7 +5,51 @@ Không đọc file này khi viết copy.
 ## Tổng quan
 | Lần | Ngày | Chủ đề | Đề xuất | Đã duyệt | Còn chờ |
 | --- | --- | --- | --- | --- | --- |
+| [5](#lan-5) | 14/12/2026 | Đặt tên gợi nhớ cho bạn bè | R-012 → R-013 | 0 | 2 |
 | [4](#lan-4) | 14/12/2026 | Tìm kiếm trò chuyện | R-008 → R-011 | 4 | 0 |
+
+## <a id="lan-5"></a>Lần 5 — 14/12/2026 — Đặt tên gợi nhớ cho bạn bè
+
+### Phạm vi
+- Tính năng: `chat-management` → đặt tên gợi nhớ (mới thêm vào catalog lần này)
+- Nguồn: 3 ảnh người dùng (`research-images/lan-5-20261214/`, đã che tên, ảnh đại diện, ảnh chia sẻ, biệt danh đang gõ); Mobbin (iOS). Chưa dùng web search.
+- Mạnh: Messenger (ảnh người dùng), WeChat. LINE, KakaoTalk: Mobbin chỉ có màn hồ sơ của chính mình.
+- Màn đã xem:
+  - Messenger — thông tin trò chuyện, danh sách biệt danh, hộp sửa biệt danh: `research-images/lan-5-20261214/messenger-nickname-01-chat-info.png`, `messenger-nickname-02-nickname-list.png`, `messenger-nickname-03-edit-dialog.png`
+  - WeChat — hồ sơ bạn bè, màn đặt ghi chú, màn đặt tên: [1](https://mobbin.com/screens/de89a739-4115-4338-bd58-12bc73d9789c), [2](https://mobbin.com/screens/4a2ea2a3-336c-4504-94ad-6e295b7d276c), [3](https://mobbin.com/screens/f0eb5bcf-5759-4418-b966-0a5c798d63ea)
+
+### Không tìm được
+- Xóa tên gợi nhớ (quay về tên gốc); sau khi đặt, tên gốc còn hiện ở đâu. Cả hai app đều không có màn này.
+- LINE, KakaoTalk: không có màn đổi tên bạn bè trên Mobbin. Cần ảnh chụp từ app thật.
+
+### Luật đề xuất
+#### <a id="r-012"></a>R-012 Nói rõ ai thấy tên gợi nhớ
+- Mô tả: Nơi đặt tên gợi nhớ nói rõ ai thấy tên này và người kia có được báo không. Viết đúng hành vi thật của sản phẩm (G-005).
+  - Đúng (Zalo, nếu chỉ mình bạn thấy): "Chỉ bạn thấy tên này. Lan không được thông báo." / "Only you can see this name. Lan won't be notified."
+  - Sai: chỉ có ô nhập và nút "Lưu", người dùng không biết người kia có thấy tên mình đặt không.
+- Tầng đề xuất: domain (social), mở rộng D-SOC-002 và D-SOC-003, không ghi đè
+- lang: all (chưa kiểm chứng với tiếng Việt)
+- Bằng chứng: Messenger đặt ngay dưới tiêu đề hộp sửa một câu "tên người kia + sẽ chỉ thấy tên này + trong trò chuyện này" (nói ai thấy, thấy ở đâu). WeChat không nói. Ảnh: `research-images/lan-5-20261214/messenger-nickname-03-edit-dialog.png`
+- Nguồn: ảnh người dùng — Messenger; Mobbin — WeChat (đối chiếu)
+- Độ chắc: thấp (1 mạnh). Lý do thêm: quyền riêng tư (G-004), cùng tinh thần D-SOC-002, D-SOC-003.
+- Cần xác nhận: tên gợi nhớ trên Zalo chỉ người đặt thấy, người kia không được báo?
+- Status: đề xuất
+
+#### <a id="r-013"></a>R-013 Chưa đặt tên gợi nhớ thì hiện nhãn hành động
+- Mô tả: Chỗ hiện tên gợi nhớ mà chưa đặt thì hiện nhãn hành động "động từ + tên gợi nhớ", không để trống, không ghi "Chưa có".
+  - Đúng: "Đặt tên gợi nhớ" / "Set nickname"
+  - Sai: dòng trống; "Chưa có tên gợi nhớ" / "No nickname".
+- Tầng đề xuất: domain (social)
+- lang: all (chưa kiểm chứng với tiếng Việt)
+- Bằng chứng: Messenger để dòng phụ "đặt + biệt danh" dưới tên mỗi người chưa có biệt danh. WeChat để dòng "tên ghi chú" có mũi tên ở hồ sơ bạn bè, bấm vào để đặt. Ảnh: `research-images/lan-5-20261214/messenger-nickname-02-nickname-list.png`
+- Nguồn: ảnh người dùng — Messenger; Mobbin — WeChat
+- Độ chắc: vừa (2 mạnh)
+- Status: đề xuất
+
+### Ghi chú (một sản phẩm làm, chưa thành luật)
+- Thuật ngữ: Messenger gọi là "nickname", WeChat gọi là "tên ghi chú" (remark). Glossary Zalo chưa có mục này; cần chốt "tên gợi nhớ" / en.
+- WeChat: nút "Xong" mờ cho tới khi tên thay đổi; ô nhập điền sẵn tên hiện tại, có nút xóa nhanh. Messenger: hộp thoại Hủy / Lưu, ô nhập có nút xóa nhanh. Khớp G-006, G-007.
+- Messenger đặt lối vào "Biệt danh" ngay ở thông tin trò chuyện, cạnh Hồ sơ, Tìm kiếm, Tùy chỉnh (`messenger-nickname-01-chat-info.png`).
 | [3](#lan-3) | 14/12/2026 | Xóa tin nhắn (chạy thử luồng ảnh) | — | 0 | 0 |
 | [2](#lan-2) | 14/12/2026 | Xóa và thu hồi tin nhắn | R-005 → R-007 | 3 | 0 |
 | [1](#lan-1) | 14/12/2026 | Thêm bạn bè vào nhóm | R-001 → R-004 | 4 | 0 |
