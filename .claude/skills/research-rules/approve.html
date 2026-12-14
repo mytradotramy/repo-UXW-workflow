@@ -1,0 +1,51 @@
+<h2 class="sr-only">Form duyệt luật đề xuất Lần {n}: mỗi luật có mockup đúng và sai, ba nút Duyệt, Sửa, Loại.</h2>
+<style>
+.r{border:0.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;background:var(--surface-1)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+.ph{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:10px 12px;font-size:13px}
+.sb{background:var(--bg-neutral);border-radius:var(--radius);padding:6px 10px;margin-bottom:6px}
+.hd{font-size:12px;color:var(--text-secondary);margin:6px 0 2px;display:flex;justify-content:space-between}
+.sub,.meta{font-size:12px;color:var(--text-secondary)}
+.ok{color:var(--text-success);font-size:12px;margin-bottom:6px}.no{color:var(--text-danger);font-size:12px;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{height:32px!important;min-height:32px!important;padding:0 12px!important;font-size:14px!important;font-weight:500!important;border-radius:var(--radius)!important;cursor:pointer;border:none!important;box-shadow:none!important}
+.edit{display:none;width:100%;margin-top:8px;box-sizing:border-box}
+.err{font-size:13px;color:var(--text-danger);min-height:18px;margin-top:6px}
+#send{width:100%;height:44px!important;min-height:44px!important;font-size:15px!important;font-weight:500!important;background:var(--fill-primary)!important;color:var(--on-primary)!important;border:none!important;border-radius:var(--radius)!important;cursor:pointer}
+</style>
+
+<div class="r" data-id="R-008"><div style="font-weight:500">R-008 Kết quả chia nhóm theo loại</div><div class="meta">Độ chắc: cao · LINE, Messenger, WeChat · lang: all (chưa kiểm chứng tiếng Việt)</div>
+<div class="g"><div class="ph"><div class="ok">Đúng</div><div class="sb">lan</div><div class="hd"><span>Bạn bè</span></div>Lan Nguyễn<div class="hd"><span>Tin nhắn</span><span>Xem thêm</span></div>Minh: Mai gặp lan nhé</div>
+<div class="ph"><div class="no">Sai</div><div class="sb">lan</div>Lan Nguyễn<br>Minh: Mai gặp lan nhé<div class="sub" style="margin-top:6px">Trộn lẫn, không tiêu đề nhóm.</div></div></div>
+<div class="opts"><button class="opt" data-v="duyệt">Duyệt</button><button class="opt" data-v="sửa">Sửa</button><button class="opt" data-v="loại">Loại</button></div>
+<input class="edit" type="text" placeholder="Tách riêng luật vi cho tên nhóm" aria-label="Nội dung muốn sửa cho R-008"></div>
+
+<div class="err" id="err"></div>
+<button id="send">Gửi kết quả</button>
+<script>
+const LAN='{n}';
+const C={'duyệt':['--bg-success','--text-success','--fill-success','--on-success'],'sửa':['--bg-warning','--text-warning','--fill-warning','--on-warning'],'loại':['--bg-danger','--text-danger','--fill-danger','--on-danger']};
+const err=document.getElementById('err');
+function paint(b,on){const c=C[b.dataset.v];
+  b.style.setProperty('background','var('+(on?c[2]:c[0])+')','important');
+  b.style.setProperty('color','var('+(on?c[3]:c[1])+')','important');
+  b.setAttribute('aria-pressed',on?'true':'false');}
+document.querySelectorAll('.r').forEach(card=>{
+  const edit=card.querySelector('.edit');const bs=card.querySelectorAll('.opt');
+  bs.forEach(b=>{paint(b,false);b.addEventListener('click',()=>{
+    bs.forEach(x=>paint(x,x===b));card.dataset.v=b.dataset.v;
+    edit.style.display=b.dataset.v==='sửa'?'block':'none';
+    if(b.dataset.v==='sửa')edit.focus();err.textContent='';})});
+  edit.addEventListener('input',()=>{err.textContent=''});
+});
+document.getElementById('send').addEventListener('click',()=>{
+  const out=[],miss=[],empty=[];
+  document.querySelectorAll('.r').forEach(c=>{
+    const id=c.dataset.id,v=c.dataset.v,t=c.querySelector('.edit').value.trim();
+    if(!v)miss.push(id);else if(v==='sửa'&&!t)empty.push(id);
+    else out.push(id+': '+v+(v==='sửa'?' — '+t:''));});
+  if(miss.length){err.textContent='Chưa chọn: '+miss.join(', ');return}
+  if(empty.length){err.textContent='Nhập nội dung muốn sửa cho: '+empty.join(', ');return}
+  sendPrompt('Kết quả duyệt Lần '+LAN+' — '+out.join('; '));
+});
+</script>
