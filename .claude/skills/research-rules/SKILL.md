@@ -123,13 +123,14 @@ Mỗi lần research là **một mục riêng**, thêm **lên trên** các lần
 
 **UI mẫu nằm ngay trong form duyệt**, không tách ra trước: người dùng không phải xem ở trên rồi nhớ để duyệt ở dưới.
 
-- Mỗi luật một câu hỏi, các lựa chọn: duyệt / sửa / loại. Luật có cờ chưa kiểm chứng tiếng Việt thì lựa chọn duyệt tách thành: giữ `all` / tách luật `vi` riêng.
-- Form có phần xem trước cho từng lựa chọn → đặt mockup màn của sản phẩm x vào đó, mỗi lựa chọn một mockup khớp với nó:
-  - Duyệt: màn **đúng** theo luật, kèm dòng "Sai:" ngắn để đối chiếu.
-  - Sửa / phương án khác: màn theo phương án đó.
-  - Loại: màn khi không có luật (thường là bản sai).
-  - Cuối mỗi preview: link màn tham chiếu trên Mobbin, hoặc tên ảnh trong `research-images/`.
-- Mockup trong preview vẽ bằng khung chữ (ASCII), dùng copy vi của sản phẩm x, ngắn đủ nhìn trong một khung. Ví dụ:
+Lựa chọn của mỗi luật: duyệt giữ `all` / tách luật `vi` riêng / sửa / loại (luật không có cờ chưa kiểm chứng tiếng Việt thì bỏ "tách vi").
+
+**Cách chính — form vẽ được giao diện** (có công cụ hiển thị HTML trong chat):
+- Một form cho cả lần research. Mỗi luật một thẻ, theo thứ tự R-xxx: tên luật, dòng phụ "Độ chắc + nguồn", hai mockup **Đúng / Sai** đặt cạnh nhau (màn của sản phẩm x, copy vi), ngay dưới là các nút lựa chọn.
+- Cuối form một nút "Gửi kết quả": kiểm tra luật nào chưa chọn thì báo ngay tại form, không gửi. Đủ rồi thì đưa kết quả vào ô chat dạng `Kết quả duyệt Lần {n} — R-xxx: {lựa chọn}; …` để người dùng bấm gửi.
+- Có luật chọn "sửa" → hỏi tiếp sửa gì, chỉ cho luật đó.
+
+**Cách dự phòng — form chữ** (không có công cụ hiển thị HTML): mỗi luật một câu hỏi, mỗi lựa chọn có phần xem trước chứa mockup khớp với lựa chọn đó (duyệt: màn đúng + dòng "Sai:"; loại: màn khi không có luật). Cuối mỗi preview ghi link Mobbin hoặc tên ảnh. Mockup vẽ bằng khung chữ (ASCII), ví dụ:
 
   ```
   ┌──────────────────────────┐
@@ -143,8 +144,7 @@ Mỗi lần research là **một mục riêng**, thêm **lên trên** các lần
   Mobbin: LINE — kết quả chung
   ```
 
-- Form không có phần xem trước → đặt mockup ngay trong nội dung câu hỏi của luật đó.
-- Mỗi lượt hỏi tối đa số câu form cho phép (thường 4). Nhiều luật hơn thì chia lượt, giữ thứ tự R-xxx.
+  Form chữ không có phần xem trước → đặt mockup trong nội dung câu hỏi. Mỗi lượt tối đa số câu form cho phép (thường 4), nhiều luật hơn thì chia lượt.
 
 - Đã duyệt / sửa → chép sang `products/{x}/rules.md` (ID `P-{MÃ}-xxx` kế tiếp) hoặc `rules/domains/{domain}.md` (ID `D-{DOMAIN}-xxx`). Tiêu đề có anchor: `### <a id="p-zalo-003"></a>P-ZALO-003 Tên luật`. Ghi dòng nguồn có link tới luật gốc: `Nguồn: [research.md R-xxx](research.md#r-xxx)` trong `products/{x}/rules.md`, hoặc `Nguồn: [research.md R-xxx](../../products/{x}/research.md#r-xxx)` trong `rules/domains/`.
 - Cập nhật status ngay tại luật trong `research.md`: `đã duyệt → P-ZALO-003`, `sửa → …`, `loại: {lý do}`. Cập nhật cột "Đã duyệt", "Còn chờ" trong bảng Tổng quan.
