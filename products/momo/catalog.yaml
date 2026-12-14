@@ -1,0 +1,70 @@
+# MoMo — tính năng, màn hình, component, trạng thái.
+# write-microcopy lấy lựa chọn từ đây để hỏi bù.
+
+features:
+  send-money:
+    name: Chuyển tiền
+    screens:
+      recipient-select: Chọn người nhận
+      amount-input: Nhập số tiền và lời nhắn
+      confirm: Xác nhận giao dịch
+      result: Kết quả giao dịch
+    actions: [chuyển tiền, chuyển tiền tới ngân hàng, thêm lời nhắn, nhập mật khẩu]
+  receive-money:
+    name: Nhận tiền
+    screens:
+      my-qr: Mã QR của tôi
+    actions: [nhận tiền, chia sẻ mã QR, yêu cầu chuyển tiền]
+  payment:
+    name: Thanh toán
+    screens:
+      scan-qr: Quét mã QR
+      bill-list: Hóa đơn
+      checkout: Xác nhận thanh toán
+    actions: [quét mã QR, thanh toán hóa đơn, nạp tiền điện thoại]
+  wallet:
+    name: Ví
+    screens:
+      home: Trang chủ (số dư)
+      add-money: Nạp tiền
+      withdraw: Rút tiền
+      bank-link: Liên kết ngân hàng
+      history: Lịch sử giao dịch
+    actions: [nạp tiền, rút tiền, liên kết ngân hàng, hủy liên kết ngân hàng, xem lịch sử giao dịch]
+  chat:
+    name: Trò chuyện
+    screens:
+      chat-list: Danh sách trò chuyện
+      chat-detail: Màn trò chuyện
+    actions: [gửi tin nhắn, chuyển tiền trong trò chuyện, gửi lì xì, xóa trò chuyện]
+    # Hành vi đã xác nhận, copy phải nói đúng (write-microcopy không cần hỏi lại).
+    behavior:
+      xóa trò chuyện: chỉ xóa tin nhắn ở phía người dùng, người kia vẫn xem được. Giao dịch đã chuyển / nhận vẫn còn trong lịch sử giao dịch.
+  login:
+    name: Đăng nhập
+    screens:
+      phone-input: Nhập số điện thoại
+      code-input: Nhập mã xác thực
+      passcode-input: Nhập mật khẩu
+    actions: [đăng nhập, gửi lại mã, quên mật khẩu]
+
+components:
+  - dialog          # hộp thoại xác nhận / cảnh báo
+  - bottom-sheet
+  - toast
+  - banner
+  - inline-error
+  - empty-state
+  - button
+  - placeholder
+  - push-notification
+
+states:
+  - default
+  - empty
+  - loading
+  - success
+  - error
+  - offline
+  - confirm         # trước hành động cần xác nhận
+  - pending         # giao dịch đang xử lý, chưa có kết quả
