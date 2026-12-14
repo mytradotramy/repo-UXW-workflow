@@ -5,7 +5,7 @@ Không đọc file này khi viết copy.
 ## Tổng quan
 | Lần | Ngày | Chủ đề | Đề xuất | Đã duyệt | Còn chờ |
 | --- | --- | --- | --- | --- | --- |
-| [4](#lan-4) | 14/12/2026 | Tìm kiếm trò chuyện | R-008 → R-011 | 0 | 4 |
+| [4](#lan-4) | 14/12/2026 | Tìm kiếm trò chuyện | R-008 → R-011 | 4 | 0 |
 | [3](#lan-3) | 14/12/2026 | Xóa tin nhắn (chạy thử luồng ảnh) | — | 0 | 0 |
 | [2](#lan-2) | 14/12/2026 | Xóa và thu hồi tin nhắn | R-005 → R-007 | 3 | 0 |
 | [1](#lan-1) | 14/12/2026 | Thêm bạn bè vào nhóm | R-001 → R-004 | 4 | 0 |
@@ -38,7 +38,7 @@ Không đọc file này khi viết copy.
 - Bằng chứng: cả 4 app mạnh chia tab hoặc tiêu đề nhóm theo loại, tên nhóm 1–2 từ dạng danh từ. Messenger, KakaoTalk có "xem thêm" cuối nhóm. Discord cùng mẫu (tiêu đề nhóm là loại kênh, số nhiều), ảnh: `research-images/lan-4-20261214/discord-search-results-2.png`
 - Nguồn: Mobbin — Messenger, LINE, WeChat, KakaoTalk; ảnh người dùng — Discord
 - Độ chắc: cao (4 mạnh)
-- Status: đề xuất
+- Status: đã duyệt → D-SOC-016
 
 #### <a id="r-009"></a>R-009 Khớp ngoài tên thì nói khớp ở đâu
 - Mô tả: Kết quả hiện ra vì từ khóa khớp ở chỗ khác tên (thành viên trong nhóm, người trong ảnh) thì thêm một dòng phụ nói chỗ khớp, theo mẫu "nhãn ngắn + phần khớp".
@@ -49,7 +49,7 @@ Không đọc file này khi viết copy.
 - Bằng chứng: WeChat ghi dòng phụ "bao gồm: + tên thành viên khớp" dưới nhóm chat. Messenger có dòng "ảnh có: + tên người" khi tìm tên một người.
 - Nguồn: Mobbin — WeChat, Messenger
 - Độ chắc: vừa (2 mạnh)
-- Status: đề xuất
+- Status: đã duyệt → D-SOC-017
 
 #### <a id="r-010"></a>R-010 Tìm ngoài danh bạ: dòng hành động lặp lại từ khóa
 - Mô tả: Ngoài kết quả trong danh bạ, có một dòng hành động để tìm người chưa kết bạn, theo mẫu "Tìm + loại định danh + từ khóa đang gõ". Không tự tìm ra người lạ khi người dùng chưa bấm.
@@ -60,7 +60,7 @@ Không đọc file này khi viết copy.
 - Bằng chứng: LINE có dòng "tìm theo ID + từ khóa", WeChat có dòng "tìm tài khoản trên mạng: + từ khóa". Cả hai lặp từ khóa và đặt riêng dưới kết quả danh bạ.
 - Nguồn: Mobbin — LINE, WeChat
 - Độ chắc: vừa (2 mạnh)
-- Status: đề xuất
+- Status: đã duyệt → D-SOC-018
 
 #### <a id="r-011"></a>R-011 Ghi số kết quả cạnh tên nhóm hoặc tab
 - Mô tả: Mỗi nhóm hoặc tab kết quả ghi số kết quả ngay sau tên, để người dùng biết nên mở nhóm nào. Kết quả rất nhiều thì vẫn ghi số thật, không làm tròn mơ hồ.
@@ -71,7 +71,7 @@ Không đọc file này khi viết copy.
 - Bằng chứng: LINE ghi số sau tiêu đề nhóm (danh từ + số). Discord ghi số trong ngoặc sau tên tab, ảnh: `research-images/lan-4-20261214/discord-search-results-2.png`
 - Nguồn: Mobbin — LINE; ảnh người dùng — Discord
 - Độ chắc: vừa (1 mạnh + 1 ngoài danh sách)
-- Status: đề xuất
+- Status: đã duyệt → D-SOC-019
 
 ### Ghi chú (một sản phẩm làm, chưa thành luật)
 - Cả 4 app mạnh tô màu phần khớp từ khóa trong kết quả. Là định dạng hiển thị chung, không riêng social; cân nhắc đưa lên `rules/general.md` nếu muốn.

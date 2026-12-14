@@ -4,7 +4,7 @@
 
 Điểm chung của domain: copy luôn liên quan tới **người khác**. Mỗi hành động có thể ảnh hưởng, lộ thông tin, hoặc gửi tín hiệu tới người khác, nên người dùng cần biết rõ ai thấy gì, ai bị ảnh hưởng, ai được báo.
 
-Nguồn: D-SOC-001, 012 đến 015 từ research có dẫn chứng (`products/zalo/research.md`). D-SOC-002 đến 011 từ thông lệ phổ biến của Messenger, WhatsApp, Telegram, LINE, Instagram, Facebook. Chưa research có dẫn chứng từng luật.
+Nguồn: D-SOC-001, 012 đến 019 từ research có dẫn chứng (`products/zalo/research.md`). D-SOC-002 đến 011 từ thông lệ phổ biến của Messenger, WhatsApp, Telegram, LINE, Instagram, Facebook. Chưa research có dẫn chứng từng luật.
 
 ---
 
@@ -124,3 +124,35 @@ Thu hồi có giới hạn (thời hạn, phiên bản app của người nhận
 - Đúng: "Thu hồi tin nhắn? Người nhận có thể đã xem tin này." / "Unsend message? They may have already seen it."; hết hạn: "Chỉ thu hồi được trong 24 giờ sau khi gửi." / "You can only unsend within 24 hours of sending."
 - Sai: "Tin nhắn sẽ biến mất với mọi người" / "This message will disappear for everyone"; nút thu hồi bấm được rồi mới báo lỗi không rõ lý do.
 Nguồn: [research.md R-007](../../products/zalo/research.md#r-007) (Zalo, 14/12/2026).
+
+---
+
+## Tìm kiếm
+
+### <a id="d-soc-016"></a>D-SOC-016 Kết quả chia nhóm theo loại, tên nhóm là danh từ chỉ loại
+`lang: all`
+Kết quả tìm kiếm chung chia nhóm theo loại (bạn bè, nhóm, tin nhắn). Tên nhóm là danh từ chỉ loại, 1–2 từ; bản en dùng số nhiều. Nhóm dài thì chỉ hiện vài mục đầu kèm "Xem thêm".
+- Đúng: "Bạn bè", "Nhóm", "Tin nhắn" … "Xem thêm" / "Friends", "Groups", "Messages" … "See more"
+- Sai: một danh sách trộn lẫn không tiêu đề; "Kết quả liên quan đến bạn bè của bạn" / "Results related to your friends".
+Nguồn: [research.md R-008](../../products/zalo/research.md#r-008) (Zalo, 14/12/2026).
+
+### <a id="d-soc-017"></a>D-SOC-017 Khớp ngoài tên thì nói khớp ở đâu
+`lang: all`
+Kết quả hiện ra vì từ khóa khớp ở chỗ khác tên (thành viên trong nhóm, người trong ảnh) thì thêm một dòng phụ nói chỗ khớp: nhãn ngắn + phần khớp.
+- Đúng: nhóm "Gia đình" kèm dòng "Có thành viên: Lan" / "Includes: Lan"
+- Sai: chỉ hiện "Gia đình", người dùng không hiểu vì sao nhóm này hiện ra.
+Nguồn: [research.md R-009](../../products/zalo/research.md#r-009) (Zalo, 14/12/2026).
+
+### <a id="d-soc-018"></a>D-SOC-018 Tìm ngoài danh bạ: dòng hành động lặp lại từ khóa
+`lang: all`
+Ngoài kết quả trong danh bạ, có một dòng hành động để tìm người chưa kết bạn: "Tìm" + loại định danh + từ khóa đang gõ. Không tự hiện người lạ khi người dùng chưa bấm.
+- Đúng: "Tìm số điện thoại 0901 234 567" / "Search phone number 0901 234 567"
+- Sai: "Tìm thêm" / "Search more" (không nói tìm gì, ở đâu).
+Nguồn: [research.md R-010](../../products/zalo/research.md#r-010) (Zalo, 14/12/2026).
+
+### <a id="d-soc-019"></a>D-SOC-019 Ghi số kết quả cạnh tên nhóm hoặc tab
+`lang: all`
+Mỗi nhóm hoặc tab kết quả ghi số kết quả ngay sau tên, ghi số thật, không làm tròn mơ hồ. Số trong ngoặc được dùng ở đây vì đứng ngay sau danh từ chỉ loại nên rõ nghĩa; khác D-SOC-012 (số thành viên dưới tên nhóm, không dùng ngoặc).
+- Đúng: "Tin nhắn (24)" / "Messages (24)"
+- Sai: "Tin nhắn (nhiều)" / "Messages (lots)"; tab không có số khi các tab khác có.
+Nguồn: [research.md R-011](../../products/zalo/research.md#r-011) (Zalo, 14/12/2026).
