@@ -532,7 +532,8 @@ def rule_groups(rules, render):
 
 def picker(panes_id, items, cta):
     """Thẻ to cho từng lựa chọn; bấm thẻ mở popup (<dialog>) có nút đóng.
-    items: (pane_id, nội dung thẻ, nội dung popup, tiêu đề). Nội dung popup có thể là (phần ghim trên đầu, phần cuộn)."""
+    items: (pane_id, nội dung thẻ, nội dung popup, tiêu đề). Nội dung popup có thể là (phần ghim trên đầu, phần cuộn);
+    tiêu đề có thể là (dòng nhỏ phía trên, tiêu đề chính)."""
     cards = "".join(
         f'<a class="card pick" href="#{pid}" data-pick="{pid}" aria-haspopup="dialog" aria-controls="{pid}">{inner}'
         f'<span class="pick-cta">{esc(cta)}</span></a>'
@@ -540,9 +541,10 @@ def picker(panes_id, items, cta):
     panes = []
     for pid, _, body, title in items:
         head, body = body if isinstance(body, tuple) else ("", body)
+        eyebrow, title = title if isinstance(title, tuple) else ("", title)
         panes.append(
             f'<dialog class="pane modal" id="{pid}" aria-labelledby="{pid}-t"><div class="modal-head">'
-            f'<h2 class="pane-title" id="{pid}-t">{esc(title)}</h2>'
+            f'<div>{f"<p class=eyebrow>{esc(eyebrow)}</p>" if eyebrow else ""}<h2 class="pane-title" id="{pid}-t">{esc(title)}</h2></div>'
             f'<button type="button" class="lb-close" data-unpick aria-label="Đóng">Đóng ✕</button>{head}</div>'
             f'<div class="modal-body">{body}</div></dialog>')
     return f'<div class="picker" data-picker="{panes_id}">{cards}</div><div class="panes" id="{panes_id}">{"".join(panes)}</div>'
@@ -600,8 +602,8 @@ def page_rules(general, domains, products):
                       f'<p class="muted">Dùng cho: {esc(users)}</p>' + mini([(len(d["rules"]), "nguyên tắc")]),
                       (search_bar(f'rules-dom-{d["scope"]}'),
                        f'<p class="intro">{esc(TIER_DESC["domain"])} Dùng cho: {esc(users)}.</p>' + rule_groups(d["rules"], card_rules)),
-                      f'Nguyên tắc UXW domain {dom_vi(d["scope"])}'))
-    out.append('<p class="eyebrow mt">Áp dụng cho nhiều sản phẩm</p><h2>Nguyên tắc UXW chung và theo domain</h2>')
+                      ("Nguyên tắc UXW theo domain", dom_vi(d["scope"]))))
+    out.append('<p class="eyebrow sec">Áp dụng cho nhiều sản phẩm</p><h2>Nguyên tắc UXW chung và theo domain</h2>')
     out.append(picker("rule-panes", items, "Xem nguyên tắc →"))
 
     items = []
@@ -621,8 +623,8 @@ def page_rules(general, domains, products):
         card = (f'<p class="eyebrow">Domain · {esc(dom_vi(p["domain"]))}</p><h3>{esc(p["name"])}</h3>'
                 f'<p class="muted">Các nguyên tắc riêng phản ánh đặc điểm và định hướng của {esc(p["name"])}. Ưu tiên cao nhất.</p>'
                 + mini([(len(mine), "nguyên tắc riêng"), (sum(len(r["overrides"]) for r in mine), "nguyên tắc được thay")]))
-        items.append((pid, card, (search_bar(pid) if mine else "", entry + body), f'Nguyên tắc UXW của {p["name"]}'))
-    out.append('<p class="eyebrow mt">Áp dụng cho một sản phẩm</p><h2>Nguyên tắc UXW của từng sản phẩm</h2>')
+        items.append((pid, card, (search_bar(pid) if mine else "", entry + body), ("Nguyên tắc UXW của sản phẩm", p["name"])))
+    out.append('<p class="eyebrow sec">Áp dụng cho một sản phẩm</p><h2>Nguyên tắc UXW của từng sản phẩm</h2>')
     out.append(picker("rule-product-panes", items, "Xem nguyên tắc →"))
     ex = products[0]["name"] if products else "Zalo"
     out.append(do_box([("Thêm nguyên tắc cho một sản phẩm", f"Thêm nguyên tắc cho {ex}: nút tối đa 2 từ"),

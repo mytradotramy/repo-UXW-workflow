@@ -64,6 +64,7 @@ main > .tabs { z-index: 10; }
 .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; font-weight: 500; }
 .eyebrow.center, h2.center { text-align: center; }
 .eyebrow.mt { margin-top: 20px; }
+.eyebrow.sec { margin-top: 72px; } /* mở đầu một phần lớn của trang */
 h2 { font-size: 36px; font-weight: 400; letter-spacing: -1px; line-height: 1.15; margin: 8px 0 16px; }
 h2.big { font-size: 56px; letter-spacing: -1.6px; margin: 4px 0 8px; }
 h3 { font-size: 22px; font-weight: 500; letter-spacing: -.3px; margin: 0 0 8px; }
@@ -251,14 +252,15 @@ html, body { overflow-x: clip; }
 
 /* Ba tầng nguyên tắc */
 .layers { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: center; margin-bottom: 32px; }
-.layer-stack { display: flex; flex-direction: column; gap: 8px; }
-.layer { border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: 1fr auto; row-gap: 2px; }
+.layer-stack { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.layer { box-sizing: border-box; border-radius: 18px; padding: 14px 20px; display: flex; flex-direction: column; gap: 2px; text-align: center; min-width: max-content; }
 .layer b { font-weight: 500; font-size: 17px; }
-.layer span { grid-column: 1; font-size: 14px; color: var(--ink-2); }
-.layer em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
-.l-product { background: var(--pink); margin: 0 0; }
-.l-domain { background: var(--yellow); margin: 0 -10px; }
-.l-general { background: var(--blue); margin: 0 -20px; }
+.layer span { font-size: 14px; color: var(--ink-2); }
+.layer em { order: -1; font-style: normal; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+/* Kim tự tháp: tầng càng hẹp càng ưu tiên cao, tầng rộng nhất là nền. */
+.l-product { background: var(--pink); width: 70%; }
+.l-domain { background: var(--yellow); width: 85%; }
+.l-general { background: var(--blue); width: 100%; }
 .layer-notes p { margin: 0 0 10px; color: var(--ink-2); font-size: 15px; }
 .layer-notes b { color: var(--ink); font-weight: 500; }
 
@@ -344,6 +346,8 @@ a[data-lightbox] { cursor: zoom-in; }
 .ptabs .pill small { color: inherit; opacity: .6; margin-left: 4px; }
 .ptabs .pill:disabled { opacity: .4; cursor: default; }
 .modal-body { overflow-y: auto; padding: 20px 28px 28px; }
+/* Khối đầu tiên trong popup sát ngay dưới phần đầu, không cộng thêm khoảng trên của chính nó. */
+.modal-body > :first-child, .modal-body > :first-child > :first-child { margin-top: 0; }
 html:has(dialog[open]) { overflow: hidden; }
 .modal-body, .pane.modal { overscroll-behavior: contain; }
 
@@ -387,7 +391,6 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
   .top nav a { white-space: nowrap; padding: 6px 12px; }
   .tabs { top: 96px; }
   .toolbar { flex-direction: column; margin-top: -16px; }
-  .layer { margin: 0 !important; }
 }
 [hidden] { display: none !important; }
 </style>
@@ -399,7 +402,7 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
 </header>
 <main>
 <section class="hero sub d"><div class="blobs"><i class="b1"></i><i class="b2"></i></div><p class="eyebrow">Research</p><h1>Research UXW từ những sản phẩm tương tự</h1><p class="lead">Nhập yêu cầu hoặc đính kèm ảnh màn hình. Agent sẽ phân tích các sản phẩm tương tự và đề xuất nguyên tắc UXW để bạn duyệt.</p></section>
-<div class="picker" data-picker="research-panes"><a class="card pick" href="#momo" data-pick="momo" aria-haspopup="dialog" aria-controls="momo"><p class="eyebrow">Domain · Tài chính</p><h3>MoMo</h3><p class="lead">Chưa research lần nào.</p><div class="mini"><span><b>0</b>đề xuất</span><span><b>0</b>đã duyệt</span><span><b>0</b>chờ duyệt</span><span><b>0</b>ảnh</span></div><span class="pick-cta">Xem research →</span></a><a class="card pick" href="#zalo" data-pick="zalo" aria-haspopup="dialog" aria-controls="zalo"><p class="eyebrow">Domain · Nhắn tin &amp; mạng xã hội</p><h3>Zalo</h3><p class="lead">Đã duyệt xong, không còn nguyên tắc nào chờ.</p><div class="mini"><span><b>13</b>đề xuất</span><span><b>13</b>đã duyệt</span><span><b>0</b>chờ duyệt</span><span><b>10</b>ảnh</span></div><ul class="pick-list"><li>Đặt tên gợi nhớ cho bạn bè</li><li>Tìm kiếm trò chuyện</li><li>Xóa tin nhắn (chạy thử luồng ảnh)</li><li>Xóa và thu hồi tin nhắn</li></ul><span class="pick-cta">Xem research →</span></a></div><div class="panes" id="research-panes"><dialog class="pane modal" id="momo" aria-labelledby="momo-t"><div class="modal-head"><h2 class="pane-title" id="momo-t">Research MoMo</h2><button type="button" class="lb-close" data-unpick aria-label="Đóng">Đóng ✕</button></div><div class="modal-body"><section class="card do"><p class="eyebrow">Làm trong Claude Code</p><h3>Gõ vào ô chat của Claude Code</h3><div class="do-row"><p>Bắt đầu research</p><div class="cmd"><span>“Research nguyên tắc UXW cho MoMo”</span><button type="button" class="copy" data-copy="Research nguyên tắc UXW cho MoMo">Sao chép</button></div></div></section></div></dialog><dialog class="pane modal" id="zalo" aria-labelledby="zalo-t"><div class="modal-head"><h2 class="pane-title" id="zalo-t">Research Zalo</h2><button type="button" class="lb-close" data-unpick aria-label="Đóng">Đóng ✕</button></div><div class="modal-body"><p class="muted">Mỗi lần research một khối, mới nhất ở trên. Bấm vào để mở hoặc thu gọn.</p><details class="card lan" id="zalo-lan-5" open><summary><span class="lan-n">Lần 5<small>14/12/2026</small></span><span class="lan-t"><b>Đặt tên gợi nhớ cho bạn bè</b><span class="chips"><span class="chip">2 đề xuất</span><span class="chip st-ok">2 đã duyệt</span><span class="chip">3 ảnh</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Đề xuất 2 nguyên tắc, đã duyệt cả 2. Chỗ đặt tên gợi nhớ phải nói ai thấy tên đó; chưa đặt tên thì hiện nhãn hành động &quot;Đặt tên gợi nhớ&quot;.</blockquote>
+<div class="picker" data-picker="research-panes"><a class="card pick" href="#momo" data-pick="momo" aria-haspopup="dialog" aria-controls="momo"><p class="eyebrow">Domain · Tài chính</p><h3>MoMo</h3><p class="lead">Chưa research lần nào.</p><div class="mini"><span><b>0</b>đề xuất</span><span><b>0</b>đã duyệt</span><span><b>0</b>chờ duyệt</span><span><b>0</b>ảnh</span></div><span class="pick-cta">Xem research →</span></a><a class="card pick" href="#zalo" data-pick="zalo" aria-haspopup="dialog" aria-controls="zalo"><p class="eyebrow">Domain · Nhắn tin &amp; mạng xã hội</p><h3>Zalo</h3><p class="lead">Đã duyệt xong, không còn nguyên tắc nào chờ.</p><div class="mini"><span><b>13</b>đề xuất</span><span><b>13</b>đã duyệt</span><span><b>0</b>chờ duyệt</span><span><b>10</b>ảnh</span></div><ul class="pick-list"><li>Đặt tên gợi nhớ cho bạn bè</li><li>Tìm kiếm trò chuyện</li><li>Xóa tin nhắn (chạy thử luồng ảnh)</li><li>Xóa và thu hồi tin nhắn</li></ul><span class="pick-cta">Xem research →</span></a></div><div class="panes" id="research-panes"><dialog class="pane modal" id="momo" aria-labelledby="momo-t"><div class="modal-head"><div><h2 class="pane-title" id="momo-t">Research MoMo</h2></div><button type="button" class="lb-close" data-unpick aria-label="Đóng">Đóng ✕</button></div><div class="modal-body"><section class="card do"><p class="eyebrow">Làm trong Claude Code</p><h3>Gõ vào ô chat của Claude Code</h3><div class="do-row"><p>Bắt đầu research</p><div class="cmd"><span>“Research nguyên tắc UXW cho MoMo”</span><button type="button" class="copy" data-copy="Research nguyên tắc UXW cho MoMo">Sao chép</button></div></div></section></div></dialog><dialog class="pane modal" id="zalo" aria-labelledby="zalo-t"><div class="modal-head"><div><h2 class="pane-title" id="zalo-t">Research Zalo</h2></div><button type="button" class="lb-close" data-unpick aria-label="Đóng">Đóng ✕</button></div><div class="modal-body"><p class="muted">Mỗi lần research một khối, mới nhất ở trên. Bấm vào để mở hoặc thu gọn.</p><details class="card lan" id="zalo-lan-5" open><summary><span class="lan-n">Lần 5<small>14/12/2026</small></span><span class="lan-t"><b>Đặt tên gợi nhớ cho bạn bè</b><span class="chips"><span class="chip">2 đề xuất</span><span class="chip st-ok">2 đã duyệt</span><span class="chip">3 ảnh</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Đề xuất 2 nguyên tắc, đã duyệt cả 2. Chỗ đặt tên gợi nhớ phải nói ai thấy tên đó; chưa đặt tên thì hiện nhãn hành động &quot;Đặt tên gợi nhớ&quot;.</blockquote>
 <h4>Nguyên tắc đề xuất</h4>
 <h5><a class="anchor" id="zalo-r-012"></a>R-012 Nói rõ ai thấy tên gợi nhớ</h5>
 <p><strong>Trạng thái:</strong> <span class="chip st-ok">đã duyệt</span> → <a href="nguyen-tac.html#d-soc-020">D-SOC-020</a></p>
@@ -542,7 +545,7 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
   <img alt="">
   <p class="lb-cap"></p>
 </dialog>
-<footer>Cập nhật lần cuối 15/12/2026 23:29 · Muốn cập nhật trang: gõ “Cập nhật platform” trong Claude Code, rồi tải lại trang.</footer>
+<footer>Cập nhật lần cuối 15/12/2026 23:40 · Muốn cập nhật trang: gõ “Cập nhật platform” trong Claude Code, rồi tải lại trang.</footer>
 <script>
 // Tab dùng chung: <nav data-tabs="id"> điều khiển các .view nằm trong #id.
 var bars = {};
