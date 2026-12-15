@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sản phẩm · UX Writing Platform</title>
+<link rel="icon" type="image/png" href="logo.png?v=13b0af63">
+<link rel="apple-touch-icon" href="logo.png?v=13b0af63">
 <style>
 /* Style tham khảo labs.google: nền kem ấm, chữ lớn, thẻ trắng bo tròn, nút viên thuốc, mảng màu pastel. */
 :root {
@@ -32,7 +34,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 /* Thanh trên */
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500; text-decoration: none; letter-spacing: -.2px; }
-.brand i { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(from 200deg, #4285f4, #34a853, #fbbc04, #ea4335, #4285f4); display: inline-block; }
+.brand img { width: 30px; height: 30px; mix-blend-mode: multiply; }
 .top nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .top nav a { text-decoration: none; padding: 8px 16px; border-radius: 999px; font-size: 15px; color: var(--ink-2); }
 .top nav a:hover { background: #e9e3dc; color: var(--ink); }
@@ -398,7 +400,7 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html"><i aria-hidden="true"></i>UX Writing Platform</a>
+  <a class="brand" href="index.html"><img src="logo.png?v=13b0af63" alt="" width="30" height="30">UX Writing Platform</a>
   <nav aria-label="Trang"><a href="index.html">Cách dùng</a><a href="san-pham.html" class=on>Sản phẩm</a><a href="research.html">Research</a><a href="nguyen-tac.html">Luật</a><a href="ket-qua.html">Copy đã viết</a></nav>
 </header>
 <main>
@@ -515,7 +517,7 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
   <img alt="">
   <p class="lb-cap"></p>
 </dialog>
-<footer>Cập nhật lần cuối 15/12/2026 15:21 · Muốn cập nhật trang: gõ “Cập nhật platform” trong Claude Code, rồi tải lại trang.</footer>
+<footer>Cập nhật lần cuối 15/12/2026 15:43 · Muốn cập nhật trang: gõ “Cập nhật platform” trong Claude Code, rồi tải lại trang.</footer>
 <script>
 // Tab dùng chung: <nav data-tabs="id"> điều khiển các .view nằm trong #id.
 var bars = {};

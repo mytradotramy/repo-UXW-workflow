@@ -6,6 +6,7 @@
 điền vào platform/template.html, ghi ra platform/dist/. Không sửa tay dist/: chạy lại script.
 Chỉ dùng thư viện chuẩn của Python 3 (không cần cài gì).
 """
+import hashlib
 import html
 import re
 import shutil
@@ -1065,12 +1066,17 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
+    if (HERE / "logo.png").exists():  # logo + favicon
+        shutil.copy(HERE / "logo.png", DIST / "logo.png")
     built = datetime.now().strftime("%d/%m/%Y %H:%M")
+    # Thêm mã theo nội dung ảnh vào link, để trình duyệt tải lại favicon khi đổi logo (không dùng bản cũ trong cache).
+    logo = HERE / "logo.png"
+    logo_url = f"logo.png?v={hashlib.md5(logo.read_bytes()).hexdigest()[:8]}" if logo.exists() else "logo.png"
     for fname, content in pages.items():
         title = next(t for f, _, t in PAGES if f == fname)
         nav = "".join(f'<a href="{f}"{" class=on" if f == fname else ""}>{t}</a>' for f, _, t in PAGES)
         page = (tpl.replace("{{title}}", esc(title)).replace("{{nav}}", nav)
-                .replace("{{content}}", content).replace("{{built}}", built))
+                .replace("{{content}}", content).replace("{{built}}", built).replace("{{logo}}", logo_url))
         (DIST / fname).write_text(page, encoding="utf-8")
     print(f"Đã build {len(pages)} trang vào {DIST.relative_to(ROOT)}/ — mở platform/dist/index.html")
     print(f"  {len(products)} sản phẩm, {len(general['rules'])} luật chung, {sum(len(d['rules']) for d in domains)} luật domain, {len(outputs)} màn đã viết")
