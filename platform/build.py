@@ -781,7 +781,7 @@ REQ_CHIP = ' <span class="chip st-no">bắt buộc</span>'
 
 def page_products(products, req, outputs):
     out = [hero("Sản phẩm", "Hồ sơ sản phẩm – nền tảng cho những microcopy chính xác",
-                "Quản lý hồ sơ sản phẩm gồm người dùng, giọng văn, thuật ngữ và màn hình. Claude sẽ đọc hồ sơ mỗi khi viết copy. "
+                "Quản lý hồ sơ sản phẩm gồm người dùng, giọng văn, thuật ngữ và màn hình. Agent sẽ đọc hồ sơ mỗi khi viết copy. "
                 "Hồ sơ càng đầy đủ, copy càng sát với sản phẩm.", blob="c")]
     items = []
     for p in products:
@@ -952,7 +952,7 @@ def page_home(general, domains, products, outputs, ev):
     ex = PNAME.get("zalo") or (products[0]["name"] if products else "Zalo")
     steps = [
         ("1", "Tạo hồ sơ sản phẩm", f"Setup sản phẩm mới: {ex}",
-         f"Claude hỏi bạn về người dùng, giọng văn, thuật ngữ, các màn hình. Thay {ex} bằng tên sản phẩm của bạn.", "san-pham.html", "Xem hồ sơ mẫu"),
+         f"Agent hỏi bạn về người dùng, giọng văn, thuật ngữ, các màn hình. Thay {ex} bằng tên sản phẩm của bạn.", "san-pham.html", "Xem hồ sơ mẫu"),
         ("2", "Research nguyên tắc UXW", f"Research nguyên tắc UXW cho {ex}",
          "Không bắt buộc. Agent xem app tương tự, đề xuất nguyên tắc kèm ảnh, bạn duyệt từng nguyên tắc.", "research.html", "Xem research mẫu"),
         ("3", "Viết copy", f"Viết copy hộp thoại xác nhận xóa trò chuyện cho {ex}",
@@ -1000,7 +1000,7 @@ def page_home(general, domains, products, outputs, ev):
     <ol>
       <li>Mở app <b>Claude</b> trên máy tính, chọn tab <b>Code</b>.</li>
       <li>Chọn mở thư mục, chọn thư mục repo này.</li>
-      <li>Gõ yêu cầu vào ô chat bằng tiếng Việt bình thường, như nhắn cho đồng nghiệp. Thiếu thông tin thì Claude sẽ hỏi lại.</li>
+      <li>Gõ yêu cầu vào ô chat bằng tiếng Việt bình thường, như nhắn cho đồng nghiệp. Thiếu thông tin thì Agent sẽ hỏi lại.</li>
     </ol></div>
   </div>
   <div class="steps">{step_html}</div>
@@ -1008,7 +1008,7 @@ def page_home(general, domains, products, outputs, ev):
 <p class="eyebrow center">Sản phẩm đã có</p>
 <section class="prods">{prod_html}</section>
 <section class="card flow">
-  <p class="eyebrow">Khi bạn nhờ viết copy, Claude làm gì</p>
+  <p class="eyebrow">Khi bạn nhờ viết copy, Agent làm gì</p>
   <ol class="flow-list">
     <li><b>Hiểu yêu cầu</b><span>màn nào, sản phẩm nào</span></li>
     <li><b>Kiểm tra hồ sơ</b><span>thiếu thông tin bắt buộc thì hỏi bạn trước</span></li>
