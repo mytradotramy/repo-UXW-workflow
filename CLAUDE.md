@@ -9,6 +9,8 @@ File này chỉ chỉ đường. Không chứa luật viết. Luật nằm trong
 | Viết, sửa, rà copy cho một màn / component | `write-microcopy` |
 | Setup sản phẩm đầu tiên, thêm sản phẩm mới, bổ sung thông tin sản phẩm | `setup-new-product` |
 | Research sản phẩm tương tự, đề xuất luật, duyệt luật đề xuất | `research-rules` |
+| Chạy eval, so trước/sau khi sửa luật | Làm theo hướng dẫn đầu `evals.yaml` (không phải skill) |
+| Cập nhật / build / xem platform | Chạy `python3 platform/build.py`, báo người dùng mở `platform/dist/index.html` |
 
 Skill nằm ở `.claude/skills/{tên}/SKILL.md`. "Product" = sản phẩm thật (ví dụ Zalo), không phải workflow.
 

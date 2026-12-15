@@ -58,7 +58,7 @@ Nói về người khác thì dùng tên hiển thị của họ. Bản en cần
 ### <a id="d-soc-007"></a>D-SOC-007 Thông báo: ai + làm gì + ở đâu
 `lang: all`
 Thông báo đẩy và thông báo trong app bắt đầu bằng tên người (hoặc nhóm), rồi hành động, rồi nơi xảy ra nếu cần. Không dùng thông báo chung chung. Người dùng bật ẩn nội dung xem trước thì chỉ nói ai và loại hành động, không lộ nội dung (G-004).
-- Đúng: "Lan đã nhắc tới bạn trong Gia đình" / "Lan mentioned you in Family"; khi ẩn xem trước: "Tin nhắn mới từ Lan" / "New message from Lan".
+- Đúng: "Lan đã nhắc tới bạn trong Gia đình" / "Lan mentioned you in Gia đình"; khi ẩn xem trước: "Tin nhắn mới từ Lan" / "New message from Lan".
 - Sai: "Bạn có thông báo mới" / "You have a new notification"; hiện nội dung tin khi người dùng đã bật ẩn.
 
 ### <a id="d-soc-008"></a>D-SOC-008 Thời gian tương đối cho hoạt động gần
@@ -70,8 +70,9 @@ Dưới 1 phút: "Vừa xong" / "Just now". Dưới 1 giờ: số phút. Trong n
 ### <a id="d-soc-009"></a>D-SOC-009 Trạng thái tin nhắn ngắn, gửi lỗi có cách sửa tại chỗ
 `lang: all`
 Nhãn trạng thái tin nhắn là một từ hoặc cụm ngắn, dùng cố định trong sản phẩm (đang gửi, đã gửi, đã nhận, đã xem). Gửi lỗi: nói chưa gửi được và đặt hành động thử lại ngay cạnh tin nhắn, không bắt người dùng gõ lại (G-008).
-- Đúng: "Chưa gửi được. Chạm để thử lại" / "Not sent. Tap to retry"
-- Sai: "Lỗi" / "Error"; bắt người dùng xóa tin rồi gửi lại.
+Nhãn cho trình đọc màn hình (G-001): trạng thái + hành động, không dùng từ chỉ thao tác cảm ứng ("chạm", "tap").
+- Đúng: "Chưa gửi được. Chạm để thử lại" / "Not sent. Tap to retry"; nhãn trình đọc màn hình: "Tin nhắn chưa gửi được. Gửi lại" / "Message not sent. Resend"
+- Sai: "Lỗi" / "Error"; bắt người dùng xóa tin rồi gửi lại; nhãn trình đọc màn hình "Chạm để thử lại".
 
 ---
 
@@ -96,8 +97,8 @@ Khi gỡ nội dung, hạn chế hoặc khóa tài khoản: nói nội dung nào
 ### <a id="d-soc-012"></a>D-SOC-012 Hiện số thành viên dưới tên nhóm
 `lang: all`
 Đầu màn trò chuyện nhóm và màn thông tin nhóm luôn có dòng phụ dưới tên nhóm: số + "thành viên". Không dùng số trong ngoặc, vì người dùng phổ thông có thể không hiểu số đó là gì.
-- Đúng: "Gia đình" + dòng phụ "5 thành viên" / "Family" + "5 members"
-- Sai: "Gia đình (5)" / "Family (5)"; chỉ có tên nhóm.
+- Đúng: "Gia đình" + dòng phụ "5 thành viên" / "Gia đình" + "5 members"
+- Sai: "Gia đình (5)" ở cả hai bản; chỉ có tên nhóm.
 Nguồn: [research.md R-001](../../products/zalo/research.md#r-001) (Zalo, 14/12/2026).
 
 ### <a id="d-soc-013"></a>D-SOC-013 Phân biệt "mời" và "thêm"

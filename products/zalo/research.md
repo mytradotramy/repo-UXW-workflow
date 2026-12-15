@@ -7,6 +7,9 @@ Không đọc file này khi viết copy.
 | --- | --- | --- | --- | --- | --- |
 | [5](#lan-5) | 14/12/2026 | Đặt tên gợi nhớ cho bạn bè | R-012 → R-013 | 2 | 0 |
 | [4](#lan-4) | 14/12/2026 | Tìm kiếm trò chuyện | R-008 → R-011 | 4 | 0 |
+| [3](#lan-3) | 14/12/2026 | Xóa tin nhắn (chạy thử luồng ảnh) | — | 0 | 0 |
+| [2](#lan-2) | 14/12/2026 | Xóa và thu hồi tin nhắn | R-005 → R-007 | 3 | 0 |
+| [1](#lan-1) | 14/12/2026 | Thêm bạn bè vào nhóm | R-001 → R-004 | 4 | 0 |
 
 ## <a id="lan-5"></a>Lần 5 — 14/12/2026 — Đặt tên gợi nhớ cho bạn bè
 
@@ -50,9 +53,7 @@ Không đọc file này khi viết copy.
 - Thuật ngữ: Messenger gọi là "nickname", WeChat gọi là "tên ghi chú" (remark). Đã chốt trong glossary: "tên gợi nhớ" / "alias".
 - WeChat: nút "Xong" mờ cho tới khi tên thay đổi; ô nhập điền sẵn tên hiện tại, có nút xóa nhanh. Messenger: hộp thoại Hủy / Lưu, ô nhập có nút xóa nhanh. Khớp G-006, G-007.
 - Messenger đặt lối vào "Biệt danh" ngay ở thông tin trò chuyện, cạnh Hồ sơ, Tìm kiếm, Tùy chỉnh (`messenger-nickname-01-chat-info.png`).
-| [3](#lan-3) | 14/12/2026 | Xóa tin nhắn (chạy thử luồng ảnh) | — | 0 | 0 |
-| [2](#lan-2) | 14/12/2026 | Xóa và thu hồi tin nhắn | R-005 → R-007 | 3 | 0 |
-| [1](#lan-1) | 14/12/2026 | Thêm bạn bè vào nhóm | R-001 → R-004 | 4 | 0 |
+
 
 ## <a id="lan-4"></a>Lần 4 — 14/12/2026 — Tìm kiếm trò chuyện
 

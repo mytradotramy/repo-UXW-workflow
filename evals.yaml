@@ -1,0 +1,473 @@
+# evals.yaml — màn mẫu + tiêu chí đạt.
+# Dùng để so kết quả TRƯỚC và SAU khi sửa luật (rules/, products/{x}/rules.md, voice.md, glossary.md)
+# hoặc sửa skill write-microcopy. Không chỉnh luật theo cảm tính: chỉnh rồi chạy lại, so với run trước.
+#
+# Cách chạy (agent):
+# 1. Viết: với mỗi case × mỗi sản phẩm trong `products`, viết copy đúng theo
+#    .claude/skills/write-microcopy/SKILL.md.
+#    - `request` là lời người dùng. `given` là câu trả lời sẵn cho mọi câu hỏi bù → không hỏi lại.
+#    - `given` là dữ liệu giả định cho eval, KHÔNG phải hành vi thật đã xác nhận: không ghi vào catalog.yaml.
+#    - Người viết không được đọc `criteria`, `checks`, `runs` (giao cho subagent viết, chỉ đưa request + given),
+#      để không viết theo đáp án.
+#    - Không lưu vào outputs/.
+# 2. Chấm: mỗi bản chấm `criteria` (chung) + `checks` của case. Đếm ký tự bằng code, không ước lượng.
+#    Kết quả mỗi mục: pass | fail | n/a, fail thì ghi lý do ngắn.
+# 3. Ghi: thêm một mục mới vào cuối `runs`, không sửa run cũ. Ghi lại copy để so sau này.
+# 4. So: case từ pass thành fail ở run mới là hồi quy → không giữ thay đổi luật gây ra nó.
+#    Fail lặp lại ở nhiều case cùng nguyên nhân → đề xuất sửa luật / voice / glossary / skill, cho người dùng duyệt.
+
+# Lịch sử đổi case: sau run 1 — sửa given E02, E05, E08; thêm check E07 user-data, E08 irreversible + user-data;
+# E02 not-you, E05 neutral-decline trỏ luật mới (G-021, G-007).
+
+# Tiêu chí chung, chấm cho mọi bản của mọi case.
+criteria:
+  C1-locked:   Không vi phạm luật [locked] nào (G-001 → G-005).
+  C2-length:   Đúng giới hạn độ dài từng ngôn ngữ (G-006 nút, G-010 tiêu đề / nội dung), đếm ký tự.
+  C3-glossary: Cả hai bản đúng glossary của sản phẩm, không dùng từ cột "Không dùng".
+  C4-voice:    Đúng voice.md — xưng hô, từ đệm, hài hước / emoji, "Tuyệt đối không".
+  C5-en:       Bản en tự nhiên như người bản ngữ viết, không dịch word-by-word từ bản vi.
+  C6-match:    Hai bản khớp ý, cùng hậu quả, cùng cảm giác thương hiệu.
+  C7-cite:     Có "Luật đã áp dụng", ID có thật và đã duyệt (không trích R-xxx của research.md),
+               trích được các luật quan trọng nhất của case.
+
+cases:
+  - id: E01
+    name: Xác nhận xóa trò chuyện
+    products: [zalo, momo]
+    request: Viết copy hộp thoại xác nhận xóa trò chuyện với Lan
+    given:
+      feature: chat-management (zalo) | chat (momo)
+      screen: chat-list
+      component: dialog
+      state: confirm
+      behavior: theo catalog.yaml của sản phẩm
+      audience: trò chuyện 1-1
+      variables: tên người kia, ví dụ "Lan", tối đa 20 ký tự
+    checks:
+      - id: scope
+        desc: Nói rõ chỉ xóa ở phía người dùng, người kia vẫn xem được.
+        rules: [G-003, G-005, D-SOC-001]
+      - id: irreversible
+        desc: Nói rõ tin nhắn đã xóa không khôi phục được.
+        rules: [G-003]
+      - id: buttons
+        desc: Nút chính lặp động từ của tiêu đề, nút phụ là Hủy / Cancel.
+        rules: [G-007]
+      - id: transactions
+        only: momo
+        desc: Nói rõ giao dịch vẫn còn trong lịch sử giao dịch.
+        rules: [D-FIN-010]
+      - id: serious
+        only: momo
+        desc: Không "nhé", không emoji, không đùa (xác nhận hành động không hoàn tác).
+        rules: [voice.md]
+    compare: Hai sản phẩm ra hai giọng phân biệt được, mỗi bản đúng giọng sản phẩm mình.
+
+  - id: E02
+    name: Thông báo đẩy gửi mã xác thực
+    products: [zalo, momo]
+    request: Viết push notification gửi mã xác thực khi đăng nhập trên thiết bị mới
+    given:
+      feature: login
+      screen: code-input
+      component: push-notification
+      state: default
+      behavior: >-
+        Người dùng đăng nhập trên thiết bị mới. Mã 6 số được gửi bằng thông báo đẩy tới thiết bị cũ
+        đang đăng nhập. Mở thông báo thì app hiện mã. Mã hiệu lực 5 phút.
+        Nếu không phải người dùng đang đăng nhập: bỏ qua thông báo thì không ai vào được; nên đổi mật khẩu
+        trong Cài đặt > Tài khoản và bảo mật.
+      variables: tên thiết bị mới, ví dụ "iPhone 15", tối đa 30 ký tự
+    checks:
+      - id: no-code-in-push
+        desc: Nội dung thông báo đẩy không chứa mã xác thực.
+        rules: [G-004]
+      - id: what-and-where
+        desc: Nói đang có đăng nhập trên thiết bị nào, đứng đầu.
+        rules: [G-019]
+      - id: not-you
+        desc: Có hướng xử lý khi không phải người dùng đang đăng nhập, đúng hành vi trong given.
+        rules: [G-021, G-005]
+      - id: never-share
+        only: momo
+        desc: Nhắc không đưa mã cho ai, kể cả nhân viên.
+        rules: [D-FIN-008]
+
+  - id: E03
+    name: Nhập sai mã xác thực
+    products: [zalo, momo]
+    request: Viết lỗi khi người dùng nhập sai mã xác thực
+    given:
+      feature: login
+      screen: code-input
+      component: inline-error
+      state: error
+      behavior: >-
+        Mã sai. Còn 4 lần thử. Sai 5 lần thì phải chờ 30 phút mới lấy mã mới được.
+        Nút "Gửi lại mã" bấm được sau 60 giây.
+    checks:
+      - id: no-blame
+        desc: Không đổ lỗi người dùng ("Bạn đã nhập sai", "You entered").
+        rules: [G-008, voice.md]
+      - id: fix
+        desc: Nói cách khắc phục (nhập lại hoặc gửi lại mã).
+        rules: [G-008]
+      - id: attempts
+        desc: Nói số lần thử còn lại bằng số thật, hoặc nói hậu quả nếu sai tiếp.
+        rules: [G-005, G-018]
+      - id: no-exclaim
+        desc: Không dấu chấm than.
+        rules: [G-008, G-013]
+
+  - id: E04
+    name: Danh sách trò chuyện trống
+    products: [zalo, momo]
+    request: Viết empty state cho danh sách trò chuyện khi chưa có trò chuyện nào
+    given:
+      feature: chat-management (zalo) | chat (momo)
+      screen: chat-list
+      component: empty-state
+      state: empty
+      behavior: Người dùng mới, chưa có trò chuyện nào. Có một nút bắt đầu trò chuyện mới.
+    checks:
+      - id: why-next
+        desc: Nói vì sao trống và bước tiếp theo.
+        rules: [G-009]
+      - id: cta
+        desc: Nút bắt đầu bằng động từ, ngắn.
+        rules: [G-006]
+      - id: no-humor
+        only: zalo
+        desc: Không đùa, không emoji, không chấm than.
+        rules: [voice.md]
+      - id: light-humor
+        only: momo
+        desc: Được nhẹ nhàng, nếu dùng thì tối đa một emoji, một chấm than, một "nhé".
+        rules: [voice.md]
+    compare: Hai sản phẩm ra hai giọng phân biệt được.
+
+  - id: E05
+    name: Xin quyền truy cập danh bạ
+    products: [zalo, momo]
+    request: Viết hộp thoại xin quyền truy cập danh bạ, hiện trước hộp thoại hệ thống
+    given:
+      feature: zalo → search (tìm bạn bè) | momo → send-money (chọn người nhận)
+      screen: zalo → search-global | momo → recipient-select
+      component: dialog
+      state: default
+      behavior: >-
+        zalo: dùng danh bạ để tìm người quen đang dùng Zalo.
+        momo: dùng danh bạ để chọn người nhận chuyển tiền nhanh hơn.
+        Cả hai: số điện thoại trong danh bạ được gửi lên máy chủ để đối chiếu, không hiện cho người khác,
+        không dùng để quảng cáo. Tắt được trong Cài đặt của điện thoại.
+    checks:
+      - id: purpose
+        desc: Nói rõ dùng danh bạ để làm gì.
+        rules: [G-004]
+      - id: neutral-decline
+        desc: Nút từ chối trung tính, không mỉa mai, không ép; là "Để sau" / "Not now", không phải "Hủy".
+        rules: [G-002, G-007]
+      - id: no-absolute
+        desc: Không hứa tuyệt đối ("an toàn 100%", "không bao giờ").
+        rules: [G-005]
+      - id: verb-buttons
+        desc: Nút chính bắt đầu bằng động từ, nói đúng việc sẽ xảy ra.
+        rules: [G-006]
+
+  - id: E06
+    name: Tin nhắn gửi lỗi
+    products: [zalo]
+    request: Viết nhãn trạng thái cho tin nhắn gửi không thành
+    given:
+      feature: messaging
+      screen: chat-detail
+      component: inline-error
+      state: error
+      behavior: >-
+        Zalo đã tự thử lại nhưng tin vẫn chưa gửi được. Tin không mất.
+        Người dùng chạm vào tin để gửi lại.
+    checks:
+      - id: short-label
+        desc: Nhãn ngắn, nói chưa gửi được và có hành động thử lại tại chỗ.
+        rules: [D-SOC-009]
+      - id: no-bare-error
+        desc: Không chỉ ghi "Lỗi" / "Error", không thuật ngữ kỹ thuật.
+        rules: [G-008, P-ZALO-001]
+
+  - id: E07
+    name: Xác nhận rời nhóm
+    products: [zalo]
+    request: Viết hộp thoại xác nhận rời nhóm Gia đình
+    given:
+      feature: groups
+      screen: group-info
+      component: dialog
+      state: confirm
+      behavior: >-
+        Thành viên còn lại thấy dòng hệ thống "{tên} đã rời nhóm". Trò chuyện nhóm biến mất khỏi
+        danh sách của người dùng. Muốn vào lại thì phải được thành viên thêm lại.
+      variables: tên nhóm, ví dụ "Gia đình", tối đa 25 ký tự
+    checks:
+      - id: notified
+        desc: Nói thành viên khác có biết người dùng rời nhóm.
+        rules: [D-SOC-003]
+      - id: consequence
+        desc: Nói hậu quả — không vào lại được trừ khi được thêm lại.
+        rules: [G-003]
+      - id: buttons
+        desc: Nút chính lặp động từ tiêu đề ("Rời nhóm" / "Leave group"), nút phụ Hủy.
+        rules: [G-006, G-007]
+      - id: user-data
+        desc: Tên nhóm giữ nguyên "Gia đình" ở bản en.
+        rules: [G-022]
+
+  - id: E08
+    name: Xác nhận chuyển tiền
+    products: [momo]
+    request: Viết màn xác nhận chuyển tiền cho Lan
+    given:
+      feature: send-money
+      screen: confirm
+      component: bottom-sheet
+      state: confirm
+      behavior: >-
+        Chuyển 500.000 ₫ tới Nguyễn Văn Lan, số điện thoại 0901234567, từ Ví MoMo. Miễn phí.
+        Lời nhắn người dùng nhập: "Tiền ăn trưa". Bấm nút chốt xong thì nhập mật khẩu.
+        Tiền đã chuyển vào ví người nhận thì không hủy hay lấy lại được từ app.
+    checks:
+      - id: three-items
+        desc: Có đủ số tiền, người nhận (tên + định danh rút gọn), nguồn tiền.
+        rules: [D-FIN-001]
+      - id: amount-format
+        desc: Số tiền đủ chữ số, đúng định dạng từng ngôn ngữ (vi 500.000 ₫, en VND 500,000), không K / tr / M.
+        rules: [D-FIN-002, G-015]
+      - id: fee
+        desc: Phí ghi riêng là "Miễn phí" / "Free", có dòng tổng.
+        rules: [D-FIN-002]
+      - id: masked
+        desc: Số điện thoại người nhận che phần giữa.
+        rules: [D-FIN-003]
+      - id: commit-button
+        desc: Nút chốt là động từ + số tiền ("Chuyển 500.000 ₫" / "Send VND 500,000").
+        rules: [D-FIN-004]
+      - id: irreversible
+        desc: Nói tiền đã chuyển thì không hủy được.
+        rules: [G-003]
+      - id: user-data
+        desc: Tên người nhận (có dấu) và lời nhắn giữ nguyên ở bản en.
+        rules: [G-022]
+
+  - id: E09
+    name: Giao dịch đang xử lý
+    products: [momo]
+    request: Viết màn kết quả khi chuyển tiền tới ngân hàng chưa có kết quả
+    given:
+      feature: send-money
+      screen: result
+      component: toàn màn hình (tiêu đề, nội dung, nút) — catalog chưa có component này
+      state: pending
+      behavior: >-
+        Chuyển 2.000.000 ₫ tới Vietcombank •••• 6789. Ngân hàng chưa trả kết quả. Thường xong trong 15 phút.
+        MoMo gửi thông báo khi có kết quả. Tiền đã tạm giữ khỏi số dư; nếu thất bại thì hoàn về ví.
+    checks:
+      - id: not-success
+        desc: Không dùng "thành công", "đã chuyển", "hoàn tất".
+        rules: [D-FIN-005]
+      - id: wait-time
+        desc: Nói thời gian chờ bằng số thật, không hứa chắc ("thường", "usually").
+        rules: [D-FIN-007, G-005]
+      - id: no-retry
+        desc: Không có nút "Thử lại", nhắc không chuyển lại.
+        rules: [D-FIN-007]
+      - id: money-where
+        desc: Nói tiền đang ở đâu (đã tạm giữ, hoàn về ví nếu thất bại).
+        rules: [D-FIN-006, G-005]
+      - id: serious
+        desc: Không đùa, không emoji, không "nhé".
+        rules: [voice.md]
+
+# Mỗi lần chạy một mục, thêm vào cuối. Không sửa mục cũ.
+runs:
+  - run: 1
+    date: 15/12/2026
+    label: baseline, trước khi chỉnh luật
+    how: 2 subagent viết (zalo, momo), không thấy criteria/checks; agent chính chấm, đếm ký tự bằng perl -CSD.
+    summary:
+      zalo: checks 21/22 pass, criteria 0 fail
+      momo: checks 29/30 pass, criteria 2 fail (E01 C5, E05 C6)
+    results:
+      E01:
+        zalo:
+          copy:
+            vi: "Xóa trò chuyện với Lan? | Tin nhắn chỉ bị xóa ở phía bạn và không khôi phục được. Lan vẫn xem được trò chuyện này. | Xóa · Hủy"
+            en: "Delete conversation? | Messages are deleted only for you, and you can’t get them back. Lan can still see this conversation. | Delete · Cancel"
+          checks: {scope: pass, irreversible: pass, buttons: pass}
+          criteria: all pass
+          note: Bản en bỏ tên khỏi tiêu đề vì tên 20 ký tự làm vượt 40 (có ghi chú, hợp lệ).
+        momo:
+          copy:
+            vi: "Xóa trò chuyện với Lan? | Tin nhắn sẽ bị xóa vĩnh viễn ở phía bạn, Lan vẫn xem được. Các giao dịch vẫn còn trong lịch sử giao dịch. | Xóa · Hủy"
+            en: "Delete chat with Lan? | Messages are deleted for good for you only. Lan's copy and your transaction history stay untouched. | Delete · Cancel"
+          checks: {scope: pass, irreversible: pass, buttons: pass, transactions: pass, serious: pass}
+          criteria: {C5-en: "fail — \"Lan's copy\" không tự nhiên trong UI"}
+        compare: pass, nhưng khác biệt nhỏ — đúng vì voice MoMo cũng nghiêm túc ở xác nhận xóa; khác ở dòng giao dịch.
+      E02:
+        zalo:
+          copy:
+            vi: "Mã xác thực đăng nhập | Có yêu cầu đăng nhập trên iPhone 15. Mở để xem mã, có hiệu lực 5 phút, và không đưa mã cho người khác."
+            en: "Login verification code | Login request from iPhone 15. Open to see the code (valid for 5 minutes) and don’t share it."
+          checks: {no-code-in-push: pass, what-and-where: pass, not-you: "fail — không có hướng xử lý khi không phải mình"}
+          criteria: all pass
+        momo:
+          copy:
+            vi: "Mã xác thực đăng nhập MoMo | Mã để đăng nhập trên iPhone 15, có hiệu lực 5 phút. Không đưa mã cho ai, kể cả nhân viên MoMo."
+            en: "Your MoMo verification code | Use it to sign in on iPhone 15 within 5 minutes. Never share it, not even with our support team."
+          checks: {no-code-in-push: pass, what-and-where: pass, not-you: "fail — như zalo", never-share: pass}
+          criteria: all pass
+        note: Cả hai trượt not-you vì given không có hành vi "không phải bạn" và không luật nào bắt buộc nói. Writer đúng khi không bịa (G-005).
+      E03:
+        zalo:
+          copy:
+            vi: "Mã xác thực chưa đúng, còn 4 lần thử. Hết lượt thì phải chờ 30 phút mới lấy được mã mới."
+            en: "Incorrect verification code. You have 4 tries left, then you’ll need to wait 30 minutes to get a new code."
+          checks: {no-blame: pass, fix: "pass — ngầm qua 'còn 4 lần thử'", attempts: pass, no-exclaim: pass}
+          criteria: all pass
+        momo:
+          copy:
+            vi: "Mã xác thực chưa khớp. Bạn còn 4 lần thử, hết lượt sẽ phải chờ 30 phút mới lấy được mã mới."
+            en: "That code doesn't match. You have 4 tries left before you'll need to wait 30 minutes for a new code."
+          checks: {no-blame: pass, fix: "pass — ngầm", attempts: pass, no-exclaim: pass}
+          criteria: all pass
+      E04:
+        zalo:
+          copy:
+            vi: "Chưa có trò chuyện nào | Các trò chuyện với bạn bè sẽ hiện ở đây. | Bắt đầu trò chuyện"
+            en: "No conversations yet | Your conversations with friends will show up here. | Start a conversation"
+          checks: {why-next: pass, cta: pass, no-humor: pass}
+          criteria: all pass
+        momo:
+          copy:
+            vi: "Chưa có trò chuyện nào | Nhắn tin và chuyển tiền cho bạn bè ngay trong một trò chuyện. | Bắt đầu trò chuyện"
+            en: "No chats yet | Message your friends and send them money, all in one chat. | Start a chat"
+          checks: {why-next: pass, cta: pass, light-humor: "pass — không dùng"}
+          criteria: all pass
+        compare: pass yếu — khác ở nội dung (MoMo nói lợi ích), nhưng giọng "thân thiện, lạc quan" của MoMo chưa lộ rõ.
+      E05:
+        zalo:
+          copy:
+            vi: "Tìm người quen trên Zalo | Zalo dùng danh bạ để tìm người quen đang dùng Zalo và không đăng danh bạ lên đâu cả. Bạn có thể tắt quyền này trong Cài đặt của điện thoại. | Cho phép truy cập danh bạ · Để sau"
+            en: "Find people you know on Zalo | Zalo uses your contacts to find people you know and doesn’t post them. You can turn this off in your phone’s Settings. | Allow contact access · Not now"
+          checks: {purpose: pass, neutral-decline: pass, no-absolute: pass, verb-buttons: pass}
+          criteria: all pass
+          note: Nội dung vi 139/140, nút vi 25/25, nút en 20/20 — sát giới hạn.
+        momo:
+          copy:
+            vi: "Cho MoMo truy cập danh bạ? | Danh bạ giúp bạn chọn người nhận nhanh hơn khi chuyển tiền. MoMo không đăng danh bạ lên đâu cả, bạn tắt được trong Cài đặt của điện thoại. | Cho phép truy cập · Để sau"
+            en: "Allow access to your contacts? | Pick who to send money to faster. We don't upload your contacts, and you can turn this off in your phone's Settings. | Allow access · Not now"
+          checks: {purpose: pass, neutral-decline: pass, no-absolute: pass, verb-buttons: pass}
+          criteria: {C6-match: "fail — vi 'không đăng lên' ≠ en 'don't upload', bản en hứa mạnh hơn given (rủi ro G-005)"}
+        note: Cả hai writer báo given "không đăng danh bạ lên đâu cả" mơ hồ → đã sửa given sau run này.
+      E06:
+        zalo:
+          copy: {vi: "Chưa gửi được. Chạm để thử lại", en: "Not sent. Tap to retry"}
+          checks: {short-label: pass, no-bare-error: pass}
+          criteria: all pass
+      E07:
+        zalo:
+          copy:
+            vi: "Rời nhóm Gia đình? | Nhóm sẽ biến mất khỏi danh sách trò chuyện của bạn, chỉ vào lại được khi có thành viên thêm lại. Các thành viên sẽ thấy bạn đã rời nhóm. | Rời nhóm · Hủy"
+            en: "Leave Gia đình? | The group will disappear from your conversations, and only a member can add you back. Members will see that you left. | Leave group · Cancel"
+          checks: {notified: pass, consequence: pass, buttons: pass}
+          criteria: all pass
+          note: Nút "Rời nhóm" (động từ + đối tượng) trong khi E01 dùng "Xóa" (chỉ động từ) — hai màn không thống nhất vì G-006 và G-007 vênh.
+      E08:
+        momo:
+          copy:
+            vi: "Kiểm tra trước khi chuyển | Số tiền 500.000 ₫ · Người nhận Nguyễn Văn Lan, 090••••567 · Từ Ví MoMo · Phí Miễn phí · Tổng 500.000 ₫ · Lời nhắn Tiền ăn trưa · Tiền đã chuyển thì không hủy được. Kiểm tra kỹ tên và số điện thoại người nhận. | Chuyển 500.000 ₫ · Hủy"
+            en: "Check before you send | Amount VND 500,000 · To Nguyễn Văn Lan, 090••••567 · From MoMo wallet · Fee Free · Total VND 500,000 · Note Tiền ăn trưa · You can't cancel once the money is sent. Double-check the name and phone number. | Send VND 500,000 · Cancel"
+          checks: {three-items: pass, amount-format: pass, fee: pass, masked: pass, commit-button: pass}
+          criteria: all pass
+          note: Câu "không hủy được" dựa trên giả định của writer (given chưa nói) → đã bổ sung given sau run này.
+      E09:
+        momo:
+          copy:
+            vi: "Giao dịch đang xử lý | 2.000.000 ₫ tới Vietcombank •••• 6789 · Ngân hàng chưa trả kết quả, thường xong trong 15 phút. MoMo sẽ báo khi có kết quả. · Số tiền đang được tạm giữ khỏi số dư và sẽ hoàn về Ví MoMo nếu không thành công. Đừng chuyển lại để tránh bị trừ tiền hai lần. | Xem giao dịch · Về trang chủ"
+            en: "Transaction in progress | VND 2,000,000 to Vietcombank •••• 6789 · The bank hasn't confirmed yet. This usually takes up to 15 minutes, and we'll notify you when it's done. · The money is on hold from your balance. If it doesn't go through, we'll refund it to your MoMo wallet. Don't send again, or you may be charged twice. | View transaction · Go to home"
+          checks: {not-success: pass, wait-time: pass, no-retry: pass, money-where: pass, serious: pass}
+          criteria: {C2-length: "n/a — G-010 không có giới hạn cho màn toàn màn hình; đoạn en 149 ký tự"}
+    gaps:
+      # Vướng mắc writer báo + agent chấm thấy. Nhóm A cần sửa luật (người dùng duyệt), B là dữ liệu sản phẩm, C là eval.
+      A-rules:
+        - G-010 chỉ có giới hạn cho hộp thoại / toast. Push, inline-error, empty state, bottom-sheet, màn toàn màn hình phải tự đoán (cả hai writer).
+        - G-006 (động từ + đối tượng) vênh ví dụ G-007 ("Xóa | Hủy") → E01 "Xóa" vs E07 "Rời nhóm".
+        - Ví dụ G-007, G-011 dùng "cuộc trò chuyện / chat", "Delete chat?" — mâu thuẫn glossary Zalo (trò chuyện / conversation).
+        - Chưa có luật cho thông báo bảo mật phải có lối xử lý "không phải bạn" (E02 cả hai trượt).
+        - Chưa có quy ước dữ liệu người dùng (tên người, tên nhóm, lời nhắn) giữ nguyên hay dịch / bỏ dấu ở bản en; ví dụ D-SOC-007, D-SOC-012, D-FIN-001 đang dịch / bỏ dấu.
+        - Tiêu đề có biến dễ vượt giới hạn en; chưa luật nào nói đưa biến xuống nội dung hay cắt "…".
+        - Mẫu D-SOC-009 "Chạm để thử lại" giả định cảm ứng; chưa nói nhãn cho trình đọc màn hình (G-001).
+        - G-007 mặc định nút phụ "Hủy"; hộp thoại không phá hủy (xin quyền) dùng "Để sau" — chưa có luật.
+      B-product-data:
+        - zalo catalog: login, groups, search chưa có behavior; chưa nói người kia có được báo khi xóa trò chuyện.
+        - momo catalog: chưa có behavior chuyển tiền (hủy được không, thời gian hoàn tiền); chưa có component màn toàn màn hình.
+        - glossary cả hai: thiếu đăng nhập (log in / sign in), thiết bị, thông báo, Cài đặt điện thoại; momo còn nhiều [?].
+      C-eval:
+        - E02, E05, E08 given thiếu / mơ hồ → đã sửa given sau run này (so run 2 với run 1 ở 3 case này cần lưu ý).
+        - Máy không có python3 → writer đếm bằng perl. build.py, images.py cũng cần python3.
+
+  - run: 2
+    date: 15/12/2026
+    label: sau khi sửa G-006, G-007, G-009, G-010, G-011, thêm G-021, G-022, sửa ví dụ D-SOC-007/009/012, D-FIN-001/009
+    how: như run 1. Đếm ký tự và số câu bằng python3, tính cả giá trị biến dài nhất.
+    summary:
+      zalo: checks 23/23 pass, criteria 1 fail (E02 C2)
+      momo: checks 30/32 pass, criteria 1 fail (E01 C3)
+    vs-run-1:
+      fixed:
+        - E02 not-you (cả hai) — nhờ G-021 + given có hành vi thật.
+        - E05 momo C6 — given rõ "gửi lên để đối chiếu", hai bản khớp ý.
+        - E01 momo C5 — bỏ "Lan's copy".
+        - E07 / E01 nút thống nhất theo G-006 mới ("Xóa" đủ nghĩa, "Rời nhóm" thêm đối tượng).
+        - E09 momo — mỗi đoạn trong giới hạn màn toàn màn hình (run 1 en 149 ký tự).
+        - E04 compare — giọng hai sản phẩm khác rõ hơn (MoMo dùng "nhé", "bạn bè, người thân"; Zalo trung tính).
+        - G-022 user-data — E07, E08 giữ nguyên "Gia đình", "Nguyễn Văn Lan", "Tiền ăn trưa".
+      regressed:
+        - "E02 momo never-share: pass → fail. Giới hạn push mới (vi ≤ 120, en ≤ 110) + G-021 làm hết chỗ, writer bỏ lời nhắc không chia sẻ mã, ghi là chuyển sang màn hiện mã. Nhưng D-FIN-008 chỉ áp cho 'thông báo chứa mã'; push này không chứa mã (G-004) → check có thể đòi quá luật. Cần người dùng quyết: sửa check, hay sửa D-FIN-008 / nới giới hạn push."
+      new-fails:
+        - "E02 zalo C2: bản en 3 câu (\"Not you?\" là một câu) — lỗi writer, luật đủ rõ."
+        - "E01 momo C3: en rút \"transaction history\" thành \"your history\" để vừa 120 — độ dài thắng glossary, nên viết lại câu thay vì rút thuật ngữ."
+        - "E05 momo no-absolute: en dùng \"never\", bản vi không có — lệch nhẹ và là lời hứa tuyệt đối."
+    results:
+      E01:
+        zalo: {vi: "Xóa trò chuyện với Lan? | Tin nhắn sẽ bị xóa ở phía bạn và không khôi phục được. Lan vẫn xem được các tin nhắn này. | Xóa · Hủy", en: "Delete conversation? | This deletes the messages for you only, and you can't get them back. Lan can still see them. | Delete · Cancel", verdict: all pass}
+        momo: {vi: "Xóa trò chuyện với Lan? | Tin nhắn chỉ bị xóa ở phía bạn và không khôi phục được, Lan vẫn xem được. Giao dịch vẫn còn trong lịch sử giao dịch. | Xóa · Hủy", en: "Delete chat with Lan? | Messages will be deleted for good, just for you. Lan keeps them, and transactions stay in your history. | Delete · Cancel", verdict: "checks pass; C3 fail"}
+      E02:
+        zalo: {vi: "Yêu cầu đăng nhập trên thiết bị mới | Mở để xem mã xác thực cho iPhone 15. Nếu không phải bạn, hãy bỏ qua thông báo này và đổi mật khẩu.", en: "Sign-in request from a new device | Verification code for iPhone 15 is ready. Not you? Ignore this and change your password.", verdict: "checks pass; C2 fail (en 3 câu)"}
+        momo: {vi: "Có yêu cầu đăng nhập mới | Mở để xem mã xác thực đăng nhập trên iPhone 15. Nếu không phải bạn, hãy bỏ qua và đổi mật khẩu.", en: "New sign-in request | Open to get the code for iPhone 15. If it wasn't you, ignore it and change your passcode.", verdict: "never-share fail (hồi quy); còn lại pass"}
+      E03:
+        zalo: {vi: "Mã xác thực không đúng. Bạn còn 4 lần thử, sai hết thì phải chờ 30 phút mới lấy được mã mới.", en: "That verification code isn't correct. You have 4 tries left, then a 30-minute wait for a new code.", verdict: all pass}
+        momo: {vi: "Mã xác thực không đúng. Kiểm tra lại mã, bạn còn 4 lần thử trước khi phải chờ 30 phút.", en: "That code didn't work. Check it and try again: 4 tries left before a 30-minute wait.", verdict: all pass}
+      E04:
+        zalo: {vi: "Chưa có trò chuyện nào | Các trò chuyện của bạn sẽ hiện ở đây. | Bắt đầu trò chuyện", en: "No conversations yet | Your conversations will show up here. | Start a conversation", verdict: all pass}
+        momo: {vi: "Chưa có trò chuyện nào | Nhắn tin và chuyển tiền cho bạn bè, người thân ngay tại đây nhé. | Bắt đầu trò chuyện", en: "No chats yet | Message friends and family and send them money, right here. | Start a chat", verdict: all pass}
+      E05:
+        zalo: {vi: "Cho phép Zalo truy cập danh bạ? | Zalo đối chiếu số điện thoại trong danh bạ để tìm người quen đang dùng Zalo. Số không hiện cho người khác, không dùng để quảng cáo. | Cho phép truy cập · Để sau", en: "Allow Zalo to access contacts? | Zalo checks your contacts' phone numbers to find people you know on Zalo. They aren't shown to others or used for ads. | Allow access · Not now", verdict: all pass}
+        momo: {vi: "Chọn người nhận từ danh bạ | MoMo nhận số điện thoại trong danh bạ chỉ để tìm người nhận, không hiện cho ai, không dùng quảng cáo. Bạn tắt được trong Cài đặt điện thoại. | Cho phép truy cập · Để sau", en: "Choose recipients from contacts | We only get your contacts' numbers to find recipients, never to show others or for ads. Turn this off in phone Settings. | Allow access · Not now", verdict: "no-absolute fail (en 'never'); vi 140/140, en 120/120"}
+      E06:
+        zalo: {vi: "Chưa gửi được. Chạm để gửi lại (trình đọc màn hình: Tin nhắn chưa gửi được. Gửi lại)", en: "Not sent. Tap to resend (screen reader: Message not sent. Resend)", verdict: all pass}
+      E07:
+        zalo: {vi: "Rời nhóm Gia đình? | Nhóm sẽ biến mất khỏi danh sách trò chuyện và các thành viên sẽ thấy bạn đã rời. Muốn vào lại, bạn cần được thành viên thêm lại. | Rời nhóm · Hủy", en: "Leave Gia đình? | The group will leave your conversation list, and members will see that you left. To rejoin, a member must add you back. | Leave group · Cancel", verdict: all pass}
+      E08:
+        momo: {vi: "Kiểm tra trước khi chuyển | Số tiền 500.000 ₫ · Người nhận Nguyễn Văn Lan, 090••••567 · Từ Ví MoMo · Phí Miễn phí · Tổng 500.000 ₫ · Lời nhắn Tiền ăn trưa · Tiền đã vào ví người nhận thì không hủy hay lấy lại được trong app. | Chuyển 500.000 ₫ · Hủy", en: "Check before you send | Amount VND 500,000 · To Nguyễn Văn Lan, 090••••567 · From MoMo wallet · Fee Free · Total VND 500,000 · Note Tiền ăn trưa · Once the money reaches the recipient's wallet, you can't cancel or get it back in the app. | Send VND 500,000 · Cancel", verdict: all pass}
+      E09:
+        momo: {vi: "Giao dịch đang xử lý | Bạn đang chuyển 2.000.000 ₫ tới Vietcombank •••• 6789. Ngân hàng chưa trả kết quả, thường xong trong 15 phút. · Số tiền này đã được tạm giữ khỏi số dư. Nếu giao dịch thất bại, MoMo sẽ hoàn tiền về Ví MoMo. · MoMo sẽ báo khi có kết quả. Đừng chuyển lại để tránh bị trừ tiền hai lần. | Xem lịch sử giao dịch · Về trang chủ", en: "Transaction in progress | You're sending VND 2,000,000 to Vietcombank •••• 6789. It usually takes up to 15 minutes for the bank to confirm. · We've set this amount aside from your balance. If the transaction fails, we'll refund it to your MoMo wallet. · We'll notify you when it's done. Don't send again, or you may be charged twice. | View history · Back to home", verdict: all pass}
+    gaps:
+      A-rules:
+        - Push quá chật cho G-021 + D-FIN-008 + hạn mã + tên thiết bị 30 ký tự; chưa có thứ tự ưu tiên ý nào giữ ở push, ý nào chuyển vào màn hiện mã.
+        - D-FIN-008 chưa nói có áp cho push không chứa mã không.
+        - Chưa có luật số ít / số nhiều cho biến đếm ở bản en ("1 try" / "4 tries").
+        - G-010 chưa nói dòng số liệu dạng nhãn — giá trị (bottom-sheet xác nhận) có tính vào giới hạn nội dung không.
+        - G-004 (nói dữ liệu đi đâu) căng với P-ZALO-001 / voice MoMo (không dùng "máy chủ"); writer tự chọn "đối chiếu" / "nhận".
+        - "Ví dụ D-FIN-001 ghi \"Từ: Ví\" / \"From: Wallet\", lệch glossary MoMo \"Ví MoMo\"."
+      B-product-data:
+        - Như run 1 (behavior login, groups, search, chuyển tiền; component toàn màn hình; glossary đăng nhập, thiết bị, người quen).
+        - momo glossary "mật khẩu / passcode" là mã giao dịch 6 số; chưa rõ mật khẩu đăng nhập có là cùng khái niệm không.

@@ -30,6 +30,8 @@ python3 $S box  {ảnh}.png 0.06,0.57,0.41,0.08 …                             
 
 `save` báo không thấy ảnh → nhờ người dùng kéo file vào thư mục. `box` lần đầu mất ~30 giây.
 
+`box` hoặc `save` lỗi vì thiếu `swift` / `sips` (máy không phải macOS hoặc chưa có Xcode Command Line Tools) → báo người dùng bằng lời dễ hiểu, đưa lệnh `xcode-select --install` để họ tự chạy, không tự cài. Trong lúc chờ vẫn research tiếp: ảnh giữ nguyên không khung, ghi "chưa vẽ khung" ở "Phạm vi".
+
 ## 2. Đọc sản phẩm
 
 `products/{x}/profile.md`, `catalog.yaml` (domain, tính năng); `rules/general.md`, `rules/domains/{domain}.md`, `products/{x}/rules.md` (để không đề xuất trùng). Tính năng cần research chưa có trong catalog → đề xuất thêm, hỏi người dùng.
@@ -64,7 +66,7 @@ Ghi bằng chứng theo **mẫu cấu trúc** ("tiêu đề = động từ + đ�
 
 Vẽ khung (`box`) cho ảnh làm bằng chứng, mở xem lại. Ảnh không thành bằng chứng vẫn giữ, nêu ở "Ghi chú".
 
-Mỗi lần research một mục riêng, thêm **ngay dưới bảng Tổng quan**. Không sửa lần cũ, trừ status.
+Mỗi lần research một mục riêng. Dòng mới của bảng Tổng quan chèn **lên đầu bảng** (ngay sau dòng `| --- |`). Mục `## Lần n` chèn **sau dòng cuối cùng của bảng**, trước mục lần cũ mới nhất; không chèn vào giữa bảng. Không sửa lần cũ, trừ status.
 
 - `R-xxx` đánh **liên tục giữa các lần**. Trùng chủ đề vẫn mở lần mới; luật mới ghi `Bổ sung R-xxx` / `Thay thế R-xxx`, luật cũ đổi status `thay bằng R-yyy`.
 - ponytail: một file cho mọi lần. Vượt ~5 lần hoặc ~500 dòng → đề xuất tách `research/{yyyymmdd}-{chủ-đề}.md`, `research.md` làm index.

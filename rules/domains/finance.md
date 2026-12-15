@@ -13,7 +13,7 @@ Nguồn: thông lệ phổ biến của MoMo, ZaloPay, Alipay, GCash, Venmo, Pay
 ### <a id="d-fin-001"></a>D-FIN-001 Màn xác nhận có đủ số tiền, người nhận, nguồn tiền
 `lang: all`
 Trước khi chốt chuyển tiền hoặc thanh toán, màn xác nhận luôn hiện ba thứ: số tiền, người nhận (tên + định danh rút gọn theo D-FIN-003), nguồn tiền (ví, ngân hàng nào). Không gộp vào một câu hỏi. Mở rộng G-003, không ghi đè.
-- Đúng: "Số tiền: 500.000 ₫ · Người nhận: Nguyễn Văn Lan, 090••••567 · Từ: Ví" / "Amount: VND 500,000 · To: Nguyen Van Lan, 090••••567 · From: Wallet"
+- Đúng: "Số tiền: 500.000 ₫ · Người nhận: Nguyễn Văn Lan, 090••••567 · Từ: Ví" / "Amount: VND 500,000 · To: Nguyễn Văn Lan, 090••••567 · From: Wallet"
 - Sai: "Chuyển tiền cho Lan?" / "Send money to Lan?" + nút "OK".
 
 ### <a id="d-fin-002"></a>D-FIN-002 Số tiền ghi đủ, phí tách riêng
@@ -69,7 +69,7 @@ Màn nhập mã xác thực, mật khẩu, SMS và thông báo chứa mã luôn 
 ### <a id="d-fin-009"></a>D-FIN-009 Cảnh báo lừa đảo nói dấu hiệu cụ thể, nút an toàn là nút chính
 `lang: all`
 Cảnh báo chỉ hiện khi có dấu hiệu thật (người nhận mới, số tiền lớn bất thường, người nhận bị báo cáo) và nói đúng dấu hiệu đó cùng việc nên làm. Nút an toàn (kiểm tra lại, hủy) là nút chính; nút tiếp tục trung tính, không mỉa mai (G-002). Mở rộng G-018, không ghi đè.
-- Đúng: "Lần đầu bạn chuyển cho Trần Bình. Nếu người này nhắn qua mạng xã hội để xin tiền, hãy gọi xác minh trước." + "Kiểm tra lại" / "Vẫn chuyển" — "First time sending to Tran Binh. If they asked for money over social media, call them to check first." + "Review" / "Send anyway"
+- Đúng: "Lần đầu bạn chuyển cho Trần Bình. Nếu người này nhắn qua mạng xã hội để xin tiền, hãy gọi xác minh trước." + "Kiểm tra lại" / "Vẫn chuyển" — "First time sending to Trần Bình. If they asked for money over social media, call them to check first." + "Review" / "Send anyway"
 - Sai: "CẢNH BÁO: cẩn thận lừa đảo!" / "WARNING: beware of scams!" + "OK".
 
 ---

@@ -54,14 +54,17 @@ Không hứa tuyệt đối khi không đảm bảo được ("100% an toàn", "
 `lang: all`
 Nút bắt đầu bằng động từ, nói đúng việc sẽ xảy ra.
 Giới hạn: **vi ≤ 25 ký tự, en ≤ 20 ký tự**.
-- Đúng: "Gửi lại mã" / "Resend code"
-- Sai: "OK", "Tiếp tục" khi không rõ tiếp tục gì.
+Nút chính của hộp thoại xác nhận được chỉ có động từ khi động từ đứng một mình đã đủ nghĩa (Xóa, Chặn, Gửi). Động từ đứng một mình mơ hồ thì thêm đối tượng (Rời nhóm, không phải Rời).
+- Đúng: "Gửi lại mã" / "Resend code"; "Xóa" / "Delete" dưới tiêu đề "Xóa ảnh?"; "Rời nhóm" / "Leave group"
+- Sai: "OK", "Tiếp tục" khi không rõ tiếp tục gì; "Rời" / "Leave".
 
 ### <a id="g-007"></a>G-007 Nút xác nhận lặp lại động từ của tiêu đề
 `lang: all`
-Tiêu đề hỏi "Xóa…?" thì nút chính là "Xóa", không phải "Có"/"OK". Nút phụ là "Hủy".
-- Đúng: "Xóa cuộc trò chuyện?" → "Xóa | Hủy" / "Delete chat?" → "Delete | Cancel"
-- Sai: "Xóa cuộc trò chuyện?" → "Có | Không" / "Yes | No"
+Tiêu đề hỏi "Xóa…?" thì nút chính là "Xóa", không phải "Có"/"OK". Nút phụ:
+- **"Hủy" / "Cancel"** khi hành động phá hủy dữ liệu, tốn tiền, hoặc không hoàn tác được.
+- **"Để sau" / "Not now"** khi là lời mời, xin quyền, gợi ý (không có gì để hủy).
+- Đúng: "Xóa ảnh?" → "Xóa | Hủy" / "Delete photo?" → "Delete | Cancel"; xin quyền → "Cho phép truy cập | Để sau" / "Allow access | Not now"
+- Sai: "Xóa ảnh?" → "Có | Không" / "Yes | No"; xin quyền → "Cho phép | Hủy".
 
 ### <a id="g-008"></a>G-008 Lỗi: nói chuyện gì xảy ra + cách khắc phục
 `lang: all`
@@ -71,20 +74,32 @@ Không đổ lỗi người dùng. Không để mã lỗi trần. Không dùng d
 
 ### <a id="g-009"></a>G-009 Empty state: vì sao trống + bước tiếp theo
 `lang: all`
-- Đúng: "Chưa có cuộc trò chuyện nào. Bắt đầu nhắn tin với bạn bè." + nút "Nhắn tin mới" / "No chats yet. Start a conversation with a friend." + "New message"
+- Đúng: "Chưa có ảnh nào. Chụp hoặc tải ảnh lên để lưu ở đây." + nút "Tải ảnh lên" / "No photos yet. Take or upload photos to keep them here." + "Upload photos"
 - Sai: "Không có dữ liệu" / "No data".
 
 ### <a id="g-010"></a>G-010 Ngắn gọn, mỗi câu một ý
 `lang: all`
-Tiêu đề: **vi ≤ 50 ký tự, en ≤ 40 ký tự**. Nội dung hộp thoại / toast: **vi ≤ 2 câu, ≤ 140 ký tự; en ≤ 2 câu, ≤ 120 ký tự**. Câu ngắn, chủ ngữ rõ, dạng chủ động thay vì bị động. Bỏ từ thừa ("vui lòng" lặp lại, "hiện tại", "của bạn" khi không cần).
+Giới hạn theo component (nút xem G-006):
+
+| Component | Tiêu đề | Nội dung |
+| --- | --- | --- |
+| Hộp thoại, bottom-sheet, toast, banner | vi ≤ 50, en ≤ 40 | ≤ 2 câu; vi ≤ 140, en ≤ 120 |
+| Thông báo đẩy | vi ≤ 50, en ≤ 40 | ≤ 2 câu; vi ≤ 120, en ≤ 110 (màn khóa cắt sau 2–3 dòng) |
+| Lỗi tại chỗ, nhãn trạng thái | — | ≤ 2 câu; vi ≤ 120, en ≤ 110 |
+| Empty state | vi ≤ 50, en ≤ 40 | 1 câu; vi ≤ 90, en ≤ 80 |
+| Màn toàn màn hình (kết quả, giới thiệu) | vi ≤ 50, en ≤ 40 | ≤ 3 đoạn, mỗi đoạn ≤ 2 câu; vi ≤ 140, en ≤ 120 mỗi đoạn |
+
+Có dữ liệu động (tên, số, thiết bị): đếm theo giá trị dài nhất. Tiêu đề vượt giới hạn vì dữ liệu động thì đưa dữ liệu xuống nội dung, không cắt bằng "…" (cắt tên dễ nhầm người).
+
+Câu ngắn, chủ ngữ rõ, dạng chủ động thay vì bị động. Bỏ từ thừa ("vui lòng" lặp lại, "hiện tại", "của bạn" khi không cần).
 - Đúng: "Đã lưu ảnh" / "Photo saved"
 - Sai: "Ảnh của bạn hiện tại đã được lưu thành công vào thiết bị" / "Your photo has now been successfully saved to your device".
 
 ### <a id="g-011"></a>G-011 Nhất quán thuật ngữ và mẫu câu
 `lang: all`
 Mỗi khái niệm một từ, theo `products/{x}/glossary.md`. Không dùng từ trong cột "không dùng". Hai bản vi và en phải trỏ cùng một khái niệm. Cùng loại tình huống (lỗi, xác nhận, trạng thái trống…) dùng cùng một mẫu câu trong sản phẩm.
-- Đúng: glossary ghi "cuộc trò chuyện / chat" → dùng nhất quán.
-- Sai: lúc "cuộc trò chuyện", lúc "hội thoại", lúc "chat" trong cùng sản phẩm.
+- Đúng: glossary ghi "ảnh / photo" → dùng nhất quán ở mọi màn.
+- Sai: lúc "ảnh", lúc "hình", lúc "photo" trong bản vi của cùng sản phẩm. Ví dụ trong file luật cũng không thắng glossary của sản phẩm.
 
 ### <a id="g-012"></a>G-012 Viết hoa kiểu câu
 `lang: all`
@@ -138,6 +153,18 @@ Không phóng đại chuyện nhỏ, không xem nhẹ chuyện lớn. Thông tin
 Giọng điều chỉnh theo khoảnh khắc nhưng vẫn là một thương hiệu (giọng gốc ở `voice.md`). Thanh toán: chắc chắn, rõ ràng. Lỗi: trấn an + hướng xử lý, không đùa. Thành công: có thể nhẹ nhàng, vui hơn.
 - Đúng: lỗi thanh toán "Chưa trừ tiền. Kiểm tra số dư rồi thử lại." / "You haven't been charged. Check your balance and try again."
 - Sai: lỗi thanh toán "Úi, toang rồi 😅" / "Oops, that's awkward 😅"
+
+### <a id="g-021"></a>G-021 Thông báo bảo mật có lối xử lý "không phải bạn"
+`lang: all`
+Thông báo về hoạt động trên tài khoản (đăng nhập mới, gửi mã xác thực, đổi mật khẩu, thêm thiết bị) nói việc gì, ở thiết bị / nơi nào, và người dùng làm gì **nếu không phải họ**. Hành động đó phải là hành vi thật của sản phẩm (G-005): chưa biết thì hỏi, không bịa. Mở rộng G-004, G-008, không ghi đè.
+- Đúng: "Có yêu cầu đăng nhập trên iPhone 15. Nếu không phải bạn, hãy bỏ qua và đổi mật khẩu." / "Sign-in request from iPhone 15. If it wasn't you, ignore this and change your password."
+- Sai: "Mã xác thực của bạn đã được gửi." / "Your verification code was sent." (không nói ở đâu, không nói nếu không phải mình).
+
+### <a id="g-022"></a>G-022 Dữ liệu người dùng giữ nguyên ở cả hai bản
+`lang: all`
+Tên người, tên nhóm, lời nhắn và mọi nội dung người dùng tự nhập giữ đúng như người dùng đặt ở cả bản vi và en: không dịch, không bỏ dấu. Bản en chỉ viết phần chữ của sản phẩm quanh dữ liệu đó.
+- Đúng: nhóm tên "Gia đình" → "Rời nhóm Gia đình?" / "Leave Gia đình?"; "Người nhận: Nguyễn Văn Lan" / "To: Nguyễn Văn Lan"
+- Sai: "Leave Family?"; "To: Nguyen Van Lan"; dịch lời nhắn "Tiền ăn trưa" thành "Lunch money".
 
 ---
 
