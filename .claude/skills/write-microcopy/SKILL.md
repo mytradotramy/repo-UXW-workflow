@@ -62,6 +62,8 @@ Luật đã áp dụng ghi thành link tới anchor của luật (`#` + ID viế
 
 ```markdown
 # {Component} — {Nội dung}
+Yêu cầu: {câu người dùng gõ, chép nguyên văn; nhiều lượt thì lấy câu đầu}
+
 Tính năng: {feature}
 
 Trạng thái: {state}

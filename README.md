@@ -95,7 +95,7 @@ Platform là trang web để **xem lại** toàn bộ: các tầng luật, thôn
 Để cập nhật trang sau khi thêm sản phẩm hoặc sửa luật, gõ:
 > Cập nhật platform
 
-Rồi mở file `platform/dist/index.html` bằng trình duyệt (nhấp đúp vào file). Trang có 5 mục: Tổng quan, Nguyên tắc, Kết quả, Sản phẩm, Research.
+Rồi mở file `platform/dist/index.html` bằng trình duyệt (nhấp đúp vào file). Trang có 5 mục, xếp theo thứ tự làm việc: Cách dùng, Sản phẩm, Research, Luật, Copy đã viết.
 
 Cập nhật trang cần Python 3. Thiếu thì agent sẽ báo và hướng dẫn cài.
 

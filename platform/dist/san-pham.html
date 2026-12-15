@@ -174,11 +174,7 @@ td p { margin: 0 0 6px; }
 .seg button { border: 0; background: transparent; font: 500 12px var(--font); letter-spacing: .08em; color: var(--ink-2); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .seg button:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 1px; }
-/* Luật đã áp dụng: chữ thường kèm gạch chân mảnh, không giống nút */
-.applied { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--ink-2); margin: 4px 0 0; line-height: 1.9; }
-.applied a { text-decoration: underline; text-decoration-color: #cfc6ba; text-underline-offset: 3px; }
-.applied a:hover { color: var(--ink); text-decoration-color: currentColor; }
-.applied .lk { margin-left: 3px; vertical-align: -1px; color: var(--ink); }
+
 .mock-title { font-size: 20px; font-weight: 500; margin: 4px 0 0; letter-spacing: -.2px; }
 .mock-body { font-size: 15px; color: var(--ink-2); }
 .mock-body p { margin: 0 0 6px; }
@@ -206,7 +202,6 @@ td p { margin: 0 0 6px; }
 .miss li { margin: 6px 0; }
 
 /* Research */
-.research h3 { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .research h5 { font-size: 18px; }
 .imgref { display: inline-flex; flex-direction: column; gap: 4px; margin: 6px 6px 6px 0; text-decoration: none; vertical-align: top; }
 .imgref img { height: 180px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); }
@@ -229,37 +224,219 @@ footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 40px
   .product-head .stats.small { min-width: 0; }
   .tabs { top: 100px; }
 }
+
+/* Nav đánh số theo thứ tự làm việc */
+.top nav a i { font-style: normal; display: inline-flex; width: 20px; height: 20px; border-radius: 50%; align-items: center; justify-content: center; font-size: 12px; background: #e4ded6; color: var(--ink); margin-right: 6px; }
+.top nav a.on i { background: #fff; }
+
+/* Câu lệnh + nút sao chép */
+.cmd { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border-radius: 14px; padding: 8px 8px 8px 14px; margin: 10px 0; font-size: 15px; }
+.cmd span { flex: 1; }
+.copy { flex: none; border: 1px solid #cfc6ba; background: var(--card); border-radius: 999px; padding: 6px 12px; font: 500 12.5px var(--font); color: var(--ink); cursor: pointer; }
+.copy:hover { border-color: var(--ink); }
+.copy.ok { background: var(--green); border-color: var(--green); color: var(--green-ink); }
+.copy:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 2px; }
+.do { margin-top: 48px; background: var(--ink); color: #fff; }
+.do .eyebrow { color: #bdb6ad; }
+.do h3 { margin-bottom: 12px; }
+.do-row { display: grid; grid-template-columns: 240px 1fr; gap: 16px; align-items: center; border-top: 1px solid #3a3a3a; padding: 6px 0; }
+.do-row p { margin: 0; color: #d8d2ca; font-size: 15px; }
+.do .cmd { background: #2c2c2c; color: #fff; }
+.do .copy { background: transparent; color: #fff; border-color: #5a5a5a; }
+
+/* Bước 0 */
+.step0 { display: flex; gap: 20px; align-items: flex-start; margin-top: 24px; }
+.step0 .num { display: inline-flex; flex: none; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 500; }
+.step0 ol { margin: 6px 0 0; padding-left: 20px; color: var(--ink-2); }
+.step0 li { margin: 4px 0; }
+.steps { margin-top: 16px; }
+.step { display: flex; flex-direction: column; }
+.step .more { margin-top: auto; padding-top: 10px; }
+.step .cmd { flex-direction: column; align-items: flex-start; padding: 12px 14px; }
+html, body { overflow-x: clip; }
+
+/* Ba tầng luật */
+.layers { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: center; margin-bottom: 32px; }
+.layer-stack { display: flex; flex-direction: column; gap: 8px; }
+.layer { border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: 1fr auto; row-gap: 2px; }
+.layer b { font-weight: 500; font-size: 17px; }
+.layer span { grid-column: 1; font-size: 14px; color: var(--ink-2); }
+.layer em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.l-product { background: var(--pink); margin: 0 0; }
+.l-domain { background: var(--yellow); margin: 0 -10px; }
+.l-general { background: var(--blue); margin: 0 -20px; }
+.layer-notes p { margin: 0 0 10px; color: var(--ink-2); font-size: 15px; }
+.layer-notes b { color: var(--ink); font-weight: 500; }
+
+/* Tìm kiếm */
+.toolbar { display: flex; align-items: center; gap: 14px; justify-content: center; margin: -24px 0 36px; }
+.search { width: min(480px, 100%); padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font: 15px var(--font); color: var(--ink); }
+.search:focus { outline: 3px solid var(--blue-ink); outline-offset: 1px; }
+.search-n { font-size: 14px; color: var(--ink-2); min-width: 120px; }
+.toc-item b small { font-size: 14px; color: var(--ink-3); letter-spacing: 0; }
+
+/* Luật thu gọn */
+details.rule { background: var(--card); border-radius: 22px; margin-bottom: 10px; scroll-margin-top: 140px; }
+details.rule > summary { list-style: none; display: grid; grid-template-columns: 92px 1fr 20px; gap: 12px; align-items: start; padding: 18px 24px; cursor: pointer; }
+details.rule > summary::-webkit-details-marker { display: none; }
+details.rule > summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--ink-3); }
+details.rule[open] > summary::after { content: "–"; }
+details.rule > summary:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: -3px; border-radius: 22px; }
+.rule .rid { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--ink-3); padding-top: 3px; }
+.rname b { display: block; font-size: 18px; font-weight: 500; letter-spacing: -.2px; }
+.rname .chips { margin: 6px 0 0; }
+.rule-body { padding: 0 24px 20px 128px; }
+.rule-body .md, .rule-body .chips, .rule-body .over { margin-left: 0; }
+details.rule:target { box-shadow: 0 0 0 3px var(--blue-ink); }
+details.rule.overridden > summary { opacity: .55; }
+details.rule.overridden .rname b { text-decoration: line-through; }
+
+/* Copy đã viết */
+.applied { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; }
+.applied li { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.applied li:last-child { border-bottom: 0; }
+.applied a { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; min-width: 84px; color: var(--ink-2); text-decoration: underline; text-decoration-color: #cfc6ba; text-underline-offset: 3px; }
+.applied a:hover { color: var(--ink); }
+.applied .lk { flex: none; margin-left: -4px; color: var(--ink); }
+.applied span { color: var(--ink-2); }
+.applied-d { margin-top: 6px; font-size: 14px; }
+.applied-d summary { color: var(--ink-2); }
+
+/* Sản phẩm */
+.ph-main { flex: 1; min-width: 300px; }
+.facts { margin: 16px 0 8px; display: grid; gap: 8px; }
+.facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+.facts dt { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
+.facts dd { margin: 0; color: var(--ink-2); }
+.meter { max-width: 220px; }
+.ptabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
+.ptabs .pill { padding: 9px 18px; }
+.views > .view.card { margin-bottom: 0; }
+.eval details { margin-top: 10px; color: var(--ink-2); font-size: 14px; }
+details.research > summary { font-weight: 500; }
+
+/* Popup xem ảnh */
+.lightbox { border: 0; padding: 20px; border-radius: var(--radius); background: var(--card); max-width: min(92vw, 960px); max-height: 92vh; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.lightbox::backdrop { background: rgba(31,31,31,.6); backdrop-filter: blur(4px); }
+.lightbox img { display: block; max-width: 100%; max-height: calc(92vh - 110px); margin: 0 auto; border-radius: 14px; }
+.lb-close { display: block; margin: 0 0 12px auto; border: 1px solid var(--ink); background: var(--card); border-radius: 999px; padding: 8px 16px; font: 500 14px var(--font); cursor: pointer; }
+.lb-close:hover { background: var(--ink); color: #fff; }
+.lb-close:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 2px; }
+.lb-cap { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--ink-3); }
+a[data-lightbox] { cursor: zoom-in; }
+
+/* Thẻ chọn sản phẩm */
+.picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 8px 0 24px; }
+.pick { display: flex; flex-direction: column; gap: 4px; text-decoration: none; margin: 0; border: 2px solid transparent; transition: border-color .15s, transform .15s; }
+.pick:hover { border-color: #cfc6ba; transform: translateY(-2px); }
+.pick.on { border-color: var(--ink); }
+.pick:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 2px; }
+.pick h3 { font-size: 44px; font-weight: 400; letter-spacing: -1.4px; margin: 2px 0 4px; }
+.pick .lead { font-size: 16px; margin: 0 0 6px; }
+.pick .facts { margin: 8px 0; }
+.pick-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.meter.sm .ring { width: 92px; height: 92px; margin: 0; }
+.meter.sm .ring b { font-size: 22px; letter-spacing: -.5px; }
+.meter.sm .ring span { font-size: 10.5px; }
+.mini { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0 6px; }
+.mini span { font-size: 14px; color: var(--ink-2); }
+.mini b { font-size: 26px; font-weight: 400; letter-spacing: -.6px; color: var(--ink); margin-right: 6px; }
+.pick-list { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
+.pick-list li { margin: 3px 0; }
+.pick-cta { margin-top: auto; padding-top: 16px; font-weight: 500; font-size: 15px; }
+.pick .c-close, .pick.on .c-open { display: none; }
+.pick.on .c-close { display: inline; }
+.pane { scroll-margin-top: 80px; padding-top: 8px; }
+.pane .toolbar { margin: 0 0 24px; justify-content: flex-start; }
+.pane-title { font-size: 44px; margin: 8px 0 20px; }
+.unpick { display: flex; margin: 24px auto 0; }
+
+/* Research: mỗi lần một khối */
+details.lan { padding: 0; margin-bottom: 14px; }
+details.lan > summary { list-style: none; display: grid; grid-template-columns: 84px 1fr 20px; gap: 14px; align-items: start; padding: 22px 28px; cursor: pointer; }
+details.lan > summary::-webkit-details-marker { display: none; }
+details.lan > summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--ink-3); }
+details.lan[open] > summary::after { content: "–"; }
+details.lan > summary:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: -3px; border-radius: var(--radius); }
+.lan-n { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-top: 6px; }
+.lan-n small { display: block; letter-spacing: 0; text-transform: none; font-size: 12.5px; margin-top: 2px; }
+.lan-t b { display: block; font-size: 24px; font-weight: 400; letter-spacing: -.5px; }
+.lan-t .chips { margin: 8px 0 0; }
+details.lan > .research { padding: 0 28px 28px 126px; }
+.research blockquote { background: var(--blue); color: var(--ink); font-size: 16px; padding: 14px 18px; margin: 0 0 8px; }
+.research h4 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; margin: 24px 0 10px; }
+.research h5 { font-size: 19px; font-weight: 500; margin: 22px 0 4px; padding-top: 18px; border-top: 1px solid var(--line); }
+.research h5:first-of-type { border-top: 0; padding-top: 0; }
+details.sub { margin: 10px 0; border-radius: 14px; background: var(--bg); }
+details.sub > summary { padding: 10px 14px; font-weight: 500; font-size: 14.5px; color: var(--ink-2); }
+details.sub[open] > summary { border-bottom: 1px solid var(--line); }
+details.sub > :not(summary) { margin-left: 14px; margin-right: 14px; }
+details.sub > ul:last-child, details.sub > p:last-child { margin-bottom: 12px; }
+details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14px 4px; }
+.research .gal { margin: 22px 0 8px; }
+.research .gal-row img { height: 220px; }
+@media (max-width: 900px) {
+  .layers { grid-template-columns: 1fr; }
+  .do-row { grid-template-columns: 1fr; gap: 4px; }
+  details.rule > summary { grid-template-columns: 1fr 20px; }
+  .rule .rid, .rname { grid-column: 1; }
+  details.rule > summary::after { grid-column: 2; grid-row: 1; }
+  .rule-body { padding: 0 20px 18px; }
+  .facts div { grid-template-columns: 1fr; gap: 0; }
+  details.lan > summary { grid-template-columns: 1fr 20px; padding: 18px 20px; }
+  .lan-n, .lan-t { grid-column: 1; }
+  details.lan > summary::after { grid-column: 2; grid-row: 1; }
+  details.lan > .research { padding: 0 20px 22px; }
+  .top nav { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .top nav a { white-space: nowrap; padding: 6px 12px; }
+  .tabs { top: 96px; }
+  .toolbar { flex-direction: column; margin-top: -16px; }
+  .layer { margin: 0 !important; }
+}
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="index.html"><i aria-hidden="true"></i>UX Writing Platform</a>
-  <nav aria-label="Trang"><a href="index.html">Tổng quan</a><a href="nguyen-tac.html">Nguyên tắc</a><a href="ket-qua.html">Kết quả</a><a href="san-pham.html" class=on>Sản phẩm</a><a href="research.html">Research</a></nav>
+  <nav aria-label="Trang"><a href="index.html">Cách dùng</a><a href="san-pham.html" class=on>Sản phẩm</a><a href="research.html">Research</a><a href="nguyen-tac.html">Luật</a><a href="ket-qua.html">Copy đã viết</a></nav>
 </header>
 <main>
-<section class="hero sub c"><div class="blobs"><i class="b1"></i><i class="b2"></i></div><p class="eyebrow">Sản phẩm</p><h1>Mỗi sản phẩm một thư mục</h1><p class="lead">Profile, giọng văn, thuật ngữ và danh mục màn hình mà agent đọc mỗi lần viết copy. Mức đầy đủ đo theo phiếu setup-new-product.</p></section>
-<nav class="tabs"><a class="pill" href="#momo">MoMo</a><a class="pill" href="#zalo">Zalo</a></nav>
-
-<section class="product" id="momo">
-  <div class="card product-head">
-    <div>
-      <p class="eyebrow">Domain · finance</p>
-      <h2 class="big">MoMo</h2>
-      <p class="lead">ví điện tử: chuyển tiền, thanh toán, nạp tiền và dịch vụ tài chính trên điện thoại.</p>
-      <div class="chips"><span class="chip">Mã luật <b>P-MOMO</b></span>
-        <span class="chip">0 luật riêng</span><span class="chip">1 màn đã viết</span>
-        <span class="chip">6 tính năng</span><span class="chip warn">6 mục [?] cần xác nhận</span></div>
+<section class="hero sub c"><div class="blobs"><i class="b1"></i><i class="b2"></i></div><p class="eyebrow">Sản phẩm</p><h1>Mỗi sản phẩm một hồ sơ riêng</h1><p class="lead">Hồ sơ gồm người dùng, giọng văn, thuật ngữ và các màn hình. Claude đọc hồ sơ này mỗi lần viết copy, nên hồ sơ càng đủ thì copy càng đúng. Chọn một sản phẩm để xem hồ sơ đầy đủ.</p></section>
+<div class="picker" data-picker="product-panes"><a class="card pick" href="#momo" data-pick="momo" aria-expanded="false" aria-controls="momo">
+    <div class="pick-head"><div>
+      <p class="eyebrow">Lĩnh vực · Tài chính</p>
+      <h3>MoMo</h3>
+      <p class="lead">Ví điện tử: chuyển tiền, thanh toán, nạp tiền và dịch vụ tài chính trên điện thoại.</p></div>
+      <div class="meter sm" style="--p:100"><div class="ring"><b>100%</b><span>thông tin</span></div></div>
     </div>
-    <div class="meter" style="--p:100">
-      <div class="ring"><b>100%</b><span>bắt buộc</span></div>
-      <p>16/16 mục bắt buộc · 4/5 tùy chọn</p>
+    <dl class="facts">
+      <div><dt>Người dùng</dt><dd>Người Việt 18–40 tuổi, phần lớn ở thành thị, quen dùng smartphone nhưng <strong>không rành thuật ngữ tài chính</strong>.</dd></div>
+      <div><dt>Giọng văn</dt><dd>Thân thiện · Lạc quan · Rõ ràng</dd></div>
+      <div><dt>Tình trạng</dt><dd>Đủ thông tin để viết copy</dd></div>
+    </dl>
+    <div class="chips"><span class="chip">1 màn đã viết</span><span class="chip">0 luật riêng</span>
+      <span class="chip">6 tính năng</span><span class="chip warn">6 chỗ cần xác nhận</span></div><span class="pick-cta"><span class="c-open">Xem chi tiết ↓</span><span class="c-close">Thu gọn ↑</span></span></a><a class="card pick" href="#zalo" data-pick="zalo" aria-expanded="false" aria-controls="zalo">
+    <div class="pick-head"><div>
+      <p class="eyebrow">Lĩnh vực · Nhắn tin &amp; mạng xã hội</p>
+      <h3>Zalo</h3>
+      <p class="lead">Ứng dụng nhắn tin và gọi điện</p></div>
+      <div class="meter sm" style="--p:100"><div class="ring"><b>100%</b><span>thông tin</span></div></div>
     </div>
-  </div>
-  <details class="card"><summary>Còn thiếu so với phiếu setup (1)</summary><ul class="miss"><li><code>rules.md</code> known_rules — <span class="muted">Có luật viết riêng đã biết sẵn không (độ dài, cách viết lỗi, định dạng)? Có thể để trống.</span></li></ul></details>
-  <div class="grid2">
-    <div class="card md"><h2>MoMo — Profile</h2>
-<ul><li><strong>Tên:</strong> MoMo</li><li><strong>Mã luật:</strong> <code>P-MOMO</code></li><li><strong>Domain:</strong> finance</li><li><strong>Loại:</strong> ví điện tử: chuyển tiền, thanh toán, nạp tiền và dịch vụ tài chính trên điện thoại.</li></ul>
+    <dl class="facts">
+      <div><dt>Người dùng</dt><dd>Người Việt mọi lứa tuổi, phần lớn là <strong>người dùng phổ thông</strong>: không đọc hướng dẫn, chỉ mở app và cố làm xong một việc.</dd></div>
+      <div><dt>Giọng văn</dt><dd>Trung tính, chuẩn mực · Tối giản nhưng không cụt · Tôn trọng</dd></div>
+      <div><dt>Tình trạng</dt><dd>Đủ thông tin để viết copy</dd></div>
+    </dl>
+    <div class="chips"><span class="chip">4 màn đã viết</span><span class="chip">2 luật riêng</span>
+      <span class="chip">6 tính năng</span><span class="chip warn">4 chỗ cần xác nhận</span></div><span class="pick-cta"><span class="c-open">Xem chi tiết ↓</span><span class="c-close">Thu gọn ↑</span></span></a></div><div class="panes" id="product-panes"><section class="pane" id="momo" hidden><h2 class="pane-title">Hồ sơ MoMo</h2>
+  <details class="card"><summary>Có thể bổ sung (1) · 4/5 mục nên có đã điền</summary><ul class="miss"><li>Có luật viết riêng đã biết sẵn không (độ dài, cách viết lỗi, định dạng)? Có thể để trống.</li></ul></details>
+  <nav class="ptabs" data-tabs="views-momo">
+    <button class="pill on" data-view="profile">Hồ sơ</button><button class="pill" data-view="voice">Giọng văn</button>
+    <button class="pill" data-view="glossary">Thuật ngữ</button><button class="pill" data-view="catalog">Màn hình</button>
+  </nav>
+  <div class="views" id="views-momo">
+    <section class="view card md" data-view="profile"><ul><li><strong>Tên:</strong> MoMo</li><li><strong>Mã luật:</strong> <code>P-MOMO</code></li><li><strong>Domain:</strong> finance</li><li><strong>Loại:</strong> ví điện tử: chuyển tiền, thanh toán, nạp tiền và dịch vụ tài chính trên điện thoại.</li></ul>
 <h3>Persona</h3>
 <ul><li>Người Việt 18–40 tuổi, phần lớn ở thành thị, quen dùng smartphone nhưng <strong>không rành thuật ngữ tài chính</strong>.</li><li>Hai tập người dùng, dùng chung giao diện:<ul><li><strong>Cá nhân:</strong> chuyển tiền cho bạn bè, gia đình; trả hóa đơn, nạp tiền điện thoại, mua sắm.</li><li><strong>Người bán:</strong> nhận tiền qua mã QR tại cửa hàng nhỏ.</li></ul></li></ul>
 <h3>Giá trị cốt lõi</h3>
@@ -272,9 +449,8 @@ footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 40px
 <ul><li><strong>ShopeePay, Viettel Money:</strong> cùng thị trường nhưng gắn với nền tảng khác, giọng ít riêng.</li><li><strong>PayPal:</strong> toàn cầu, thiên về thanh toán online, ít dùng cho chuyển tiền bạn bè ở Việt Nam.</li></ul>
 <h3>Định hướng</h3>
 <ul><li>Siêu ứng dụng tài chính: từ chuyển tiền tới tiết kiệm, trả sau, bảo hiểm trong một app.</li></ul>
-<p>Nguồn: thông tin công khai về MoMo (momo.vn), nháp từ agent, người dùng xác nhận 15/12/2026.</p></div>
-    <div class="card md"><h2>MoMo — Voice</h2>
-<p>Một bộ giọng cho cả vi và en. Mâu thuẫn thì phần &quot;Tính cách&quot; thắng.</p>
+<p>Nguồn: thông tin công khai về MoMo (momo.vn), nháp từ agent, người dùng xác nhận 15/12/2026.</p></section>
+    <section class="view card md" data-view="voice" hidden><p>Một bộ giọng cho cả vi và en. Mâu thuẫn thì phần &quot;Tính cách&quot; thắng.</p>
 <h3>Tính cách</h3>
 <ul><li><strong>Thân thiện:</strong> nói như một người bạn rành tiền bạc, không như quầy giao dịch ngân hàng.</li><li><strong>Lạc quan:</strong> nhìn về việc người dùng làm được, không dọa.</li><li><strong>Rõ ràng:</strong> số tiền, người nhận, kết quả luôn nói thẳng, không vòng vo.</li><li><strong>Đáng tin:</strong> ở chỗ liên quan tới tiền, bảo mật, lỗi thì giọng chậm lại, nghiêm túc, không vui đùa.</li><li><strong>Mức thân mật:</strong> vừa. Gần gũi nhưng không suồng sã.</li><li><strong>Mức hài hước:</strong> có, nhẹ, chỉ ở màn vui (thành công, empty state, lì xì, push khuyến mãi). Không đùa ở lỗi, xác nhận chuyển tiền / xóa, bảo mật.</li><li><strong>Emoji:</strong> tối đa một emoji, chỉ ở màn vui như trên.</li></ul>
 <h3>Tuyệt đối không</h3>
@@ -283,38 +459,23 @@ footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 40px
 <h4>vi</h4>
 <ul><li>Gọi người dùng là <strong>&quot;bạn&quot;</strong>.</li><li>Sản phẩm tự xưng <strong>&quot;MoMo&quot;</strong> ở ngôi thứ ba (&quot;MoMo sẽ báo khi tiền về&quot;). Không xưng &quot;mình&quot;, &quot;chúng tôi&quot;.</li><li>Từ đệm: được dùng <strong>&quot;nhé&quot;</strong> ở lời nhắc, gợi ý nhẹ, tối đa một lần mỗi màn. Không dùng &quot;nha&quot;, &quot;nè&quot;, &quot;ạ&quot;. Không dùng &quot;nhé&quot; ở lỗi, cảnh báo, xác nhận hành động không hoàn tác.</li></ul>
 <h4>en</h4>
-<ul><li>Address the user as <strong>&quot;you&quot;</strong>.</li><li>Product refers to itself as <strong>&quot;we&quot;</strong> (&quot;We&#x27;ll let you know when it arrives&quot;).</li><li>Contractions: yes (&quot;can&#x27;t&quot;, &quot;you&#x27;ll&quot;, &quot;we&#x27;ll&quot;).</li><li>Warm but plain. Exclamation only on success / celebratory moments, at most one.</li></ul></div>
-  </div>
-  <div class="card md"><h2>MoMo — Glossary</h2>
-<p>Mỗi khái niệm đúng một từ vi và một từ en. <code>[?]</code> = cần xác nhận với UI thật.</p>
-<div class="table"><table><thead><tr><th>Khái niệm</th><th>vi</th><th>en</th><th>Không dùng</th></tr></thead><tbody><tr><td>Tài khoản tiền trong app</td><td>Ví MoMo</td><td>MoMo wallet</td><td>tài khoản MoMo (khi nói về tiền), e-wallet (trong câu)</td></tr><tr><td>Tiền đang có trong ví</td><td>số dư</td><td>balance</td><td>tiền còn lại, available amount</td></tr><tr><td>Gửi tiền cho người khác</td><td>chuyển tiền</td><td>send money</td><td>chuyển khoản (khi tới ví MoMo), transfer (trong nút)</td></tr><tr><td>Tiền người khác gửi tới</td><td>nhận tiền</td><td>receive money</td><td>thu tiền, get paid</td></tr><tr><td>Một lần tiền đi hoặc đến</td><td>giao dịch</td><td>transaction</td><td>lệnh, order, payment (khi nghĩa chung)</td></tr><tr><td>Danh sách giao dịch đã qua</td><td>lịch sử giao dịch</td><td>transaction history</td><td>sao kê, statement, activity</td></tr><tr><td>Trả tiền cho người bán / hóa đơn</td><td>thanh toán</td><td>pay</td><td>trả tiền (trong nút), checkout</td></tr><tr><td>Đưa tiền từ ngân hàng vào ví</td><td>nạp tiền</td><td>add money</td><td>top up (khi vào ví), deposit</td></tr><tr><td>Đưa tiền từ ví về ngân hàng</td><td>rút tiền</td><td>withdraw</td><td>chuyển về, cash out</td></tr><tr><td>Nối tài khoản ngân hàng với ví</td><td>liên kết ngân hàng</td><td>link bank</td><td>kết nối, connect bank</td></tr><tr><td>Tiền trả lại sau giao dịch lỗi / hủy</td><td>hoàn tiền</td><td>refund</td><td>trả lại, cashback (nghĩa khác)</td></tr><tr><td>Mã quét để trả / nhận tiền</td><td>mã QR</td><td>QR code</td><td>QR (đứng một mình), barcode</td></tr><tr><td>Mã 6 số để xác nhận giao dịch</td><td>mật khẩu</td><td>passcode [?]</td><td>mã PIN, password</td></tr><tr><td>Mã xác thực một lần</td><td>mã xác thực</td><td>verification code</td><td>OTP (trong câu), mã OTP</td></tr><tr><td>Một luồng nhắn tin với người dùng khác</td><td>trò chuyện [?]</td><td>chat [?]</td><td>hội thoại, conversation, đoạn chat</td></tr><tr><td>Một tin gửi đi trong trò chuyện</td><td>tin nhắn</td><td>message</td><td>tin, text</td></tr><tr><td>Lời kèm theo khi chuyển tiền</td><td>lời nhắn</td><td>note [?]</td><td>nội dung chuyển khoản, memo, message</td></tr><tr><td>Bỏ dữ liệu khỏi thiết bị / tài khoản</td><td>xóa</td><td>delete</td><td>gỡ, remove (khi nghĩa là xóa)</td></tr><tr><td>Phong bao tiền gửi dịp lễ</td><td>lì xì</td><td>lucky money [?]</td><td>red envelope, hồng bao</td></tr></tbody></table></div></div>
-  <div class="card"><h3>Catalog — tính năng, màn hình, hành vi</h3>
-    <div class="table"><table><thead><tr><th>Tính năng</th><th>Màn hình</th><th>Hành động</th><th>Hành vi đã xác nhận</th></tr></thead>
-    <tbody><tr><td><b>Chuyển tiền</b><br><code>send-money</code></td><td>Chọn người nhận<br>Nhập số tiền và lời nhắn<br>Xác nhận giao dịch<br>Kết quả giao dịch</td><td>chuyển tiền, chuyển tiền tới ngân hàng, thêm lời nhắn, nhập mật khẩu</td><td><span class=muted>chưa có</span></td></tr><tr><td><b>Nhận tiền</b><br><code>receive-money</code></td><td>Mã QR của tôi</td><td>nhận tiền, chia sẻ mã QR, yêu cầu chuyển tiền</td><td><span class=muted>chưa có</span></td></tr><tr><td><b>Thanh toán</b><br><code>payment</code></td><td>Quét mã QR<br>Hóa đơn<br>Xác nhận thanh toán</td><td>quét mã QR, thanh toán hóa đơn, nạp tiền điện thoại</td><td><span class=muted>chưa có</span></td></tr><tr><td><b>Ví</b><br><code>wallet</code></td><td>Trang chủ (số dư)<br>Nạp tiền<br>Rút tiền<br>Liên kết ngân hàng<br>Lịch sử giao dịch</td><td>nạp tiền, rút tiền, liên kết ngân hàng, hủy liên kết ngân hàng, xem lịch sử giao dịch</td><td><span class=muted>chưa có</span></td></tr><tr><td><b>Trò chuyện</b><br><code>chat</code></td><td>Danh sách trò chuyện<br>Màn trò chuyện</td><td>gửi tin nhắn, chuyển tiền trong trò chuyện, gửi lì xì, xóa trò chuyện</td><td><p><b>xóa trò chuyện:</b> chỉ xóa tin nhắn ở phía người dùng, người kia vẫn xem được. Giao dịch đã chuyển / nhận vẫn còn trong lịch sử giao dịch. Tin nhắn đã xóa không khôi phục được.</p></td></tr><tr><td><b>Đăng nhập</b><br><code>login</code></td><td>Nhập số điện thoại<br>Nhập mã xác thực<br>Nhập mật khẩu</td><td>đăng nhập, gửi lại mã, quên mật khẩu</td><td><span class=muted>chưa có</span></td></tr></tbody></table></div>
-    <p class="eyebrow mt">Component</p><div class="chips"><span class="chip">dialog</span><span class="chip">bottom-sheet</span><span class="chip">toast</span><span class="chip">banner</span><span class="chip">inline-error</span><span class="chip">empty-state</span><span class="chip">button</span><span class="chip">placeholder</span><span class="chip">push-notification</span></div>
-    <p class="eyebrow mt">Trạng thái</p><div class="chips"><span class="chip">default</span><span class="chip">empty</span><span class="chip">loading</span><span class="chip">success</span><span class="chip">error</span><span class="chip">offline</span><span class="chip">confirm</span><span class="chip">pending</span></div>
-  </div>
-</section>
-
-<section class="product" id="zalo">
-  <div class="card product-head">
-    <div>
-      <p class="eyebrow">Domain · social</p>
-      <h2 class="big">Zalo</h2>
-      <p class="lead">ứng dụng nhắn tin và gọi điện</p>
-      <div class="chips"><span class="chip">Mã luật <b>P-ZALO</b></span>
-        <span class="chip">2 luật riêng</span><span class="chip">4 màn đã viết</span>
-        <span class="chip">6 tính năng</span><span class="chip warn">4 mục [?] cần xác nhận</span></div>
-    </div>
-    <div class="meter" style="--p:100">
-      <div class="ring"><b>100%</b><span>bắt buộc</span></div>
-      <p>16/16 mục bắt buộc · 5/5 tùy chọn</p>
-    </div>
-  </div>
-  <details class="card"><summary>Còn thiếu so với phiếu setup (0)</summary><ul class="miss"><li>Đủ hết.</li></ul></details>
-  <div class="grid2">
-    <div class="card md"><h2>Zalo — Profile</h2>
-<ul><li><strong>Tên:</strong> Zalo</li><li><strong>Mã luật:</strong> <code>P-ZALO</code></li><li><strong>Domain:</strong> social</li><li><strong>Loại:</strong> ứng dụng nhắn tin và gọi điện</li></ul>
+<ul><li>Address the user as <strong>&quot;you&quot;</strong>.</li><li>Product refers to itself as <strong>&quot;we&quot;</strong> (&quot;We&#x27;ll let you know when it arrives&quot;).</li><li>Contractions: yes (&quot;can&#x27;t&quot;, &quot;you&#x27;ll&quot;, &quot;we&#x27;ll&quot;).</li><li>Warm but plain. Exclamation only on success / celebratory moments, at most one.</li></ul></section>
+    <section class="view card md" data-view="glossary" hidden><p>Mỗi khái niệm đúng một từ vi và một từ en. <code>[?]</code> = cần xác nhận với UI thật.</p>
+<div class="table"><table><thead><tr><th>Khái niệm</th><th>vi</th><th>en</th><th>Không dùng</th></tr></thead><tbody><tr><td>Tài khoản tiền trong app</td><td>Ví MoMo</td><td>MoMo wallet</td><td>tài khoản MoMo (khi nói về tiền), e-wallet (trong câu)</td></tr><tr><td>Tiền đang có trong ví</td><td>số dư</td><td>balance</td><td>tiền còn lại, available amount</td></tr><tr><td>Gửi tiền cho người khác</td><td>chuyển tiền</td><td>send money</td><td>chuyển khoản (khi tới ví MoMo), transfer (trong nút)</td></tr><tr><td>Tiền người khác gửi tới</td><td>nhận tiền</td><td>receive money</td><td>thu tiền, get paid</td></tr><tr><td>Một lần tiền đi hoặc đến</td><td>giao dịch</td><td>transaction</td><td>lệnh, order, payment (khi nghĩa chung)</td></tr><tr><td>Danh sách giao dịch đã qua</td><td>lịch sử giao dịch</td><td>transaction history</td><td>sao kê, statement, activity</td></tr><tr><td>Trả tiền cho người bán / hóa đơn</td><td>thanh toán</td><td>pay</td><td>trả tiền (trong nút), checkout</td></tr><tr><td>Đưa tiền từ ngân hàng vào ví</td><td>nạp tiền</td><td>add money</td><td>top up (khi vào ví), deposit</td></tr><tr><td>Đưa tiền từ ví về ngân hàng</td><td>rút tiền</td><td>withdraw</td><td>chuyển về, cash out</td></tr><tr><td>Nối tài khoản ngân hàng với ví</td><td>liên kết ngân hàng</td><td>link bank</td><td>kết nối, connect bank</td></tr><tr><td>Tiền trả lại sau giao dịch lỗi / hủy</td><td>hoàn tiền</td><td>refund</td><td>trả lại, cashback (nghĩa khác)</td></tr><tr><td>Mã quét để trả / nhận tiền</td><td>mã QR</td><td>QR code</td><td>QR (đứng một mình), barcode</td></tr><tr><td>Mã 6 số để xác nhận giao dịch</td><td>mật khẩu</td><td>passcode [?]</td><td>mã PIN, password</td></tr><tr><td>Mã xác thực một lần</td><td>mã xác thực</td><td>verification code</td><td>OTP (trong câu), mã OTP</td></tr><tr><td>Một luồng nhắn tin với người dùng khác</td><td>trò chuyện [?]</td><td>chat [?]</td><td>hội thoại, conversation, đoạn chat</td></tr><tr><td>Một tin gửi đi trong trò chuyện</td><td>tin nhắn</td><td>message</td><td>tin, text</td></tr><tr><td>Lời kèm theo khi chuyển tiền</td><td>lời nhắn</td><td>note [?]</td><td>nội dung chuyển khoản, memo, message</td></tr><tr><td>Bỏ dữ liệu khỏi thiết bị / tài khoản</td><td>xóa</td><td>delete</td><td>gỡ, remove (khi nghĩa là xóa)</td></tr><tr><td>Phong bao tiền gửi dịp lễ</td><td>lì xì</td><td>lucky money [?]</td><td>red envelope, hồng bao</td></tr></tbody></table></div></section>
+    <section class="view card" data-view="catalog" hidden><h3>Tính năng, màn hình và hành vi đã xác nhận</h3>
+      <div class="table"><table><thead><tr><th>Tính năng</th><th>Màn hình</th><th>Hành động</th><th>Hành vi đã xác nhận</th></tr></thead>
+      <tbody><tr><td><b>Chuyển tiền</b></td><td>Chọn người nhận<br>Nhập số tiền và lời nhắn<br>Xác nhận giao dịch<br>Kết quả giao dịch</td><td>chuyển tiền, chuyển tiền tới ngân hàng, thêm lời nhắn, nhập mật khẩu</td><td><span class=muted>Chưa có</span></td></tr><tr><td><b>Nhận tiền</b></td><td>Mã QR của tôi</td><td>nhận tiền, chia sẻ mã QR, yêu cầu chuyển tiền</td><td><span class=muted>Chưa có</span></td></tr><tr><td><b>Thanh toán</b></td><td>Quét mã QR<br>Hóa đơn<br>Xác nhận thanh toán</td><td>quét mã QR, thanh toán hóa đơn, nạp tiền điện thoại</td><td><span class=muted>Chưa có</span></td></tr><tr><td><b>Ví</b></td><td>Trang chủ (số dư)<br>Nạp tiền<br>Rút tiền<br>Liên kết ngân hàng<br>Lịch sử giao dịch</td><td>nạp tiền, rút tiền, liên kết ngân hàng, hủy liên kết ngân hàng, xem lịch sử giao dịch</td><td><span class=muted>Chưa có</span></td></tr><tr><td><b>Trò chuyện</b></td><td>Danh sách trò chuyện<br>Màn trò chuyện</td><td>gửi tin nhắn, chuyển tiền trong trò chuyện, gửi lì xì, xóa trò chuyện</td><td><p><b>xóa trò chuyện:</b> chỉ xóa tin nhắn ở phía người dùng, người kia vẫn xem được. Giao dịch đã chuyển / nhận vẫn còn trong lịch sử giao dịch. Tin nhắn đã xóa không khôi phục được.</p></td></tr><tr><td><b>Đăng nhập</b></td><td>Nhập số điện thoại<br>Nhập mã xác thực<br>Nhập mật khẩu</td><td>đăng nhập, gửi lại mã, quên mật khẩu</td><td><span class=muted>Chưa có</span></td></tr></tbody></table></div>
+      <p class="eyebrow mt">Loại thành phần</p><div class="chips"><span class="chip">Hộp thoại</span><span class="chip">Bottom sheet</span><span class="chip">Toast</span><span class="chip">Banner</span><span class="chip">Lỗi tại chỗ</span><span class="chip">Màn trống</span><span class="chip">Nút</span><span class="chip">Chữ gợi ý trong ô nhập</span><span class="chip">Thông báo đẩy</span></div>
+      <p class="eyebrow mt">Tình huống</p><div class="chips"><span class="chip">Bình thường</span><span class="chip">Chưa có dữ liệu</span><span class="chip">Đang tải</span><span class="chip">Thành công</span><span class="chip">Lỗi</span><span class="chip">Mất mạng / mạng yếu</span><span class="chip">Cần xác nhận</span><span class="chip">Đang xử lý</span></div>
+    </section>
+  </div><button type="button" class="pill unpick" data-unpick>Thu gọn ↑</button></section><section class="pane" id="zalo" hidden><h2 class="pane-title">Hồ sơ Zalo</h2>
+  
+  <nav class="ptabs" data-tabs="views-zalo">
+    <button class="pill on" data-view="profile">Hồ sơ</button><button class="pill" data-view="voice">Giọng văn</button>
+    <button class="pill" data-view="glossary">Thuật ngữ</button><button class="pill" data-view="catalog">Màn hình</button>
+  </nav>
+  <div class="views" id="views-zalo">
+    <section class="view card md" data-view="profile"><ul><li><strong>Tên:</strong> Zalo</li><li><strong>Mã luật:</strong> <code>P-ZALO</code></li><li><strong>Domain:</strong> social</li><li><strong>Loại:</strong> ứng dụng nhắn tin và gọi điện</li></ul>
 <h3>Persona</h3>
 <ul><li>Người Việt mọi lứa tuổi, phần lớn là <strong>người dùng phổ thông</strong>: không đọc hướng dẫn, chỉ mở app và cố làm xong một việc.</li><li>Hai tập người dùng, dùng chung giao diện, mỗi tập có tính năng riêng theo nhu cầu:<ul><li><strong>Phổ thông:</strong> nhắn tin, gọi cho gia đình và bạn bè.</li><li><strong>Kinh doanh:</strong> người bán hàng, dân văn phòng.</li></ul></li></ul>
 <h3>Giá trị cốt lõi</h3>
@@ -327,9 +488,8 @@ footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 40px
 <ul><li><strong>Telegram:</strong> người dùng thường rành công nghệ, khác persona phổ thông của Zalo.</li><li><strong>WhatsApp:</strong> phổ biến toàn cầu nhưng ít người Việt dùng.</li><li><strong>Viber:</strong> từng phổ biến ở Việt Nam, nay ít dùng.</li></ul>
 <h3>Định hướng</h3>
 <ul><li>Hơn về chất lượng, không phải về số tính năng.</li><li>Mọi tính năng phải hữu ích, thẩm mỹ, trực quan.</li></ul>
-<p>Nguồn: <a href="https://zalo.me/vi/founder" target="_blank" rel="noopener">zalo.me/vi/founder</a> (08/2026) và thông tin công khai về Zalo.</p></div>
-    <div class="card md"><h2>Zalo — Voice</h2>
-<p>Một bộ giọng cho cả vi và en. Mâu thuẫn thì phần &quot;Tính cách&quot; thắng.</p>
+<p>Nguồn: <a href="https://zalo.me/vi/founder" target="_blank" rel="noopener">zalo.me/vi/founder</a> (08/2026) và thông tin công khai về Zalo.</p></section>
+    <section class="view card md" data-view="voice" hidden><p>Một bộ giọng cho cả vi và en. Mâu thuẫn thì phần &quot;Tính cách&quot; thắng.</p>
 <h3>Tính cách</h3>
 <ul><li><strong>Trung tính, chuẩn mực.</strong> Lịch sự, rõ ràng, không cảm xúc thừa. Nghe như hướng dẫn của một dịch vụ đáng tin.</li><li><strong>Mức thân mật:</strong> thấp đến vừa. Tôn trọng nhưng không xa cách hay hành chính.</li><li><strong>Mức hài hước:</strong> không. Không đùa, không chơi chữ, kể cả ở empty state hay lúc thành công.</li><li><strong>Ưu tiên:</strong> rõ trước, ngắn sau. Người lớn tuổi đọc một lần là hiểu.</li><li><strong>Vì sao không đùa:</strong> vui vẻ làm giảm Tin cậy. Zalo chọn Tin cậy.</li><li><strong>Tối giản nhưng không cụt:</strong> cắt chữ thừa, giữ đủ để người dùng không phải đoán.</li><li><strong>Tôn trọng:</strong> trước khi chốt, tự hỏi &quot;Mình có muốn được nói với như vậy không?&quot;</li></ul>
 <h3>Tuyệt đối không</h3>
@@ -338,50 +498,129 @@ footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 40px
 <h4>vi</h4>
 <ul><li>Gọi người dùng là <strong>&quot;bạn&quot;</strong>.</li><li>Khi sản phẩm tự nói về mình: dùng <strong>&quot;Zalo&quot;</strong> ở ngôi thứ ba (&quot;Zalo sẽ nhắc bạn…&quot;). Không xưng &quot;mình&quot;, &quot;chúng tôi&quot;, &quot;tớ&quot;.</li><li>Không dùng từ đệm thân mật: &quot;nhé&quot;, &quot;nha&quot;, &quot;nè&quot;, &quot;ạ&quot;.</li><li>&quot;Vui lòng&quot; chỉ dùng khi yêu cầu người dùng làm việc phiền (xác minh, chờ), tối đa một lần mỗi màn.</li></ul>
 <h4>en</h4>
-<ul><li>Address the user as <strong>&quot;you&quot;</strong>.</li><li>When the product refers to itself: <strong>&quot;Zalo&quot;</strong> in third person (&quot;Zalo will remind you…&quot;). Avoid &quot;we&quot;, &quot;us&quot;.</li><li>Common contractions are fine (&quot;can&#x27;t&quot;, &quot;won&#x27;t&quot;, &quot;you&#x27;ll&quot;). No slang, no exclamation for routine actions.</li><li>Plain words over formal ones: &quot;get back&quot; over &quot;retrieve&quot;, &quot;can&#x27;t&quot; over &quot;unable to&quot;.</li></ul></div>
-  </div>
-  <div class="card md"><h2>Zalo — Glossary</h2>
-<p>Mỗi khái niệm đúng một từ vi và một từ en. <code>[?]</code> = cần xác nhận với UI thật.</p>
-<div class="table"><table><thead><tr><th>Khái niệm</th><th>vi</th><th>en</th><th>Không dùng</th></tr></thead><tbody><tr><td>Một luồng nhắn tin với người/nhóm</td><td>trò chuyện</td><td>conversation</td><td>hội thoại, đoạn chat, chat, thread</td></tr><tr><td>Một tin gửi đi</td><td>tin nhắn</td><td>message</td><td>tin, text</td></tr><tr><td>Gỡ tin đã gửi ở cả hai phía</td><td>thu hồi</td><td>recall [?]</td><td>rút lại, unsend, retract</td></tr><tr><td>Bỏ dữ liệu khỏi thiết bị/tài khoản</td><td>xóa</td><td>delete</td><td>gỡ, remove (khi nghĩa là xóa), erase</td></tr><tr><td>Cuộc trò chuyện nhiều người</td><td>nhóm</td><td>group</td><td>group chat (vi), room, channel</td></tr><tr><td>Người trong nhóm</td><td>thành viên</td><td>member</td><td>người tham gia, participant</td></tr><tr><td>Đưa người vào nhóm</td><td>thêm thành viên</td><td>add members</td><td>mời vào (khi vào ngay), add participants</td></tr><tr><td>Người đã kết bạn</td><td>bạn bè</td><td>friends</td><td>liên hệ, contacts (khi nghĩa là bạn bè)</td></tr><tr><td>Danh bạ điện thoại</td><td>danh bạ</td><td>contacts</td><td>phonebook</td></tr><tr><td>Tên riêng người dùng đặt cho bạn bè, chỉ người đặt thấy</td><td>tên gợi nhớ</td><td>alias</td><td>biệt danh, nickname, remark</td></tr><tr><td>Đưa cuộc trò chuyện lên đầu</td><td>ghim</td><td>pin</td><td>đánh dấu</td></tr><tr><td>Giấu cuộc trò chuyện bằng mã PIN</td><td>ẩn trò chuyện</td><td>hide chat [?]</td><td>lưu trữ, archive</td></tr><tr><td>Tắt thông báo</td><td>tắt thông báo</td><td>mute</td><td>im lặng, silence</td></tr><tr><td>Trang đăng bài cá nhân</td><td>Tường nhà</td><td>Newsfeed</td><td>nhật ký, feed, wall, timeline</td></tr><tr><td>Một lần gọi</td><td>cuộc gọi</td><td>call</td><td>gọi, phone call</td></tr><tr><td>Gọi chỉ có tiếng</td><td>gọi thoại</td><td>voice call</td><td>gọi âm thanh, gọi audio, audio call</td></tr><tr><td>Gọi có hình</td><td>gọi video</td><td>video call</td><td>gọi hình, facetime, video chat</td></tr><tr><td>Gọi nhiều người cùng lúc</td><td>gọi nhóm</td><td>group call</td><td>hội nghị, conference call</td></tr><tr><td>Cuộc gọi đến không được nhận</td><td>cuộc gọi nhỡ</td><td>missed call</td><td>gọi lỡ, cuộc gọi bị lỡ</td></tr><tr><td>Bắt máy</td><td>nhận</td><td>answer</td><td>trả lời, accept, pick up</td></tr><tr><td>Không bắt máy, chủ động bỏ</td><td>từ chối</td><td>decline</td><td>từ chối nghe, reject, ignore</td></tr><tr><td>Dừng cuộc gọi đang diễn ra</td><td>kết thúc</td><td>end</td><td>cúp máy, tắt, hang up</td></tr><tr><td>Danh sách cuộc gọi đã qua</td><td>lịch sử cuộc gọi</td><td>call history [?]</td><td>nhật ký cuộc gọi, call log, recents</td></tr><tr><td>Giữ dữ liệu giống nhau giữa các thiết bị</td><td>đồng bộ</td><td>sync</td><td>đồng hóa, synchronize</td></tr><tr><td>Hành động lưu bản sao dữ liệu để khôi phục sau</td><td>sao lưu</td><td>back up</td><td>lưu dự phòng, backup (khi là động từ)</td></tr><tr><td>Bản dữ liệu đã được sao lưu</td><td>bản sao lưu</td><td>backup</td><td>bản dự phòng, back-up</td></tr><tr><td>Mã xác thực một lần</td><td>mã xác thực</td><td>verification code</td><td>OTP (trong câu), mã OTP</td></tr></tbody></table></div></div>
-  <div class="card"><h3>Catalog — tính năng, màn hình, hành vi</h3>
-    <div class="table"><table><thead><tr><th>Tính năng</th><th>Màn hình</th><th>Hành động</th><th>Hành vi đã xác nhận</th></tr></thead>
-    <tbody><tr><td><b>Quản lý cuộc trò chuyện</b><br><code>chat-management</code></td><td>Danh sách cuộc trò chuyện<br>Màn cuộc trò chuyện<br>Tùy chọn cuộc trò chuyện</td><td>xóa cuộc trò chuyện, thu hồi tin nhắn, xóa tin nhắn, ghim, ẩn trò chuyện, tắt thông báo, đặt tên gợi nhớ</td><td><p><b>xóa cuộc trò chuyện:</b> chỉ xóa ở phía người dùng, người khác vẫn xem được. Tin nhắn đã xóa không khôi phục được.</p><p><b>thu hồi tin nhắn:</b> chỉ thu hồi được trong 24 giờ sau khi gửi.</p></td></tr><tr><td><b>Nhắn tin</b><br><code>messaging</code></td><td>Màn cuộc trò chuyện</td><td>gửi tin nhắn, gửi ảnh, gửi file, trả lời, chuyển tiếp</td><td><p><b>mạng yếu:</b> tin nhắn nằm chờ, Zalo tự gửi khi kết nối ổn định, người dùng không cần làm gì.</p><p><b>mất mạng:</b> tin nhắn nằm chờ, Zalo tự gửi khi có mạng trở lại, người dùng không cần làm gì.</p></td></tr><tr><td><b>Gọi điện</b><br><code>calls</code></td><td>Đang gọi đi<br>Cuộc gọi đến<br>Đang trong cuộc gọi<br>Kết thúc cuộc gọi<br>Lịch sử cuộc gọi</td><td>gọi thoại, gọi video, nhận cuộc gọi, từ chối cuộc gọi, kết thúc cuộc gọi, bật/tắt micro, bật/tắt camera, gọi nhóm, gọi lại</td><td><span class=muted>chưa có</span></td></tr><tr><td><b>Nhóm</b><br><code>groups</code></td><td>Tạo nhóm<br>Thông tin nhóm</td><td>tạo nhóm, thêm thành viên, rời nhóm, giải tán nhóm</td><td><span class=muted>chưa có</span></td></tr><tr><td><b>Đăng nhập</b><br><code>login</code></td><td>Nhập số điện thoại<br>Nhập mã xác thực</td><td>đăng nhập, gửi lại mã</td><td><span class=muted>chưa có</span></td></tr><tr><td><b>Tìm kiếm</b><br><code>search</code></td><td>Tìm kiếm chung (bạn bè, nhóm, tin nhắn)<br>Tìm trong cuộc trò chuyện</td><td>tìm bạn bè, tìm nhóm, tìm tin nhắn, tìm theo số điện thoại</td><td><span class=muted>chưa có</span></td></tr></tbody></table></div>
-    <p class="eyebrow mt">Component</p><div class="chips"><span class="chip">dialog</span><span class="chip">bottom-sheet</span><span class="chip">toast</span><span class="chip">banner</span><span class="chip">inline-error</span><span class="chip">empty-state</span><span class="chip">button</span><span class="chip">placeholder</span><span class="chip">push-notification</span></div>
-    <p class="eyebrow mt">Trạng thái</p><div class="chips"><span class="chip">default</span><span class="chip">empty</span><span class="chip">loading</span><span class="chip">success</span><span class="chip">error</span><span class="chip">offline</span><span class="chip">confirm</span></div>
-  </div>
-</section>
+<ul><li>Address the user as <strong>&quot;you&quot;</strong>.</li><li>When the product refers to itself: <strong>&quot;Zalo&quot;</strong> in third person (&quot;Zalo will remind you…&quot;). Avoid &quot;we&quot;, &quot;us&quot;.</li><li>Common contractions are fine (&quot;can&#x27;t&quot;, &quot;won&#x27;t&quot;, &quot;you&#x27;ll&quot;). No slang, no exclamation for routine actions.</li><li>Plain words over formal ones: &quot;get back&quot; over &quot;retrieve&quot;, &quot;can&#x27;t&quot; over &quot;unable to&quot;.</li></ul></section>
+    <section class="view card md" data-view="glossary" hidden><p>Mỗi khái niệm đúng một từ vi và một từ en. <code>[?]</code> = cần xác nhận với UI thật.</p>
+<div class="table"><table><thead><tr><th>Khái niệm</th><th>vi</th><th>en</th><th>Không dùng</th></tr></thead><tbody><tr><td>Một luồng nhắn tin với người/nhóm</td><td>trò chuyện</td><td>conversation</td><td>hội thoại, đoạn chat, chat, thread</td></tr><tr><td>Một tin gửi đi</td><td>tin nhắn</td><td>message</td><td>tin, text</td></tr><tr><td>Gỡ tin đã gửi ở cả hai phía</td><td>thu hồi</td><td>recall [?]</td><td>rút lại, unsend, retract</td></tr><tr><td>Bỏ dữ liệu khỏi thiết bị/tài khoản</td><td>xóa</td><td>delete</td><td>gỡ, remove (khi nghĩa là xóa), erase</td></tr><tr><td>Cuộc trò chuyện nhiều người</td><td>nhóm</td><td>group</td><td>group chat (vi), room, channel</td></tr><tr><td>Người trong nhóm</td><td>thành viên</td><td>member</td><td>người tham gia, participant</td></tr><tr><td>Đưa người vào nhóm</td><td>thêm thành viên</td><td>add members</td><td>mời vào (khi vào ngay), add participants</td></tr><tr><td>Người đã kết bạn</td><td>bạn bè</td><td>friends</td><td>liên hệ, contacts (khi nghĩa là bạn bè)</td></tr><tr><td>Danh bạ điện thoại</td><td>danh bạ</td><td>contacts</td><td>phonebook</td></tr><tr><td>Tên riêng người dùng đặt cho bạn bè, chỉ người đặt thấy</td><td>tên gợi nhớ</td><td>alias</td><td>biệt danh, nickname, remark</td></tr><tr><td>Đưa cuộc trò chuyện lên đầu</td><td>ghim</td><td>pin</td><td>đánh dấu</td></tr><tr><td>Giấu cuộc trò chuyện bằng mã PIN</td><td>ẩn trò chuyện</td><td>hide chat [?]</td><td>lưu trữ, archive</td></tr><tr><td>Tắt thông báo</td><td>tắt thông báo</td><td>mute</td><td>im lặng, silence</td></tr><tr><td>Trang đăng bài cá nhân</td><td>Tường nhà</td><td>Newsfeed</td><td>nhật ký, feed, wall, timeline</td></tr><tr><td>Một lần gọi</td><td>cuộc gọi</td><td>call</td><td>gọi, phone call</td></tr><tr><td>Gọi chỉ có tiếng</td><td>gọi thoại</td><td>voice call</td><td>gọi âm thanh, gọi audio, audio call</td></tr><tr><td>Gọi có hình</td><td>gọi video</td><td>video call</td><td>gọi hình, facetime, video chat</td></tr><tr><td>Gọi nhiều người cùng lúc</td><td>gọi nhóm</td><td>group call</td><td>hội nghị, conference call</td></tr><tr><td>Cuộc gọi đến không được nhận</td><td>cuộc gọi nhỡ</td><td>missed call</td><td>gọi lỡ, cuộc gọi bị lỡ</td></tr><tr><td>Bắt máy</td><td>nhận</td><td>answer</td><td>trả lời, accept, pick up</td></tr><tr><td>Không bắt máy, chủ động bỏ</td><td>từ chối</td><td>decline</td><td>từ chối nghe, reject, ignore</td></tr><tr><td>Dừng cuộc gọi đang diễn ra</td><td>kết thúc</td><td>end</td><td>cúp máy, tắt, hang up</td></tr><tr><td>Danh sách cuộc gọi đã qua</td><td>lịch sử cuộc gọi</td><td>call history [?]</td><td>nhật ký cuộc gọi, call log, recents</td></tr><tr><td>Giữ dữ liệu giống nhau giữa các thiết bị</td><td>đồng bộ</td><td>sync</td><td>đồng hóa, synchronize</td></tr><tr><td>Hành động lưu bản sao dữ liệu để khôi phục sau</td><td>sao lưu</td><td>back up</td><td>lưu dự phòng, backup (khi là động từ)</td></tr><tr><td>Bản dữ liệu đã được sao lưu</td><td>bản sao lưu</td><td>backup</td><td>bản dự phòng, back-up</td></tr><tr><td>Mã xác thực một lần</td><td>mã xác thực</td><td>verification code</td><td>OTP (trong câu), mã OTP</td></tr></tbody></table></div></section>
+    <section class="view card" data-view="catalog" hidden><h3>Tính năng, màn hình và hành vi đã xác nhận</h3>
+      <div class="table"><table><thead><tr><th>Tính năng</th><th>Màn hình</th><th>Hành động</th><th>Hành vi đã xác nhận</th></tr></thead>
+      <tbody><tr><td><b>Quản lý cuộc trò chuyện</b></td><td>Danh sách cuộc trò chuyện<br>Màn cuộc trò chuyện<br>Tùy chọn cuộc trò chuyện</td><td>xóa cuộc trò chuyện, thu hồi tin nhắn, xóa tin nhắn, ghim, ẩn trò chuyện, tắt thông báo, đặt tên gợi nhớ</td><td><p><b>xóa cuộc trò chuyện:</b> chỉ xóa ở phía người dùng, người khác vẫn xem được. Tin nhắn đã xóa không khôi phục được.</p><p><b>thu hồi tin nhắn:</b> chỉ thu hồi được trong 24 giờ sau khi gửi.</p></td></tr><tr><td><b>Nhắn tin</b></td><td>Màn cuộc trò chuyện</td><td>gửi tin nhắn, gửi ảnh, gửi file, trả lời, chuyển tiếp</td><td><p><b>mạng yếu:</b> tin nhắn nằm chờ, Zalo tự gửi khi kết nối ổn định, người dùng không cần làm gì.</p><p><b>mất mạng:</b> tin nhắn nằm chờ, Zalo tự gửi khi có mạng trở lại, người dùng không cần làm gì.</p></td></tr><tr><td><b>Gọi điện</b></td><td>Đang gọi đi<br>Cuộc gọi đến<br>Đang trong cuộc gọi<br>Kết thúc cuộc gọi<br>Lịch sử cuộc gọi</td><td>gọi thoại, gọi video, nhận cuộc gọi, từ chối cuộc gọi, kết thúc cuộc gọi, bật/tắt micro, bật/tắt camera, gọi nhóm, gọi lại</td><td><span class=muted>Chưa có</span></td></tr><tr><td><b>Nhóm</b></td><td>Tạo nhóm<br>Thông tin nhóm</td><td>tạo nhóm, thêm thành viên, rời nhóm, giải tán nhóm</td><td><span class=muted>Chưa có</span></td></tr><tr><td><b>Đăng nhập</b></td><td>Nhập số điện thoại<br>Nhập mã xác thực</td><td>đăng nhập, gửi lại mã</td><td><span class=muted>Chưa có</span></td></tr><tr><td><b>Tìm kiếm</b></td><td>Tìm kiếm chung (bạn bè, nhóm, tin nhắn)<br>Tìm trong cuộc trò chuyện</td><td>tìm bạn bè, tìm nhóm, tìm tin nhắn, tìm theo số điện thoại</td><td><span class=muted>Chưa có</span></td></tr></tbody></table></div>
+      <p class="eyebrow mt">Loại thành phần</p><div class="chips"><span class="chip">Hộp thoại</span><span class="chip">Bottom sheet</span><span class="chip">Toast</span><span class="chip">Banner</span><span class="chip">Lỗi tại chỗ</span><span class="chip">Màn trống</span><span class="chip">Nút</span><span class="chip">Chữ gợi ý trong ô nhập</span><span class="chip">Thông báo đẩy</span></div>
+      <p class="eyebrow mt">Tình huống</p><div class="chips"><span class="chip">Bình thường</span><span class="chip">Chưa có dữ liệu</span><span class="chip">Đang tải</span><span class="chip">Thành công</span><span class="chip">Lỗi</span><span class="chip">Mất mạng / mạng yếu</span><span class="chip">Cần xác nhận</span></div>
+    </section>
+  </div><button type="button" class="pill unpick" data-unpick>Thu gọn ↑</button></section></div>
+<section class="card do"><p class="eyebrow">Làm trong Claude Code</p><h3>Gõ vào ô chat của Claude Code</h3><div class="do-row"><p>Bổ sung hoặc sửa hồ sơ</p><div class="cmd"><span>“Bổ sung thông tin cho MoMo: thêm tính năng thanh toán”</span><button type="button" class="copy" data-copy="Bổ sung thông tin cho MoMo: thêm tính năng thanh toán">Sao chép</button></div></div><div class="do-row"><p>Đổi giọng văn</p><div class="cmd"><span>“Đổi cách xưng hô của MoMo: gọi người dùng là &quot;bạn&quot;”</span><button type="button" class="copy" data-copy="Đổi cách xưng hô của MoMo: gọi người dùng là &quot;bạn&quot;">Sao chép</button></div></div><div class="do-row"><p>Thêm sản phẩm mới (thay tên)</p><div class="cmd"><span>“Setup sản phẩm mới: ZaloPay”</span><button type="button" class="copy" data-copy="Setup sản phẩm mới: ZaloPay">Sao chép</button></div></div></section>
 </main>
-<footer>Sinh từ repo bằng <code>python3 platform/build.py</code> · 15/12/2026 13:39 · Chỉ để xem, mọi thao tác diễn ra trong Claude Code.</footer>
+<dialog class="lightbox" aria-label="Ảnh bằng chứng">
+  <button type="button" class="lb-close" aria-label="Đóng">Đóng ✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</dialog>
+<footer>Cập nhật lần cuối 15/12/2026 15:21 · Muốn cập nhật trang: gõ “Cập nhật platform” trong Claude Code, rồi tải lại trang.</footer>
 <script>
-// Tab "Ba tầng luật / Áp dụng cho X" ở trang Nguyên tắc.
+// Tab dùng chung: <nav data-tabs="id"> điều khiển các .view nằm trong #id.
+var bars = {};
 document.querySelectorAll('[data-tabs]').forEach(function (bar) {
+  var wrap = document.getElementById(bar.dataset.tabs); if (!wrap) return;
   var btns = bar.querySelectorAll('[data-view]');
   function show(v) {
     btns.forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); b.setAttribute('aria-pressed', b.dataset.view === v); });
-    document.querySelectorAll('section.view').forEach(function (s) { s.hidden = s.dataset.view !== v; });
+    Array.prototype.forEach.call(wrap.children, function (s) { if (s.classList.contains('view')) s.hidden = s.dataset.view !== v; });
+    document.dispatchEvent(new Event('viewchange'));
   }
-  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); history.replaceState(null, '', '#view-' + b.dataset.view); }); });
-  // Link tới #g-001 thì mở tab ba tầng; #view-merged-zalo thì mở tab gộp.
-  var h = location.hash.slice(1);
-  if (h.indexOf('view-') === 0) show(h.slice(5));
-  else if (h) { var t = document.getElementById(h); if (t) { var s = t.closest('section.view'); if (s) { show(s.dataset.view); setTimeout(function () { t.scrollIntoView(); }, 0); } } }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]'); if (!a) return;
-    var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
-    var s = t.closest('section.view'); if (s && s.hidden) show(s.dataset.view);
+  bars[wrap.id] = show;
+  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
+});
+// Thẻ chọn: bấm thẻ mở phần chi tiết của thẻ đó, bấm lại hoặc "Thu gọn" để đóng.
+var pickers = {};
+document.querySelectorAll('[data-picker]').forEach(function (pk) {
+  var wrap = document.getElementById(pk.dataset.picker); if (!wrap) return;
+  var cards = pk.querySelectorAll('[data-pick]');
+  function pick(id, scroll) {
+    cards.forEach(function (c) { var on = c.dataset.pick === id; c.classList.toggle('on', on); c.setAttribute('aria-expanded', on); });
+    Array.prototype.forEach.call(wrap.children, function (p) { p.hidden = p.id !== id; });
+    document.dispatchEvent(new Event('viewchange'));
+    if (id && scroll) document.getElementById(id).scrollIntoView({ block: 'start' });
+    if (!id) pk.scrollIntoView({ block: 'start' });
+  }
+  pickers[wrap.id] = pick;
+  cards.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = c.classList.contains('on');
+      pick(open ? null : c.dataset.pick, !open);
+      try { history.replaceState(null, '', open ? location.pathname : '#' + c.dataset.pick); } catch (err) {}
+    });
   });
+  wrap.querySelectorAll('[data-unpick]').forEach(function (b) { b.addEventListener('click', function () { pick(null); }); });
+});
+// Mở đúng thẻ, đúng tab và đúng luật khi đi tới một #id đang bị ẩn.
+function reveal(el) {
+  var s = el.closest('.view, .pane');
+  while (s) {
+    var w = s.parentElement;
+    if (s.hidden) { if (s.classList.contains('pane') && pickers[w.id]) pickers[w.id](s.id); else if (bars[w.id]) bars[w.id](s.dataset.view); }
+    s = w.closest('.view, .pane');
+  }
+  if (el.tagName === 'DETAILS') el.open = true;
+  var d = el.parentElement && el.parentElement.closest('details'); if (d) d.open = true;
+}
+function goHash() {
+  var h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+  var t = document.getElementById(h); if (!t) return;
+  reveal(t); setTimeout(function () { t.scrollIntoView(); }, 0);
+}
+window.addEventListener('hashchange', goHash); window.addEventListener('load', goHash);
+// Tìm luật, không cần gõ dấu.
+function fold(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase(); }
+document.querySelectorAll('[data-search]').forEach(function (inp) {
+  var scope = document.getElementById(inp.dataset.search);
+  var n = inp.parentElement.querySelector('.search-n');
+  scope.querySelectorAll('[data-q]').forEach(function (r) { r._q = fold(r.dataset.q); });
+  function run() {
+    var q = fold(inp.value.trim()), hits = 0;
+    scope.querySelectorAll('[data-q]').forEach(function (r) {
+      var ok = !q || r._q.indexOf(q) >= 0; r.hidden = !ok;
+      if (ok && q && !r.closest('.view[hidden], .pane[hidden]')) hits++;
+    });
+    scope.querySelectorAll('.grp, .file').forEach(function (g) { g.hidden = !!q && !g.querySelector('[data-q]:not([hidden])'); });
+    var toc = scope.querySelector('.toc'); if (toc) toc.hidden = !!q;
+    n.textContent = q ? (hits ? hits + ' luật khớp' : 'Không có luật nào khớp') : '';
+  }
+  inp.addEventListener('input', run);
+  document.addEventListener('viewchange', run);
+});
+// Ảnh bằng chứng: mở trong popup, không mở tab mới. Đóng bằng nút, phím Esc hoặc bấm ra ngoài.
+(function () {
+  var dlg = document.querySelector('.lightbox'); if (!dlg || !dlg.showModal) return;
+  var img = dlg.querySelector('img'), cap = dlg.querySelector('.lb-cap');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-lightbox]'); if (!a) return;
+    e.preventDefault();
+    var src = a.querySelector('img');
+    img.src = a.getAttribute('href'); img.alt = src ? src.alt : '';
+    cap.textContent = src ? src.alt : '';
+    dlg.showModal();
+  });
+  dlg.querySelector('.lb-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { img.removeAttribute('src'); });
+})();
+// Nút "Sao chép" câu lệnh.
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var text = b.dataset.copy;
+  function done() { b.textContent = 'Đã chép'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'Sao chép'; b.classList.remove('ok'); }, 1500); }
+  function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
 });
 // Chuyển VI / EN cho từng khung copy.
-function setLang(mock, l) {
-  mock.dataset.lang = l;
-  mock.querySelectorAll('.mock-pane').forEach(function (p) { p.hidden = p.dataset.pane !== l; });
-  mock.querySelectorAll('.mock-top .seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
-}
 document.addEventListener('click', function (e) {
   var b = e.target.closest('.seg button'); if (!b) return;
-  setLang(b.closest('.mock'), b.dataset.l);
+  var mock = b.closest('.mock'); mock.dataset.lang = b.dataset.l;
+  mock.querySelectorAll('.mock-pane').forEach(function (p) { p.hidden = p.dataset.pane !== b.dataset.l; });
+  mock.querySelectorAll('.mock-top .seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
 });
-// Bộ lọc ở trang Kết quả.
+// Bộ lọc ở trang Copy đã viết.
 document.querySelectorAll('[data-filters]').forEach(function (bar) {
   var btns = bar.querySelectorAll('button[data-filter]');
   btns.forEach(function (b) {

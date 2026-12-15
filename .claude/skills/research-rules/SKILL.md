@@ -56,7 +56,7 @@ Ghi bằng chứng theo **mẫu cấu trúc** ("tiêu đề = động từ + đ�
 
 ## 5. Rút luật
 
-- Chỉ đề xuất khi **≥ 2 sản phẩm làm giống nhau, trong đó ≥ 1 competitor mạnh**, hoặc có lý do rõ (accessibility, pháp lý). Còn lại ghi ở "Ghi chú".
+- Chỉ đề xuất khi **≥ 2 sản phẩm làm giống nhau, trong đó ≥ 1 competitor mạnh**, hoặc có lý do rõ (accessibility, pháp lý). Còn lại ghi ở "Ghi chú" trong chi tiết lần research.
 - Luật phải kiểm tra được đúng/sai. Chỉ là cảm giác → đề xuất sửa `voice.md`.
 - Rút từ app tiếng Anh → `lang: all` + cờ **chưa kiểm chứng với tiếng Việt**.
 - Tầng: hợp mọi sản phẩm cùng domain → `domain`; chỉ hợp sản phẩm này → `product`.
@@ -66,10 +66,12 @@ Ghi bằng chứng theo **mẫu cấu trúc** ("tiêu đề = động từ + đ�
 
 Vẽ khung (`box`) cho ảnh làm bằng chứng, mở xem lại. Ảnh không thành bằng chứng vẫn giữ, nêu ở "Ghi chú".
 
-Mỗi lần research một mục riêng. Dòng mới của bảng Tổng quan chèn **lên đầu bảng** (ngay sau dòng `| --- |`). Mục `## Lần n` chèn **sau dòng cuối cùng của bảng**, trước mục lần cũ mới nhất; không chèn vào giữa bảng. Không sửa lần cũ, trừ status.
+Mỗi lần research một mục riêng. Dòng mới của bảng Tổng quan chèn **lên đầu bảng** (ngay sau dòng `| --- |`). Mục `## Lần n` chèn **sau dòng cuối cùng của bảng**, trước mục lần cũ mới nhất; không chèn vào giữa bảng. Không sửa lần cũ, trừ trạng thái và kết luận.
 
-- `R-xxx` đánh **liên tục giữa các lần**. Trùng chủ đề vẫn mở lần mới; luật mới ghi `Bổ sung R-xxx` / `Thay thế R-xxx`, luật cũ đổi status `thay bằng R-yyy`.
+- `R-xxx` đánh **liên tục giữa các lần**. Trùng chủ đề vẫn mở lần mới; luật mới ghi `Bổ sung R-xxx` / `Thay thế R-xxx` ở dòng "Tầng", luật cũ đổi trạng thái `thay bằng R-yyy`.
 - ponytail: một file cho mọi lần. Vượt ~5 lần hoặc ~500 dòng → đề xuất tách `research/{yyyymmdd}-{chủ-đề}.md`, `research.md` làm index.
+
+Viết ngắn, dễ hiểu cho người không rành kỹ thuật, nhưng không bỏ thông tin. Thứ tự trong mỗi lần: **kết luận → luật đề xuất → căn cứ (thu gọn) → chi tiết lần research (thu gọn)**. Thẻ `<details>` để đóng mở; giữ dòng trống ngay sau `<summary>…</summary>` và trước `</details>`.
 
 ```markdown
 ## Tổng quan
@@ -79,27 +81,43 @@ Mỗi lần research một mục riêng. Dòng mới của bảng Tổng quan ch
 
 ## <a id="lan-2"></a>Lần 2 — {dd/mm/yyyy} — {Chủ đề}
 
-### Phạm vi
-- Tính năng: `{feature}` → {hành động}
-- Nguồn: Mobbin ({nền tảng}) | ảnh người dùng ({số ảnh}, `research-images/lan-{n}-{yyyymmdd}/`) | web
-- Mạnh: {…}. Yếu: {…}.
-- Màn đã xem: {app — màn: link hoặc tên ảnh}
-
-### Không tìm được
-- {flow / trạng thái thiếu dữ liệu, cần nguồn gì}
+> **Kết luận:** {số luật đề xuất, đã duyệt bao nhiêu}. {Một câu gom ý chính của các luật. Không đề xuất luật nào thì nói vì sao.}
 
 ### Luật đề xuất
-#### <a id="r-005"></a>R-005 {Đề xuất ngắn}
-- Mô tả: {luật + ví dụ đúng/sai vi / en}
-- Tầng đề xuất: product | domain
-- lang: all (chưa kiểm chứng với tiếng Việt) | vi | en
-- Bằng chứng: {mô tả bằng lời mình + mẫu cấu trúc}, ảnh: `research-images/lan-{n}-{yyyymmdd}/{…}.png`
-- Nguồn: Mobbin — {app} | ảnh người dùng — {app} | web — {link}
-- Độ chắc: cao (≥3 sp) | vừa (2 sp) | thấp (lý do)
-- Status: đề xuất
 
-### Ghi chú (một sản phẩm làm, chưa thành luật)
+#### <a id="r-005"></a>R-005 {Tên luật ngắn}
+**Trạng thái:** đề xuất
+
+{Luật, 1–2 câu, kiểm tra được đúng/sai.}
+- Đúng: "{vi}" / "{en}"
+- Sai: {…}
+
+<details><summary>Căn cứ</summary>
+
+- Bằng chứng: {mô tả bằng lời mình + mẫu cấu trúc}
+- Ảnh: `research-images/lan-{n}-{yyyymmdd}/{…}.png`
+- Nguồn: Mobbin — {app} | ảnh người dùng — {app} | web — {link}
+- Độ chắc: cao (≥3 app) | vừa (2 app) | thấp ({lý do vẫn đề xuất})
+- Tầng: lĩnh vực ({domain}) | riêng {sản phẩm}; {bổ sung / thay cho luật nào, nếu có}
+- Áp cho: cả vi + en (chưa kiểm chứng với tiếng Việt) | chỉ vi | chỉ en
+
+</details>
+
+<details><summary>Chi tiết lần research</summary>
+
+#### Phạm vi
+- Tính năng: `{feature}` → {hành động}
+- Nguồn: Mobbin ({nền tảng}) | ảnh người dùng ({số ảnh}, `research-images/lan-{n}-{yyyymmdd}/`) | web
+- App tham chiếu chính (competitor mạnh): {…}. Phụ (yếu, ngoài danh sách): {…}.
+- Màn đã xem: {app — màn: link hoặc tên ảnh}
+
+#### Chưa tìm được
+- {flow / trạng thái thiếu dữ liệu, cần nguồn gì}
+
+#### Ghi chú (chỉ một app làm, chưa thành luật)
 - {…}
+
+</details>
 ```
 
 ## 7. Duyệt
@@ -112,4 +130,4 @@ Mỗi lần research một mục riêng. Dòng mới của bảng Tổng quan ch
 Sau khi nhận kết quả:
 
 - Duyệt / sửa → chép sang `products/{x}/rules.md` (`P-{MÃ}-xxx` kế tiếp) hoặc `rules/domains/{domain}.md` (`D-{DOMAIN}-xxx`). Tiêu đề có anchor `### <a id="p-zalo-003"></a>P-ZALO-003 Tên luật`. Dòng nguồn: `Nguồn: [research.md R-xxx](research.md#r-xxx)` (product) hoặc `Nguồn: [research.md R-xxx](../../products/{x}/research.md#r-xxx)` (domain). Domain chưa có file → hỏi tạo.
-- Status trong `research.md`: `đã duyệt → {ID}`, `sửa → {ID}: {đã sửa gì}`, `loại: {lý do}`. Cập nhật "Đã duyệt", "Còn chờ" trong Tổng quan.
+- Dòng `**Trạng thái:**` của luật trong `research.md`: `đã duyệt → {ID}`, `sửa → {ID}: {đã sửa gì}`, `loại: {lý do}`. `{ID}` là link tới luật mới (ví dụ `[D-SOC-020](../../rules/domains/social.md#d-soc-020)`, `[P-ZALO-002](rules.md#p-zalo-002)`). Cập nhật "Kết luận" của lần đó và "Đã duyệt", "Còn chờ" trong Tổng quan.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kết quả · UX Writing Platform</title>
+<title>Copy đã viết · UX Writing Platform</title>
 <style>
 /* Style tham khảo labs.google: nền kem ấm, chữ lớn, thẻ trắng bo tròn, nút viên thuốc, mảng màu pastel. */
 :root {
@@ -174,11 +174,7 @@ td p { margin: 0 0 6px; }
 .seg button { border: 0; background: transparent; font: 500 12px var(--font); letter-spacing: .08em; color: var(--ink-2); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .seg button:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 1px; }
-/* Luật đã áp dụng: chữ thường kèm gạch chân mảnh, không giống nút */
-.applied { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--ink-2); margin: 4px 0 0; line-height: 1.9; }
-.applied a { text-decoration: underline; text-decoration-color: #cfc6ba; text-underline-offset: 3px; }
-.applied a:hover { color: var(--ink); text-decoration-color: currentColor; }
-.applied .lk { margin-left: 3px; vertical-align: -1px; color: var(--ink); }
+
 .mock-title { font-size: 20px; font-weight: 500; margin: 4px 0 0; letter-spacing: -.2px; }
 .mock-body { font-size: 15px; color: var(--ink-2); }
 .mock-body p { margin: 0 0 6px; }
@@ -206,7 +202,6 @@ td p { margin: 0 0 6px; }
 .miss li { margin: 6px 0; }
 
 /* Research */
-.research h3 { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .research h5 { font-size: 18px; }
 .imgref { display: inline-flex; flex-direction: column; gap: 4px; margin: 6px 6px 6px 0; text-decoration: none; vertical-align: top; }
 .imgref img { height: 180px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); }
@@ -229,59 +224,299 @@ footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 40px
   .product-head .stats.small { min-width: 0; }
   .tabs { top: 100px; }
 }
+
+/* Nav đánh số theo thứ tự làm việc */
+.top nav a i { font-style: normal; display: inline-flex; width: 20px; height: 20px; border-radius: 50%; align-items: center; justify-content: center; font-size: 12px; background: #e4ded6; color: var(--ink); margin-right: 6px; }
+.top nav a.on i { background: #fff; }
+
+/* Câu lệnh + nút sao chép */
+.cmd { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border-radius: 14px; padding: 8px 8px 8px 14px; margin: 10px 0; font-size: 15px; }
+.cmd span { flex: 1; }
+.copy { flex: none; border: 1px solid #cfc6ba; background: var(--card); border-radius: 999px; padding: 6px 12px; font: 500 12.5px var(--font); color: var(--ink); cursor: pointer; }
+.copy:hover { border-color: var(--ink); }
+.copy.ok { background: var(--green); border-color: var(--green); color: var(--green-ink); }
+.copy:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 2px; }
+.do { margin-top: 48px; background: var(--ink); color: #fff; }
+.do .eyebrow { color: #bdb6ad; }
+.do h3 { margin-bottom: 12px; }
+.do-row { display: grid; grid-template-columns: 240px 1fr; gap: 16px; align-items: center; border-top: 1px solid #3a3a3a; padding: 6px 0; }
+.do-row p { margin: 0; color: #d8d2ca; font-size: 15px; }
+.do .cmd { background: #2c2c2c; color: #fff; }
+.do .copy { background: transparent; color: #fff; border-color: #5a5a5a; }
+
+/* Bước 0 */
+.step0 { display: flex; gap: 20px; align-items: flex-start; margin-top: 24px; }
+.step0 .num { display: inline-flex; flex: none; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 500; }
+.step0 ol { margin: 6px 0 0; padding-left: 20px; color: var(--ink-2); }
+.step0 li { margin: 4px 0; }
+.steps { margin-top: 16px; }
+.step { display: flex; flex-direction: column; }
+.step .more { margin-top: auto; padding-top: 10px; }
+.step .cmd { flex-direction: column; align-items: flex-start; padding: 12px 14px; }
+html, body { overflow-x: clip; }
+
+/* Ba tầng luật */
+.layers { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: center; margin-bottom: 32px; }
+.layer-stack { display: flex; flex-direction: column; gap: 8px; }
+.layer { border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: 1fr auto; row-gap: 2px; }
+.layer b { font-weight: 500; font-size: 17px; }
+.layer span { grid-column: 1; font-size: 14px; color: var(--ink-2); }
+.layer em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.l-product { background: var(--pink); margin: 0 0; }
+.l-domain { background: var(--yellow); margin: 0 -10px; }
+.l-general { background: var(--blue); margin: 0 -20px; }
+.layer-notes p { margin: 0 0 10px; color: var(--ink-2); font-size: 15px; }
+.layer-notes b { color: var(--ink); font-weight: 500; }
+
+/* Tìm kiếm */
+.toolbar { display: flex; align-items: center; gap: 14px; justify-content: center; margin: -24px 0 36px; }
+.search { width: min(480px, 100%); padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font: 15px var(--font); color: var(--ink); }
+.search:focus { outline: 3px solid var(--blue-ink); outline-offset: 1px; }
+.search-n { font-size: 14px; color: var(--ink-2); min-width: 120px; }
+.toc-item b small { font-size: 14px; color: var(--ink-3); letter-spacing: 0; }
+
+/* Luật thu gọn */
+details.rule { background: var(--card); border-radius: 22px; margin-bottom: 10px; scroll-margin-top: 140px; }
+details.rule > summary { list-style: none; display: grid; grid-template-columns: 92px 1fr 20px; gap: 12px; align-items: start; padding: 18px 24px; cursor: pointer; }
+details.rule > summary::-webkit-details-marker { display: none; }
+details.rule > summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--ink-3); }
+details.rule[open] > summary::after { content: "–"; }
+details.rule > summary:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: -3px; border-radius: 22px; }
+.rule .rid { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--ink-3); padding-top: 3px; }
+.rname b { display: block; font-size: 18px; font-weight: 500; letter-spacing: -.2px; }
+.rname .chips { margin: 6px 0 0; }
+.rule-body { padding: 0 24px 20px 128px; }
+.rule-body .md, .rule-body .chips, .rule-body .over { margin-left: 0; }
+details.rule:target { box-shadow: 0 0 0 3px var(--blue-ink); }
+details.rule.overridden > summary { opacity: .55; }
+details.rule.overridden .rname b { text-decoration: line-through; }
+
+/* Copy đã viết */
+.applied { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; }
+.applied li { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.applied li:last-child { border-bottom: 0; }
+.applied a { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; min-width: 84px; color: var(--ink-2); text-decoration: underline; text-decoration-color: #cfc6ba; text-underline-offset: 3px; }
+.applied a:hover { color: var(--ink); }
+.applied .lk { flex: none; margin-left: -4px; color: var(--ink); }
+.applied span { color: var(--ink-2); }
+.applied-d { margin-top: 6px; font-size: 14px; }
+.applied-d summary { color: var(--ink-2); }
+
+/* Sản phẩm */
+.ph-main { flex: 1; min-width: 300px; }
+.facts { margin: 16px 0 8px; display: grid; gap: 8px; }
+.facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+.facts dt { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
+.facts dd { margin: 0; color: var(--ink-2); }
+.meter { max-width: 220px; }
+.ptabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
+.ptabs .pill { padding: 9px 18px; }
+.views > .view.card { margin-bottom: 0; }
+.eval details { margin-top: 10px; color: var(--ink-2); font-size: 14px; }
+details.research > summary { font-weight: 500; }
+
+/* Popup xem ảnh */
+.lightbox { border: 0; padding: 20px; border-radius: var(--radius); background: var(--card); max-width: min(92vw, 960px); max-height: 92vh; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.lightbox::backdrop { background: rgba(31,31,31,.6); backdrop-filter: blur(4px); }
+.lightbox img { display: block; max-width: 100%; max-height: calc(92vh - 110px); margin: 0 auto; border-radius: 14px; }
+.lb-close { display: block; margin: 0 0 12px auto; border: 1px solid var(--ink); background: var(--card); border-radius: 999px; padding: 8px 16px; font: 500 14px var(--font); cursor: pointer; }
+.lb-close:hover { background: var(--ink); color: #fff; }
+.lb-close:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 2px; }
+.lb-cap { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--ink-3); }
+a[data-lightbox] { cursor: zoom-in; }
+
+/* Thẻ chọn sản phẩm */
+.picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 8px 0 24px; }
+.pick { display: flex; flex-direction: column; gap: 4px; text-decoration: none; margin: 0; border: 2px solid transparent; transition: border-color .15s, transform .15s; }
+.pick:hover { border-color: #cfc6ba; transform: translateY(-2px); }
+.pick.on { border-color: var(--ink); }
+.pick:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 2px; }
+.pick h3 { font-size: 44px; font-weight: 400; letter-spacing: -1.4px; margin: 2px 0 4px; }
+.pick .lead { font-size: 16px; margin: 0 0 6px; }
+.pick .facts { margin: 8px 0; }
+.pick-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.meter.sm .ring { width: 92px; height: 92px; margin: 0; }
+.meter.sm .ring b { font-size: 22px; letter-spacing: -.5px; }
+.meter.sm .ring span { font-size: 10.5px; }
+.mini { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0 6px; }
+.mini span { font-size: 14px; color: var(--ink-2); }
+.mini b { font-size: 26px; font-weight: 400; letter-spacing: -.6px; color: var(--ink); margin-right: 6px; }
+.pick-list { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
+.pick-list li { margin: 3px 0; }
+.pick-cta { margin-top: auto; padding-top: 16px; font-weight: 500; font-size: 15px; }
+.pick .c-close, .pick.on .c-open { display: none; }
+.pick.on .c-close { display: inline; }
+.pane { scroll-margin-top: 80px; padding-top: 8px; }
+.pane .toolbar { margin: 0 0 24px; justify-content: flex-start; }
+.pane-title { font-size: 44px; margin: 8px 0 20px; }
+.unpick { display: flex; margin: 24px auto 0; }
+
+/* Research: mỗi lần một khối */
+details.lan { padding: 0; margin-bottom: 14px; }
+details.lan > summary { list-style: none; display: grid; grid-template-columns: 84px 1fr 20px; gap: 14px; align-items: start; padding: 22px 28px; cursor: pointer; }
+details.lan > summary::-webkit-details-marker { display: none; }
+details.lan > summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--ink-3); }
+details.lan[open] > summary::after { content: "–"; }
+details.lan > summary:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: -3px; border-radius: var(--radius); }
+.lan-n { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-top: 6px; }
+.lan-n small { display: block; letter-spacing: 0; text-transform: none; font-size: 12.5px; margin-top: 2px; }
+.lan-t b { display: block; font-size: 24px; font-weight: 400; letter-spacing: -.5px; }
+.lan-t .chips { margin: 8px 0 0; }
+details.lan > .research { padding: 0 28px 28px 126px; }
+.research blockquote { background: var(--blue); color: var(--ink); font-size: 16px; padding: 14px 18px; margin: 0 0 8px; }
+.research h4 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; margin: 24px 0 10px; }
+.research h5 { font-size: 19px; font-weight: 500; margin: 22px 0 4px; padding-top: 18px; border-top: 1px solid var(--line); }
+.research h5:first-of-type { border-top: 0; padding-top: 0; }
+details.sub { margin: 10px 0; border-radius: 14px; background: var(--bg); }
+details.sub > summary { padding: 10px 14px; font-weight: 500; font-size: 14.5px; color: var(--ink-2); }
+details.sub[open] > summary { border-bottom: 1px solid var(--line); }
+details.sub > :not(summary) { margin-left: 14px; margin-right: 14px; }
+details.sub > ul:last-child, details.sub > p:last-child { margin-bottom: 12px; }
+details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14px 4px; }
+.research .gal { margin: 22px 0 8px; }
+.research .gal-row img { height: 220px; }
+@media (max-width: 900px) {
+  .layers { grid-template-columns: 1fr; }
+  .do-row { grid-template-columns: 1fr; gap: 4px; }
+  details.rule > summary { grid-template-columns: 1fr 20px; }
+  .rule .rid, .rname { grid-column: 1; }
+  details.rule > summary::after { grid-column: 2; grid-row: 1; }
+  .rule-body { padding: 0 20px 18px; }
+  .facts div { grid-template-columns: 1fr; gap: 0; }
+  details.lan > summary { grid-template-columns: 1fr 20px; padding: 18px 20px; }
+  .lan-n, .lan-t { grid-column: 1; }
+  details.lan > summary::after { grid-column: 2; grid-row: 1; }
+  details.lan > .research { padding: 0 20px 22px; }
+  .top nav { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .top nav a { white-space: nowrap; padding: 6px 12px; }
+  .tabs { top: 96px; }
+  .toolbar { flex-direction: column; margin-top: -16px; }
+  .layer { margin: 0 !important; }
+}
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="index.html"><i aria-hidden="true"></i>UX Writing Platform</a>
-  <nav aria-label="Trang"><a href="index.html">Tổng quan</a><a href="nguyen-tac.html">Nguyên tắc</a><a href="ket-qua.html" class=on>Kết quả</a><a href="san-pham.html">Sản phẩm</a><a href="research.html">Research</a></nav>
+  <nav aria-label="Trang"><a href="index.html">Cách dùng</a><a href="san-pham.html">Sản phẩm</a><a href="research.html">Research</a><a href="nguyen-tac.html">Luật</a><a href="ket-qua.html" class=on>Copy đã viết</a></nav>
 </header>
 <main>
-<section class="hero sub b"><div class="blobs"><i class="b1"></i><i class="b2"></i></div><p class="eyebrow">Kết quả</p><h1>Cùng một màn, hai giọng khác nhau</h1><p class="lead">Copy đã viết trong Claude Code, mỗi màn một file trong outputs/. Mỗi bản có tiếng Việt và tiếng Anh, kèm luật đã áp dụng.</p></section>
-<nav class="tabs" data-filters><button class="pill on" data-filter="all">Tất cả</button><button class="pill" data-filter="compare">So sánh</button><button class="pill" data-filter="momo">MoMo</button><button class="pill" data-filter="zalo">Zalo</button></nav>
-<section class="card compare" data-group="compare"><p class="eyebrow">So sánh · Dialog</p><h2>Xóa trò chuyện</h2><p class="muted">2 sản phẩm × 2 ngôn ngữ</p><div class="cmp-grid"><div class="cmp-col"><p class="eyebrow">MoMo</p><div class="mock" data-lang="vi"><div class="mock-top"><span>MoMo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><p class="mock-title">Xóa trò chuyện với Lan?</p><div class="mock-body"><p>Tin nhắn sẽ bị xóa vĩnh viễn ở phía bạn, Lan vẫn xem được. Các giao dịch với Lan vẫn còn trong lịch sử giao dịch.</p></div><div class="mock-btns"><span class="btn primary">Xóa</span><span class="btn ">Hủy</span></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><p class="mock-title">Delete chat with Lan?</p><div class="mock-body"><p>You&#x27;ll lose these messages for good, but Lan can still see them. Transactions stay in your transaction history.</p></div><div class="mock-btns"><span class="btn primary">Delete</span><span class="btn ">Cancel</span></div></div></div><p class="eyebrow mt">Luật đã áp dụng</p><p class="applied"><a href="nguyen-tac.html#g-003" title="Nói rõ điều gì mất đi và không lấy lại được trước hành động xóa.">G-003</a><svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12"><title>Luật locked, không tầng nào ghi đè được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>, <a href="nguyen-tac.html#g-007" title="Nút chính lặp động từ tiêu đề: &quot;Xóa | Hủy&quot;.">G-007</a>, <a href="nguyen-tac.html#g-010" title="Tiêu đề vi ≤ 50 / en ≤ 40; nội dung ≤ 2 câu, vi ≤ 140 / en ≤ 120 ký tự.">G-010</a>, <a href="nguyen-tac.html#g-011" title="Thuật ngữ theo glossary: trò chuyện / chat, tin nhắn / message, lịch sử giao dịch / transaction history.">G-011</a>, <a href="nguyen-tac.html#g-018" title="Dùng hộp thoại vì xóa dữ liệu; không phóng đại thành cảnh báo đỏ.">G-018</a>, <a href="nguyen-tac.html#g-019" title="Phạm vi xóa (chỉ phía bạn) đứng đầu nội dung.">G-019</a>, <a href="nguyen-tac.html#g-020" title="Xác nhận xóa: giọng nghiêm túc, rõ ràng.">G-020</a>, <a href="nguyen-tac.html#d-fin-010" title="Nói rõ giao dịch vẫn còn trong lịch sử giao dịch.">D-FIN-010</a></p><a class="more" href="#momo-dialog-xoa-tro-chuyen">Xem chi tiết →</a></div><div class="cmp-col"><p class="eyebrow">Zalo</p><div class="mock" data-lang="vi"><div class="mock-top"><span>Zalo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><p class="mock-title">Xóa trò chuyện?</p><div class="mock-body"><p>Tin nhắn sẽ bị xóa khỏi tài khoản của bạn và không khôi phục được. Người khác vẫn xem được các tin nhắn này.</p></div><div class="mock-btns"><span class="btn primary">Xóa</span><span class="btn ">Hủy</span></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><p class="mock-title">Delete this conversation?</p><div class="mock-body"><p>Messages will be deleted from your account for good. Others can still see them.</p></div><div class="mock-btns"><span class="btn primary">Delete</span><span class="btn ">Cancel</span></div></div></div><p class="eyebrow mt">Luật đã áp dụng</p><p class="applied"><a href="nguyen-tac.html#g-003" title="Nói rõ hậu quả trước hành động không hoàn tác.">G-003</a><svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12"><title>Luật locked, không tầng nào ghi đè được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>, <a href="nguyen-tac.html#g-006" title="Nút: động từ + đối tượng, vi ≤ 25, en ≤ 20 ký tự.">G-006</a>, <a href="nguyen-tac.html#g-007" title="Nút xác nhận lặp lại động từ của tiêu đề.">G-007</a>, <a href="nguyen-tac.html#g-010" title="Ngắn gọn: tiêu đề vi ≤ 50, en ≤ 40; nội dung ≤ 2 câu, vi ≤ 140, en ≤ 120 ký tự.">G-010</a>, <a href="nguyen-tac.html#g-011" title="Dùng đúng thuật ngữ glossary.">G-011</a>, <a href="nguyen-tac.html#g-012" title="Viết hoa kiểu câu.">G-012</a>, <a href="nguyen-tac.html#g-013" title="Không dấu chấm cuối ở nút, tiêu đề.">G-013</a>, <a href="nguyen-tac.html#g-019" title="Ý quan trọng nhất đứng đầu.">G-019</a>, <a href="nguyen-tac.html#d-soc-001" title="Nói rõ phạm vi: chỉ xóa ở phía bạn, người khác vẫn xem được.">D-SOC-001</a></p><a class="more" href="#zalo-dialog-xoa-tro-chuyen">Xem chi tiết →</a></div></div></section>
-<section data-group="momo"><h2 class="section-title">MoMo <span class="count">1</span></h2>
-<article class="card out" id="momo-dialog-xoa-tro-chuyen"><header><p class="eyebrow">MoMo · Dialog</p><h3>Xóa trò chuyện</h3><p class="muted">Tính năng: chat (Trò chuyện) · Trạng thái: confirm</p></header><p class="intent"><span>Ý định</span>người dùng đang ở danh sách trò chuyện, muốn dọn một trò chuyện với bạn từng chuyển tiền qua lại. Họ lo mất bằng chứng tiền đã chuyển. Cần biết: chỉ xóa phía mình, người kia vẫn thấy, giao dịch không mất. Làm tiếp: xóa hoặc hủy.</p><div class="pair"><div class="mock" data-lang="vi"><div class="mock-top"><span>MoMo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><p class="mock-title">Xóa trò chuyện với Lan?</p><div class="mock-body"><p>Tin nhắn sẽ bị xóa vĩnh viễn ở phía bạn, Lan vẫn xem được. Các giao dịch với Lan vẫn còn trong lịch sử giao dịch.</p></div><div class="mock-btns"><span class="btn primary">Xóa</span><span class="btn ">Hủy</span></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><p class="mock-title">Delete chat with Lan?</p><div class="mock-body"><p>You&#x27;ll lose these messages for good, but Lan can still see them. Transactions stay in your transaction history.</p></div><div class="mock-btns"><span class="btn primary">Delete</span><span class="btn ">Cancel</span></div></div></div></div><p class="eyebrow mt">Luật đã áp dụng</p><p class="applied"><a href="nguyen-tac.html#g-003" title="Nói rõ điều gì mất đi và không lấy lại được trước hành động xóa.">G-003</a><svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12"><title>Luật locked, không tầng nào ghi đè được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>, <a href="nguyen-tac.html#g-007" title="Nút chính lặp động từ tiêu đề: &quot;Xóa | Hủy&quot;.">G-007</a>, <a href="nguyen-tac.html#g-010" title="Tiêu đề vi ≤ 50 / en ≤ 40; nội dung ≤ 2 câu, vi ≤ 140 / en ≤ 120 ký tự.">G-010</a>, <a href="nguyen-tac.html#g-011" title="Thuật ngữ theo glossary: trò chuyện / chat, tin nhắn / message, lịch sử giao dịch / transaction history.">G-011</a>, <a href="nguyen-tac.html#g-018" title="Dùng hộp thoại vì xóa dữ liệu; không phóng đại thành cảnh báo đỏ.">G-018</a>, <a href="nguyen-tac.html#g-019" title="Phạm vi xóa (chỉ phía bạn) đứng đầu nội dung.">G-019</a>, <a href="nguyen-tac.html#g-020" title="Xác nhận xóa: giọng nghiêm túc, rõ ràng.">G-020</a>, <a href="nguyen-tac.html#d-fin-010" title="Nói rõ giao dịch vẫn còn trong lịch sử giao dịch.">D-FIN-010</a></p><details><summary>Ghi chú</summary><div class="md"><ul><li>Không dùng &quot;nhé&quot;, emoji hay giọng vui: đây là xác nhận xóa, <code>voice.md</code> cấm. Giọng thân thiện của MoMo chỉ thể hiện ở cách nói thẳng, trấn an (&quot;vẫn còn&quot;), không ở từ đệm.</li><li>Tin nhắn đã xóa không khôi phục được (người dùng xác nhận 15/12/2026, đã ghi vào <code>behavior</code>).</li><li>&quot;trò chuyện / chat&quot; trong glossary còn <code>[?]</code>, cần đối chiếu UI thật.</li><li>Độ dài: tiêu đề vi 23 / en 21; nội dung vi 113 / en 111 ký tự.</li></ul></div></details></article>
-</section>
-<section data-group="zalo"><h2 class="section-title">Zalo <span class="count">4</span></h2>
-<article class="card out" id="zalo-banner-co-mang-lai"><header><p class="eyebrow">Zalo · Banner</p><h3>Có mạng lại</h3><p class="muted">Tính năng: messaging (màn chat-detail) · Trạng thái: success (vừa có mạng sau khi mạng yếu hoặc mất mạng)</p></header><p class="intent"><span>Ý định</span>người dùng vừa thấy banner mạng yếu/mất mạng, đang chờ. Cần biết: mạng đã ổn, có thể nhắn bình thường.</p><div class="pair"><div class="mock" data-lang="vi"><div class="mock-top"><span>Zalo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><div class="mock-body"><p>Đã có mạng trở lại</p></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><div class="mock-body"><p>You&#x27;re back online</p></div></div></div></div><p class="eyebrow mt">Luật đã áp dụng</p><p class="applied"><a href="nguyen-tac.html#g-001" title="Có chữ, không chỉ đổi màu banner; đọc được bằng trình đọc màn hình.">G-001</a><svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12"><title>Luật locked, không tầng nào ghi đè được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>, <a href="nguyen-tac.html#g-005" title="Không hứa tin đã gửi khi chưa chắc.">G-005</a><svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12"><title>Luật locked, không tầng nào ghi đè được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>, <a href="nguyen-tac.html#g-010" title="Ngắn; vi 18/140 ký tự, en 18/120 ký tự.">G-010</a>, <a href="nguyen-tac.html#g-011" title="Cùng mẫu với banner mất mạng.">G-011</a>, <a href="nguyen-tac.html#g-013" title="Không dấu chấm cuối nhãn ngắn, không chấm than.">G-013</a>, <a href="nguyen-tac.html#g-020" title="Thành công nhẹ nhàng, không đùa.">G-020</a>, <a href="nguyen-tac.html#d-soc-009" title="Trạng thái gửi nằm tại từng tin.">D-SOC-009</a>, <a href="nguyen-tac.html#p-zalo-001" title="Không thuật ngữ kỹ thuật.">P-ZALO-001</a></p><details><summary>Ghi chú</summary><div class="md"><ul><li>Câu kết thúc chuỗi <a href="ket-qua.html#zalo-banner-mang-yeu">banner-mang-yeu.md</a> và <a href="ket-qua.html#zalo-banner-mat-mang">banner-mat-mang.md</a>; vi lặp lại &quot;có mạng trở lại&quot; của banner mất mạng (G-011).</li><li>Không nói &quot;đã gửi tin nhắn&quot;: banner hiện ngay khi có mạng, lúc đó tin chờ có thể chưa gửi xong. Trạng thái từng tin do nhãn tại tin đảm nhận (G-005, D-SOC-009).</li><li>Không chấm than: việc thường ngày, voice không dùng chấm than (G-013, voice.md).</li><li>Giả định cần xác nhận: banner tự ẩn sau vài giây, không có nút đóng. Nếu không tự ẩn thì cần thêm nút.</li><li>Trình đọc màn hình đọc khi xuất hiện (live region, mức polite) (G-001).</li></ul></div></details></article>
-<article class="card out" id="zalo-banner-mang-yeu"><header><p class="eyebrow">Zalo · Banner</p><h3>Mạng yếu</h3><p class="muted">Tính năng: messaging (màn chat-detail) · Trạng thái: offline (mạng yếu, chưa mất hẳn)</p></header><p class="intent"><span>Ý định</span>người dùng đang nhắn tin, mạng chậm, lo tin không đi. Cần biết: mạng yếu, tin sẽ tự gửi, không phải làm gì.</p><div class="pair"><div class="mock" data-lang="vi"><div class="mock-top"><span>Zalo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><div class="mock-body"><p>Kết nối mạng yếu. Zalo sẽ tự gửi tin nhắn khi mạng ổn định.</p></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><div class="mock-body"><p>Weak connection. Zalo will send your messages automatically once it improves.</p></div></div></div></div><p class="eyebrow mt">Luật đã áp dụng</p><p class="applied"><a href="nguyen-tac.html#g-001" title="Không truyền thông tin chỉ bằng màu/icon; banner có chữ, đọc được bằng trình đọc màn hình.">G-001</a><svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12"><title>Luật locked, không tầng nào ghi đè được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>, <a href="nguyen-tac.html#g-005" title="Nói đúng hành vi đã xác nhận: tin tự gửi khi mạng ổn định.">G-005</a><svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12"><title>Luật locked, không tầng nào ghi đè được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>, <a href="nguyen-tac.html#g-008" title="Nói chuyện gì xảy ra + hướng xử lý, không đổ lỗi, không chấm than.">G-008</a>, <a href="nguyen-tac.html#g-010" title="≤ 2 câu; vi 59/140 ký tự, en 77/120 ký tự.">G-010</a>, <a href="nguyen-tac.html#g-016" title="Không thêm nút thừa khi không cần thao tác.">G-016</a>, <a href="nguyen-tac.html#g-018" title="Mức cảnh báo nhẹ (banner) tương xứng rủi ro.">G-018</a>, <a href="nguyen-tac.html#g-019" title="Nguyên nhân đứng đầu, rồi điều người dùng quan tâm (tin nhắn).">G-019</a>, <a href="nguyen-tac.html#g-020" title="Giọng trấn an, không đùa.">G-020</a>, <a href="nguyen-tac.html#d-soc-009" title="Phân biệt với trạng thái gửi lỗi tại từng tin.">D-SOC-009</a>, <a href="nguyen-tac.html#p-zalo-001" title="Không thuật ngữ kỹ thuật, đọc là hiểu.">P-ZALO-001</a></p><details><summary>Ghi chú</summary><div class="md"><ul><li>Không có nút: hành vi là tự gửi, người dùng không cần thao tác (G-016). Tin nào lỗi hẳn thì dùng nhãn tại tin theo D-SOC-009, không thuộc banner này.</li><li>Banner, không dùng dialog: mạng yếu không gây mất dữ liệu (G-018).</li><li>Banner phải được trình đọc màn hình đọc khi xuất hiện (live region, mức polite); không chỉ báo bằng màu/icon (G-001).</li><li>Mất mạng hoàn toàn cần copy riêng, chưa viết.</li><li>Đã ghi hành vi &quot;mạng yếu&quot; vào <code>products/zalo/catalog.yaml</code> theo xác nhận của người dùng.</li></ul></div></details></article>
-<article class="card out" id="zalo-banner-mat-mang"><header><p class="eyebrow">Zalo · Banner</p><h3>Mất mạng</h3><p class="muted">Tính năng: messaging (màn chat-detail) · Trạng thái: offline (mất mạng hoàn toàn)</p></header><p class="intent"><span>Ý định</span>người dùng đang nhắn tin, mất mạng, lo tin không đi. Cần biết: không có mạng, tin sẽ tự gửi khi có mạng lại, không phải gửi lại.</p><div class="pair"><div class="mock" data-lang="vi"><div class="mock-top"><span>Zalo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><div class="mock-body"><p>Không có kết nối mạng. Zalo sẽ tự gửi tin nhắn khi có mạng trở lại.</p></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><div class="mock-body"><p>No connection. Zalo will send your messages automatically once you&#x27;re back online.</p></div></div></div></div><p class="eyebrow mt">Luật đã áp dụng</p><p class="applied"><a href="nguyen-tac.html#g-001" title="Không truyền thông tin chỉ bằng màu/icon; banner có chữ, đọc được bằng trình đọc màn hình.">G-001</a><svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12"><title>Luật locked, không tầng nào ghi đè được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>, <a href="nguyen-tac.html#g-005" title="Nói đúng hành vi đã xác nhận: tin tự gửi khi có mạng trở lại.">G-005</a><svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12"><title>Luật locked, không tầng nào ghi đè được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>, <a href="nguyen-tac.html#g-008" title="Nói chuyện gì xảy ra + hướng xử lý, không đổ lỗi, không chấm than.">G-008</a>, <a href="nguyen-tac.html#g-010" title="≤ 2 câu; vi 67/140 ký tự, en 82/120 ký tự.">G-010</a>, <a href="nguyen-tac.html#g-011" title="Cùng mẫu câu với banner mạng yếu.">G-011</a>, <a href="nguyen-tac.html#g-016" title="Không thêm nút thừa khi không cần thao tác.">G-016</a>, <a href="nguyen-tac.html#g-018" title="Banner, không dialog: không mất dữ liệu.">G-018</a>, <a href="nguyen-tac.html#g-019" title="Nguyên nhân đứng đầu, rồi điều người dùng quan tâm (tin nhắn).">G-019</a>, <a href="nguyen-tac.html#g-020" title="Giọng trấn an, không đùa.">G-020</a>, <a href="nguyen-tac.html#d-soc-009" title="Phân biệt với trạng thái gửi lỗi tại từng tin.">D-SOC-009</a>, <a href="nguyen-tac.html#p-zalo-001" title="Không thuật ngữ kỹ thuật, đọc là hiểu.">P-ZALO-001</a></p><details><summary>Ghi chú</summary><div class="md"><ul><li>Cùng mẫu câu với <a href="ket-qua.html#zalo-banner-mang-yeu">banner-mang-yeu.md</a>: nguyên nhân + Zalo tự gửi (G-011). Hai banner chỉ khác vế đầu để người dùng phân biệt &quot;yếu&quot; và &quot;mất hẳn&quot;.</li><li>Không có nút và không bảo &quot;kiểm tra mạng&quot;: hành vi là tự gửi, nội dung giữ ≤ 2 câu (G-010, G-016). Tin nào lỗi hẳn thì dùng nhãn tại tin theo D-SOC-009.</li><li>Banner phải được trình đọc màn hình đọc khi xuất hiện (live region, mức polite); không chỉ báo bằng màu/icon (G-001).</li><li>Đã ghi hành vi &quot;mất mạng&quot; vào <code>products/zalo/catalog.yaml</code> theo xác nhận của người dùng.</li></ul></div></details></article>
-<article class="card out" id="zalo-dialog-xoa-tro-chuyen"><header><p class="eyebrow">Zalo · Dialog</p><h3>Xóa trò chuyện</h3><p class="muted">Tính năng: chat-management · Trạng thái: confirm</p></header><div class="pair"><div class="mock" data-lang="vi"><div class="mock-top"><span>Zalo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><p class="mock-title">Xóa trò chuyện?</p><div class="mock-body"><p>Tin nhắn sẽ bị xóa khỏi tài khoản của bạn và không khôi phục được. Người khác vẫn xem được các tin nhắn này.</p></div><div class="mock-btns"><span class="btn primary">Xóa</span><span class="btn ">Hủy</span></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><p class="mock-title">Delete this conversation?</p><div class="mock-body"><p>Messages will be deleted from your account for good. Others can still see them.</p></div><div class="mock-btns"><span class="btn primary">Delete</span><span class="btn ">Cancel</span></div></div></div></div><p class="eyebrow mt">Luật đã áp dụng</p><p class="applied"><a href="nguyen-tac.html#g-003" title="Nói rõ hậu quả trước hành động không hoàn tác.">G-003</a><svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12"><title>Luật locked, không tầng nào ghi đè được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>, <a href="nguyen-tac.html#g-006" title="Nút: động từ + đối tượng, vi ≤ 25, en ≤ 20 ký tự.">G-006</a>, <a href="nguyen-tac.html#g-007" title="Nút xác nhận lặp lại động từ của tiêu đề.">G-007</a>, <a href="nguyen-tac.html#g-010" title="Ngắn gọn: tiêu đề vi ≤ 50, en ≤ 40; nội dung ≤ 2 câu, vi ≤ 140, en ≤ 120 ký tự.">G-010</a>, <a href="nguyen-tac.html#g-011" title="Dùng đúng thuật ngữ glossary.">G-011</a>, <a href="nguyen-tac.html#g-012" title="Viết hoa kiểu câu.">G-012</a>, <a href="nguyen-tac.html#g-013" title="Không dấu chấm cuối ở nút, tiêu đề.">G-013</a>, <a href="nguyen-tac.html#g-019" title="Ý quan trọng nhất đứng đầu.">G-019</a>, <a href="nguyen-tac.html#d-soc-001" title="Nói rõ phạm vi: chỉ xóa ở phía bạn, người khác vẫn xem được.">D-SOC-001</a></p><details><summary>Ghi chú</summary><div class="md"><p>Xóa chỉ ở phía người dùng, người khác vẫn thấy tin nhắn; tin nhắn đã xóa không khôi phục được (đã xác nhận, ghi trong <code>behavior</code>).</p></div></details></article>
-</section>
+<section class="hero sub b"><div class="blobs"><i class="b1"></i><i class="b2"></i></div><p class="eyebrow">Copy đã viết</p><h1>Cùng một màn, hai giọng khác nhau</h1><p class="lead">Mỗi màn có bản tiếng Việt và tiếng Anh, câu đã gõ để tạo ra nó, và các luật Claude đã theo. Chọn một thẻ bên dưới để xem.</p></section>
+<div class="picker" data-picker="out-panes"><a class="card pick" href="#out-compare" data-pick="out-compare" aria-expanded="false" aria-controls="out-compare"><p class="eyebrow">So sánh</p><h3>Cùng màn, khác sản phẩm</h3><p class="muted">Đặt cạnh nhau để thấy giọng văn của MoMo và Zalo khác nhau thế nào.</p><div class="mini"><span><b>1</b>màn so sánh</span></div><ul class="pick-list"><li>Xóa trò chuyện</li></ul><span class="pick-cta"><span class="c-open">Xem chi tiết ↓</span><span class="c-close">Thu gọn ↑</span></span></a><a class="card pick" href="#out-momo" data-pick="out-momo" aria-expanded="false" aria-controls="out-momo"><p class="eyebrow">Lĩnh vực · Tài chính</p><h3>MoMo</h3><div class="mini"><span><b>1</b>màn đã viết</span></div><ul class="pick-list"><li>Hộp thoại · Xóa trò chuyện</li></ul><span class="pick-cta"><span class="c-open">Xem chi tiết ↓</span><span class="c-close">Thu gọn ↑</span></span></a><a class="card pick" href="#out-zalo" data-pick="out-zalo" aria-expanded="false" aria-controls="out-zalo"><p class="eyebrow">Lĩnh vực · Nhắn tin &amp; mạng xã hội</p><h3>Zalo</h3><div class="mini"><span><b>4</b>màn đã viết</span></div><ul class="pick-list"><li>Banner · Có mạng lại</li><li>Banner · Mạng yếu</li><li>Banner · Mất mạng</li><li>Hộp thoại · Xóa trò chuyện</li></ul><span class="pick-cta"><span class="c-open">Xem chi tiết ↓</span><span class="c-close">Thu gọn ↑</span></span></a></div><div class="panes" id="out-panes"><section class="pane" id="out-compare" hidden><h2 class="pane-title">So sánh: cùng màn, khác sản phẩm</h2><section class="card compare"><p class="eyebrow">So sánh · Hộp thoại</p><h2>Xóa trò chuyện</h2><p class="muted">Cùng một yêu cầu, viết cho 2 sản phẩm. Khác nhau vì mỗi sản phẩm có giọng văn và luật riêng.</p><div class="cmp-grid"><div class="cmp-col"><p class="eyebrow">MoMo</p><div class="mock" data-lang="vi"><div class="mock-top"><span>MoMo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><p class="mock-title">Xóa trò chuyện với Lan?</p><div class="mock-body"><p>Tin nhắn sẽ bị xóa vĩnh viễn ở phía bạn, Lan vẫn xem được. Các giao dịch với Lan vẫn còn trong lịch sử giao dịch.</p></div><div class="mock-btns"><span class="btn primary">Xóa</span><span class="btn ">Hủy</span></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><p class="mock-title">Delete chat with Lan?</p><div class="mock-body"><p>You&#x27;ll lose these messages for good, but Lan can still see them. Transactions stay in your transaction history.</p></div><div class="mock-btns"><span class="btn primary">Delete</span><span class="btn ">Cancel</span></div></div></div><details class="applied-d"><summary>Luật đã theo (8)</summary><ul class="applied"><li><a href="nguyen-tac.html#g-003">G-003</a><svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12"><title>Luật không đổi được, không tầng nào thay được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nói rõ hậu quả trước hành động không hoàn tác</span></li><li><a href="nguyen-tac.html#g-007">G-007</a><span>Nút xác nhận lặp lại động từ của tiêu đề</span></li><li><a href="nguyen-tac.html#g-010">G-010</a><span>Ngắn gọn, mỗi câu một ý</span></li><li><a href="nguyen-tac.html#g-011">G-011</a><span>Nhất quán thuật ngữ và mẫu câu</span></li><li><a href="nguyen-tac.html#g-018">G-018</a><span>Mức cảnh báo tương xứng rủi ro thật</span></li><li><a href="nguyen-tac.html#g-019">G-019</a><span>Ý quan trọng nhất đứng đầu, nói điều người dùng quan tâm</span></li><li><a href="nguyen-tac.html#g-020">G-020</a><span>Đọc đúng bối cảnh và cảm xúc</span></li><li><a href="nguyen-tac.html#d-fin-010">D-FIN-010</a><span>Xóa hoặc ẩn: nói giao dịch còn hay mất</span></li></ul></details><a class="more" href="#momo-dialog-xoa-tro-chuyen">Xem chi tiết →</a></div><div class="cmp-col"><p class="eyebrow">Zalo</p><div class="mock" data-lang="vi"><div class="mock-top"><span>Zalo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><p class="mock-title">Xóa trò chuyện?</p><div class="mock-body"><p>Tin nhắn sẽ bị xóa khỏi tài khoản của bạn và không khôi phục được. Người khác vẫn xem được các tin nhắn này.</p></div><div class="mock-btns"><span class="btn primary">Xóa</span><span class="btn ">Hủy</span></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><p class="mock-title">Delete this conversation?</p><div class="mock-body"><p>Messages will be deleted from your account for good. Others can still see them.</p></div><div class="mock-btns"><span class="btn primary">Delete</span><span class="btn ">Cancel</span></div></div></div><details class="applied-d"><summary>Luật đã theo (9)</summary><ul class="applied"><li><a href="nguyen-tac.html#g-003">G-003</a><svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12"><title>Luật không đổi được, không tầng nào thay được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nói rõ hậu quả trước hành động không hoàn tác</span></li><li><a href="nguyen-tac.html#g-006">G-006</a><span>Nút: động từ + đối tượng, ngắn</span></li><li><a href="nguyen-tac.html#g-007">G-007</a><span>Nút xác nhận lặp lại động từ của tiêu đề</span></li><li><a href="nguyen-tac.html#g-010">G-010</a><span>Ngắn gọn, mỗi câu một ý</span></li><li><a href="nguyen-tac.html#g-011">G-011</a><span>Nhất quán thuật ngữ và mẫu câu</span></li><li><a href="nguyen-tac.html#g-012">G-012</a><span>Viết hoa kiểu câu</span></li><li><a href="nguyen-tac.html#g-013">G-013</a><span>Dấu câu tối giản</span></li><li><a href="nguyen-tac.html#g-019">G-019</a><span>Ý quan trọng nhất đứng đầu, nói điều người dùng quan tâm</span></li><li><a href="nguyen-tac.html#d-soc-001">D-SOC-001</a><span>Nói rõ phạm vi: chỉ mình hay mọi người</span></li></ul></details><a class="more" href="#zalo-dialog-xoa-tro-chuyen">Xem chi tiết →</a></div></div></section><button type="button" class="pill unpick" data-unpick>Thu gọn ↑</button></section><section class="pane" id="out-momo" hidden><h2 class="pane-title">Copy đã viết cho MoMo</h2><article class="card out" id="momo-dialog-xoa-tro-chuyen"><header><p class="eyebrow">MoMo · Hộp thoại · Cần xác nhận</p><h3>Xóa trò chuyện</h3></header><p class="eyebrow mt">Gõ câu này để viết màn tương tự</p><div class="cmd"><span>“Viết copy hộp thoại xóa trò chuyện cho MoMo”</span><button type="button" class="copy" data-copy="Viết copy hộp thoại xóa trò chuyện cho MoMo">Sao chép</button></div><p class="intent"><span>Người dùng đang ở đâu, cần gì</span>Người dùng đang ở danh sách trò chuyện, muốn dọn một trò chuyện với bạn từng chuyển tiền qua lại. Họ lo mất bằng chứng tiền đã chuyển. Cần biết: chỉ xóa phía mình, người kia vẫn thấy, giao dịch không mất. Làm tiếp: xóa hoặc hủy.</p><div class="pair"><div class="mock" data-lang="vi"><div class="mock-top"><span>MoMo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><p class="mock-title">Xóa trò chuyện với Lan?</p><div class="mock-body"><p>Tin nhắn sẽ bị xóa vĩnh viễn ở phía bạn, Lan vẫn xem được. Các giao dịch với Lan vẫn còn trong lịch sử giao dịch.</p></div><div class="mock-btns"><span class="btn primary">Xóa</span><span class="btn ">Hủy</span></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><p class="mock-title">Delete chat with Lan?</p><div class="mock-body"><p>You&#x27;ll lose these messages for good, but Lan can still see them. Transactions stay in your transaction history.</p></div><div class="mock-btns"><span class="btn primary">Delete</span><span class="btn ">Cancel</span></div></div></div></div><p class="eyebrow mt">Luật đã theo (8)</p><ul class="applied"><li><a href="nguyen-tac.html#g-003">G-003</a><svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12"><title>Luật không đổi được, không tầng nào thay được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nói rõ hậu quả trước hành động không hoàn tác</span></li><li><a href="nguyen-tac.html#g-007">G-007</a><span>Nút xác nhận lặp lại động từ của tiêu đề</span></li><li><a href="nguyen-tac.html#g-010">G-010</a><span>Ngắn gọn, mỗi câu một ý</span></li><li><a href="nguyen-tac.html#g-011">G-011</a><span>Nhất quán thuật ngữ và mẫu câu</span></li><li><a href="nguyen-tac.html#g-018">G-018</a><span>Mức cảnh báo tương xứng rủi ro thật</span></li><li><a href="nguyen-tac.html#g-019">G-019</a><span>Ý quan trọng nhất đứng đầu, nói điều người dùng quan tâm</span></li><li><a href="nguyen-tac.html#g-020">G-020</a><span>Đọc đúng bối cảnh và cảm xúc</span></li><li><a href="nguyen-tac.html#d-fin-010">D-FIN-010</a><span>Xóa hoặc ẩn: nói giao dịch còn hay mất</span></li></ul><details><summary>Vì sao viết vậy</summary><div class="md"><ul><li>Không dùng &quot;nhé&quot;, emoji hay giọng vui: đây là xác nhận xóa, giọng văn cấm. Giọng thân thiện của MoMo chỉ thể hiện ở cách nói thẳng, trấn an (&quot;vẫn còn&quot;), không ở từ đệm.</li><li>Tin nhắn đã xóa không khôi phục được (người dùng xác nhận 15/12/2026, đã ghi vào <code>hành vi đã xác nhận</code>).</li><li>&quot;trò chuyện / chat&quot; trong bảng thuật ngữ còn <code>[?]</code>, cần đối chiếu UI thật.</li><li>Độ dài: tiêu đề vi 23 / en 21; nội dung vi 113 / en 111 ký tự.</li></ul></div></details></article><button type="button" class="pill unpick" data-unpick>Thu gọn ↑</button></section><section class="pane" id="out-zalo" hidden><h2 class="pane-title">Copy đã viết cho Zalo</h2><article class="card out" id="zalo-banner-co-mang-lai"><header><p class="eyebrow">Zalo · Banner · Thành công</p><h3>Có mạng lại</h3></header><p class="eyebrow mt">Gõ câu này để viết màn tương tự</p><div class="cmd"><span>“Viết copy banner có mạng lại cho Zalo”</span><button type="button" class="copy" data-copy="Viết copy banner có mạng lại cho Zalo">Sao chép</button></div><p class="intent"><span>Người dùng đang ở đâu, cần gì</span>Người dùng vừa thấy banner mạng yếu/mất mạng, đang chờ. Cần biết: mạng đã ổn, có thể nhắn bình thường.</p><div class="pair"><div class="mock" data-lang="vi"><div class="mock-top"><span>Zalo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><div class="mock-body"><p>Đã có mạng trở lại</p></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><div class="mock-body"><p>You&#x27;re back online</p></div></div></div></div><p class="eyebrow mt">Luật đã theo (8)</p><ul class="applied"><li><a href="nguyen-tac.html#g-001">G-001</a><svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12"><title>Luật không đổi được, không tầng nào thay được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bao gồm mọi người</span></li><li><a href="nguyen-tac.html#g-005">G-005</a><svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12"><title>Luật không đổi được, không tầng nào thay được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nói đúng sự thật</span></li><li><a href="nguyen-tac.html#g-010">G-010</a><span>Ngắn gọn, mỗi câu một ý</span></li><li><a href="nguyen-tac.html#g-011">G-011</a><span>Nhất quán thuật ngữ và mẫu câu</span></li><li><a href="nguyen-tac.html#g-013">G-013</a><span>Dấu câu tối giản</span></li><li><a href="nguyen-tac.html#g-020">G-020</a><span>Đọc đúng bối cảnh và cảm xúc</span></li><li><a href="nguyen-tac.html#d-soc-009">D-SOC-009</a><span>Trạng thái tin nhắn ngắn, gửi lỗi có cách sửa tại chỗ</span></li><li><a href="nguyen-tac.html#p-zalo-001">P-ZALO-001</a><span>Đọc là hiểu, không cần hướng dẫn</span></li></ul><details><summary>Vì sao viết vậy</summary><div class="md"><ul><li>Câu kết thúc chuỗi <a href="ket-qua.html#zalo-banner-mang-yeu">Mạng yếu</a> và <a href="ket-qua.html#zalo-banner-mat-mang">Mất mạng</a>; vi lặp lại &quot;có mạng trở lại&quot; của banner mất mạng (G-011).</li><li>Không nói &quot;đã gửi tin nhắn&quot;: banner hiện ngay khi có mạng, lúc đó tin chờ có thể chưa gửi xong. Trạng thái từng tin do nhãn tại tin đảm nhận (G-005, D-SOC-009).</li><li>Không chấm than: việc thường ngày, voice không dùng chấm than (G-013, giọng văn).</li><li>Giả định cần xác nhận: banner tự ẩn sau vài giây, không có nút đóng. Nếu không tự ẩn thì cần thêm nút.</li><li>Trình đọc màn hình đọc khi xuất hiện (live region, mức polite) (G-001).</li></ul></div></details></article><article class="card out" id="zalo-banner-mang-yeu"><header><p class="eyebrow">Zalo · Banner · Mất mạng / mạng yếu</p><h3>Mạng yếu</h3></header><p class="eyebrow mt">Gõ câu này để viết màn tương tự</p><div class="cmd"><span>“Viết copy banner mạng yếu cho Zalo”</span><button type="button" class="copy" data-copy="Viết copy banner mạng yếu cho Zalo">Sao chép</button></div><p class="intent"><span>Người dùng đang ở đâu, cần gì</span>Người dùng đang nhắn tin, mạng chậm, lo tin không đi. Cần biết: mạng yếu, tin sẽ tự gửi, không phải làm gì.</p><div class="pair"><div class="mock" data-lang="vi"><div class="mock-top"><span>Zalo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><div class="mock-body"><p>Kết nối mạng yếu. Zalo sẽ tự gửi tin nhắn khi mạng ổn định.</p></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><div class="mock-body"><p>Weak connection. Zalo will send your messages automatically once it improves.</p></div></div></div></div><p class="eyebrow mt">Luật đã theo (10)</p><ul class="applied"><li><a href="nguyen-tac.html#g-001">G-001</a><svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12"><title>Luật không đổi được, không tầng nào thay được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bao gồm mọi người</span></li><li><a href="nguyen-tac.html#g-005">G-005</a><svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12"><title>Luật không đổi được, không tầng nào thay được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nói đúng sự thật</span></li><li><a href="nguyen-tac.html#g-008">G-008</a><span>Lỗi: nói chuyện gì xảy ra + cách khắc phục</span></li><li><a href="nguyen-tac.html#g-010">G-010</a><span>Ngắn gọn, mỗi câu một ý</span></li><li><a href="nguyen-tac.html#g-016">G-016</a><span>Chữ phải có chức năng, không cần thì không viết</span></li><li><a href="nguyen-tac.html#g-018">G-018</a><span>Mức cảnh báo tương xứng rủi ro thật</span></li><li><a href="nguyen-tac.html#g-019">G-019</a><span>Ý quan trọng nhất đứng đầu, nói điều người dùng quan tâm</span></li><li><a href="nguyen-tac.html#g-020">G-020</a><span>Đọc đúng bối cảnh và cảm xúc</span></li><li><a href="nguyen-tac.html#d-soc-009">D-SOC-009</a><span>Trạng thái tin nhắn ngắn, gửi lỗi có cách sửa tại chỗ</span></li><li><a href="nguyen-tac.html#p-zalo-001">P-ZALO-001</a><span>Đọc là hiểu, không cần hướng dẫn</span></li></ul><details><summary>Vì sao viết vậy</summary><div class="md"><ul><li>Không có nút: hành vi là tự gửi, người dùng không cần thao tác (G-016). Tin nào lỗi hẳn thì dùng nhãn tại tin theo D-SOC-009, không thuộc banner này.</li><li>Banner, không dùng dialog: mạng yếu không gây mất dữ liệu (G-018).</li><li>Banner phải được trình đọc màn hình đọc khi xuất hiện (live region, mức polite); không chỉ báo bằng màu/icon (G-001).</li><li>Mất mạng hoàn toàn cần copy riêng, chưa viết.</li><li>Đã ghi hành vi &quot;mạng yếu&quot; vào danh mục màn hình theo xác nhận của người dùng.</li></ul></div></details></article><article class="card out" id="zalo-banner-mat-mang"><header><p class="eyebrow">Zalo · Banner · Mất mạng / mạng yếu</p><h3>Mất mạng</h3></header><p class="eyebrow mt">Gõ câu này để viết màn tương tự</p><div class="cmd"><span>“Viết copy banner mất mạng cho Zalo”</span><button type="button" class="copy" data-copy="Viết copy banner mất mạng cho Zalo">Sao chép</button></div><p class="intent"><span>Người dùng đang ở đâu, cần gì</span>Người dùng đang nhắn tin, mất mạng, lo tin không đi. Cần biết: không có mạng, tin sẽ tự gửi khi có mạng lại, không phải gửi lại.</p><div class="pair"><div class="mock" data-lang="vi"><div class="mock-top"><span>Zalo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><div class="mock-body"><p>Không có kết nối mạng. Zalo sẽ tự gửi tin nhắn khi có mạng trở lại.</p></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><div class="mock-body"><p>No connection. Zalo will send your messages automatically once you&#x27;re back online.</p></div></div></div></div><p class="eyebrow mt">Luật đã theo (11)</p><ul class="applied"><li><a href="nguyen-tac.html#g-001">G-001</a><svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12"><title>Luật không đổi được, không tầng nào thay được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bao gồm mọi người</span></li><li><a href="nguyen-tac.html#g-005">G-005</a><svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12"><title>Luật không đổi được, không tầng nào thay được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nói đúng sự thật</span></li><li><a href="nguyen-tac.html#g-008">G-008</a><span>Lỗi: nói chuyện gì xảy ra + cách khắc phục</span></li><li><a href="nguyen-tac.html#g-010">G-010</a><span>Ngắn gọn, mỗi câu một ý</span></li><li><a href="nguyen-tac.html#g-011">G-011</a><span>Nhất quán thuật ngữ và mẫu câu</span></li><li><a href="nguyen-tac.html#g-016">G-016</a><span>Chữ phải có chức năng, không cần thì không viết</span></li><li><a href="nguyen-tac.html#g-018">G-018</a><span>Mức cảnh báo tương xứng rủi ro thật</span></li><li><a href="nguyen-tac.html#g-019">G-019</a><span>Ý quan trọng nhất đứng đầu, nói điều người dùng quan tâm</span></li><li><a href="nguyen-tac.html#g-020">G-020</a><span>Đọc đúng bối cảnh và cảm xúc</span></li><li><a href="nguyen-tac.html#d-soc-009">D-SOC-009</a><span>Trạng thái tin nhắn ngắn, gửi lỗi có cách sửa tại chỗ</span></li><li><a href="nguyen-tac.html#p-zalo-001">P-ZALO-001</a><span>Đọc là hiểu, không cần hướng dẫn</span></li></ul><details><summary>Vì sao viết vậy</summary><div class="md"><ul><li>Cùng mẫu câu với <a href="ket-qua.html#zalo-banner-mang-yeu">Mạng yếu</a>: nguyên nhân + Zalo tự gửi (G-011). Hai banner chỉ khác vế đầu để người dùng phân biệt &quot;yếu&quot; và &quot;mất hẳn&quot;.</li><li>Không có nút và không bảo &quot;kiểm tra mạng&quot;: hành vi là tự gửi, nội dung giữ ≤ 2 câu (G-010, G-016). Tin nào lỗi hẳn thì dùng nhãn tại tin theo D-SOC-009.</li><li>Banner phải được trình đọc màn hình đọc khi xuất hiện (live region, mức polite); không chỉ báo bằng màu/icon (G-001).</li><li>Đã ghi hành vi &quot;mất mạng&quot; vào danh mục màn hình theo xác nhận của người dùng.</li></ul></div></details></article><article class="card out" id="zalo-dialog-xoa-tro-chuyen"><header><p class="eyebrow">Zalo · Hộp thoại · Cần xác nhận</p><h3>Xóa trò chuyện</h3></header><p class="eyebrow mt">Gõ câu này để viết màn tương tự</p><div class="cmd"><span>“Viết copy hộp thoại xóa trò chuyện cho Zalo”</span><button type="button" class="copy" data-copy="Viết copy hộp thoại xóa trò chuyện cho Zalo">Sao chép</button></div><div class="pair"><div class="mock" data-lang="vi"><div class="mock-top"><span>Zalo</span><div class="seg" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div><div class="mock-pane" data-pane="vi" lang="vi"><p class="mock-title">Xóa trò chuyện?</p><div class="mock-body"><p>Tin nhắn sẽ bị xóa khỏi tài khoản của bạn và không khôi phục được. Người khác vẫn xem được các tin nhắn này.</p></div><div class="mock-btns"><span class="btn primary">Xóa</span><span class="btn ">Hủy</span></div></div><div class="mock-pane" data-pane="en" lang="en" hidden><p class="mock-title">Delete this conversation?</p><div class="mock-body"><p>Messages will be deleted from your account for good. Others can still see them.</p></div><div class="mock-btns"><span class="btn primary">Delete</span><span class="btn ">Cancel</span></div></div></div></div><p class="eyebrow mt">Luật đã theo (9)</p><ul class="applied"><li><a href="nguyen-tac.html#g-003">G-003</a><svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12"><title>Luật không đổi được, không tầng nào thay được</title><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nói rõ hậu quả trước hành động không hoàn tác</span></li><li><a href="nguyen-tac.html#g-006">G-006</a><span>Nút: động từ + đối tượng, ngắn</span></li><li><a href="nguyen-tac.html#g-007">G-007</a><span>Nút xác nhận lặp lại động từ của tiêu đề</span></li><li><a href="nguyen-tac.html#g-010">G-010</a><span>Ngắn gọn, mỗi câu một ý</span></li><li><a href="nguyen-tac.html#g-011">G-011</a><span>Nhất quán thuật ngữ và mẫu câu</span></li><li><a href="nguyen-tac.html#g-012">G-012</a><span>Viết hoa kiểu câu</span></li><li><a href="nguyen-tac.html#g-013">G-013</a><span>Dấu câu tối giản</span></li><li><a href="nguyen-tac.html#g-019">G-019</a><span>Ý quan trọng nhất đứng đầu, nói điều người dùng quan tâm</span></li><li><a href="nguyen-tac.html#d-soc-001">D-SOC-001</a><span>Nói rõ phạm vi: chỉ mình hay mọi người</span></li></ul><details><summary>Vì sao viết vậy</summary><div class="md"><p>Xóa chỉ ở phía người dùng, người khác vẫn thấy tin nhắn; tin nhắn đã xóa không khôi phục được (đã xác nhận, ghi trong <code>hành vi đã xác nhận</code>).</p></div></details></article><button type="button" class="pill unpick" data-unpick>Thu gọn ↑</button></section></div>
+<section class="card do"><p class="eyebrow">Làm trong Claude Code</p><h3>Gõ vào ô chat của Claude Code</h3><div class="do-row"><p>Viết một màn mới</p><div class="cmd"><span>“Viết copy thông báo lỗi khi gửi tin nhắn thất bại cho Zalo”</span><button type="button" class="copy" data-copy="Viết copy thông báo lỗi khi gửi tin nhắn thất bại cho Zalo">Sao chép</button></div></div><div class="do-row"><p>Sửa một màn đã viết</p><div class="cmd"><span>“Sửa copy hộp thoại xóa trò chuyện của MoMo: ngắn hơn”</span><button type="button" class="copy" data-copy="Sửa copy hộp thoại xóa trò chuyện của MoMo: ngắn hơn">Sao chép</button></div></div><div class="do-row"><p>Rà copy bạn đang có</p><div class="cmd"><span>“Rà copy này theo luật của MoMo: …”</span><button type="button" class="copy" data-copy="Rà copy này theo luật của MoMo: …">Sao chép</button></div></div></section>
 </main>
-<footer>Sinh từ repo bằng <code>python3 platform/build.py</code> · 15/12/2026 13:39 · Chỉ để xem, mọi thao tác diễn ra trong Claude Code.</footer>
+<dialog class="lightbox" aria-label="Ảnh bằng chứng">
+  <button type="button" class="lb-close" aria-label="Đóng">Đóng ✕</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</dialog>
+<footer>Cập nhật lần cuối 15/12/2026 15:21 · Muốn cập nhật trang: gõ “Cập nhật platform” trong Claude Code, rồi tải lại trang.</footer>
 <script>
-// Tab "Ba tầng luật / Áp dụng cho X" ở trang Nguyên tắc.
+// Tab dùng chung: <nav data-tabs="id"> điều khiển các .view nằm trong #id.
+var bars = {};
 document.querySelectorAll('[data-tabs]').forEach(function (bar) {
+  var wrap = document.getElementById(bar.dataset.tabs); if (!wrap) return;
   var btns = bar.querySelectorAll('[data-view]');
   function show(v) {
     btns.forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); b.setAttribute('aria-pressed', b.dataset.view === v); });
-    document.querySelectorAll('section.view').forEach(function (s) { s.hidden = s.dataset.view !== v; });
+    Array.prototype.forEach.call(wrap.children, function (s) { if (s.classList.contains('view')) s.hidden = s.dataset.view !== v; });
+    document.dispatchEvent(new Event('viewchange'));
   }
-  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); history.replaceState(null, '', '#view-' + b.dataset.view); }); });
-  // Link tới #g-001 thì mở tab ba tầng; #view-merged-zalo thì mở tab gộp.
-  var h = location.hash.slice(1);
-  if (h.indexOf('view-') === 0) show(h.slice(5));
-  else if (h) { var t = document.getElementById(h); if (t) { var s = t.closest('section.view'); if (s) { show(s.dataset.view); setTimeout(function () { t.scrollIntoView(); }, 0); } } }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]'); if (!a) return;
-    var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
-    var s = t.closest('section.view'); if (s && s.hidden) show(s.dataset.view);
+  bars[wrap.id] = show;
+  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
+});
+// Thẻ chọn: bấm thẻ mở phần chi tiết của thẻ đó, bấm lại hoặc "Thu gọn" để đóng.
+var pickers = {};
+document.querySelectorAll('[data-picker]').forEach(function (pk) {
+  var wrap = document.getElementById(pk.dataset.picker); if (!wrap) return;
+  var cards = pk.querySelectorAll('[data-pick]');
+  function pick(id, scroll) {
+    cards.forEach(function (c) { var on = c.dataset.pick === id; c.classList.toggle('on', on); c.setAttribute('aria-expanded', on); });
+    Array.prototype.forEach.call(wrap.children, function (p) { p.hidden = p.id !== id; });
+    document.dispatchEvent(new Event('viewchange'));
+    if (id && scroll) document.getElementById(id).scrollIntoView({ block: 'start' });
+    if (!id) pk.scrollIntoView({ block: 'start' });
+  }
+  pickers[wrap.id] = pick;
+  cards.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = c.classList.contains('on');
+      pick(open ? null : c.dataset.pick, !open);
+      try { history.replaceState(null, '', open ? location.pathname : '#' + c.dataset.pick); } catch (err) {}
+    });
   });
+  wrap.querySelectorAll('[data-unpick]').forEach(function (b) { b.addEventListener('click', function () { pick(null); }); });
+});
+// Mở đúng thẻ, đúng tab và đúng luật khi đi tới một #id đang bị ẩn.
+function reveal(el) {
+  var s = el.closest('.view, .pane');
+  while (s) {
+    var w = s.parentElement;
+    if (s.hidden) { if (s.classList.contains('pane') && pickers[w.id]) pickers[w.id](s.id); else if (bars[w.id]) bars[w.id](s.dataset.view); }
+    s = w.closest('.view, .pane');
+  }
+  if (el.tagName === 'DETAILS') el.open = true;
+  var d = el.parentElement && el.parentElement.closest('details'); if (d) d.open = true;
+}
+function goHash() {
+  var h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+  var t = document.getElementById(h); if (!t) return;
+  reveal(t); setTimeout(function () { t.scrollIntoView(); }, 0);
+}
+window.addEventListener('hashchange', goHash); window.addEventListener('load', goHash);
+// Tìm luật, không cần gõ dấu.
+function fold(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase(); }
+document.querySelectorAll('[data-search]').forEach(function (inp) {
+  var scope = document.getElementById(inp.dataset.search);
+  var n = inp.parentElement.querySelector('.search-n');
+  scope.querySelectorAll('[data-q]').forEach(function (r) { r._q = fold(r.dataset.q); });
+  function run() {
+    var q = fold(inp.value.trim()), hits = 0;
+    scope.querySelectorAll('[data-q]').forEach(function (r) {
+      var ok = !q || r._q.indexOf(q) >= 0; r.hidden = !ok;
+      if (ok && q && !r.closest('.view[hidden], .pane[hidden]')) hits++;
+    });
+    scope.querySelectorAll('.grp, .file').forEach(function (g) { g.hidden = !!q && !g.querySelector('[data-q]:not([hidden])'); });
+    var toc = scope.querySelector('.toc'); if (toc) toc.hidden = !!q;
+    n.textContent = q ? (hits ? hits + ' luật khớp' : 'Không có luật nào khớp') : '';
+  }
+  inp.addEventListener('input', run);
+  document.addEventListener('viewchange', run);
+});
+// Ảnh bằng chứng: mở trong popup, không mở tab mới. Đóng bằng nút, phím Esc hoặc bấm ra ngoài.
+(function () {
+  var dlg = document.querySelector('.lightbox'); if (!dlg || !dlg.showModal) return;
+  var img = dlg.querySelector('img'), cap = dlg.querySelector('.lb-cap');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-lightbox]'); if (!a) return;
+    e.preventDefault();
+    var src = a.querySelector('img');
+    img.src = a.getAttribute('href'); img.alt = src ? src.alt : '';
+    cap.textContent = src ? src.alt : '';
+    dlg.showModal();
+  });
+  dlg.querySelector('.lb-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { img.removeAttribute('src'); });
+})();
+// Nút "Sao chép" câu lệnh.
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var text = b.dataset.copy;
+  function done() { b.textContent = 'Đã chép'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'Sao chép'; b.classList.remove('ok'); }, 1500); }
+  function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
 });
 // Chuyển VI / EN cho từng khung copy.
-function setLang(mock, l) {
-  mock.dataset.lang = l;
-  mock.querySelectorAll('.mock-pane').forEach(function (p) { p.hidden = p.dataset.pane !== l; });
-  mock.querySelectorAll('.mock-top .seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
-}
 document.addEventListener('click', function (e) {
   var b = e.target.closest('.seg button'); if (!b) return;
-  setLang(b.closest('.mock'), b.dataset.l);
+  var mock = b.closest('.mock'); mock.dataset.lang = b.dataset.l;
+  mock.querySelectorAll('.mock-pane').forEach(function (p) { p.hidden = p.dataset.pane !== b.dataset.l; });
+  mock.querySelectorAll('.mock-top .seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
 });
-// Bộ lọc ở trang Kết quả.
+// Bộ lọc ở trang Copy đã viết.
 document.querySelectorAll('[data-filters]').forEach(function (bar) {
   var btns = bar.querySelectorAll('button[data-filter]');
   btns.forEach(function (b) {
