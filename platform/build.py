@@ -780,9 +780,9 @@ REQ_CHIP = ' <span class="chip st-no">bắt buộc</span>'
 
 
 def page_products(products, req, outputs):
-    out = [hero("Sản phẩm", "Mỗi sản phẩm một hồ sơ riêng",
-                "Hồ sơ gồm người dùng, giọng văn, thuật ngữ và các màn hình. Claude đọc hồ sơ này mỗi lần viết copy, "
-                "nên hồ sơ càng đủ thì copy càng đúng. Chọn một sản phẩm để xem hồ sơ đầy đủ.", blob="c")]
+    out = [hero("Sản phẩm", "Hồ sơ sản phẩm – nền tảng cho những microcopy chính xác",
+                "Quản lý hồ sơ sản phẩm gồm người dùng, giọng văn, thuật ngữ và màn hình. Claude sẽ đọc hồ sơ mỗi khi viết copy. "
+                "Hồ sơ càng đầy đủ, copy càng sát với sản phẩm.", blob="c")]
     items = []
     for p in products:
         comp = completeness(p, req)
