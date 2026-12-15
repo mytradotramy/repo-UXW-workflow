@@ -5,7 +5,7 @@ description: Viết UX copy song ngữ vi + en cho một màn hình hoặc compo
 
 # write-microcopy
 
-Viết copy cho một màn, đúng luật ba tầng, xuất vi + en, lưu vào `outputs/`.
+Viết copy cho một màn, đúng nguyên tắc ba tầng, xuất vi + en, lưu vào `outputs/`.
 
 ## 1. Xác định sản phẩm, kiểm tra đã onboard
 
@@ -21,7 +21,7 @@ Viết copy cho một màn, đúng luật ba tầng, xuất vi + en, lưu vào `
 - Hành vi sản phẩm mà copy phải nói (hậu quả, phạm vi, hoàn tác được không, thời hạn): xem `behavior` của tính năng trong `catalog.yaml` trước. Chưa có → hỏi, **không đoán** (G-005), rồi đề xuất ghi câu trả lời vào `behavior`.
 - Tính năng/màn không có trong catalog → hỏi xác nhận, rồi đề xuất thêm vào `catalog.yaml`.
 
-## 3. Nạp luật
+## 3. Nạp nguyên tắc
 
 Theo thứ tự, chỉ đọc đúng các file này:
 
@@ -43,7 +43,7 @@ Gộp: sản phẩm > domain > chung. `[locked]` luôn thắng. Lọc theo `lang
 
 Chạy checklist cuối `rules/general.md` cho từng bản, cộng:
 
-- [ ] Không vi phạm luật `[locked]` nào.
+- [ ] Không vi phạm nguyên tắc `[locked]` nào.
 - [ ] Đúng giới hạn độ dài của từng ngôn ngữ (đếm ký tự).
 - [ ] Đúng glossary ở cả hai bản, không dùng từ cột "không dùng".
 - [ ] Đúng xưng hô và "Tuyệt đối không" trong `voice.md`.
@@ -55,7 +55,7 @@ Trượt mục nào thì sửa rồi kiểm lại. Không xuất bản trượt.
 
 Lưu `outputs/{x}/{component}-{nội-dung}.md`: component trước, rồi nội dung; kebab-case, tiếng Việt không dấu (ví dụ `dialog-xoa-tro-chuyen.md`). File đã có thì hỏi ghi đè hay tạo bản mới.
 
-Luật đã áp dụng ghi thành link tới anchor của luật (`#` + ID viết thường), đường dẫn tương đối từ `outputs/{x}/`:
+Nguyên tắc đã áp dụng ghi thành link tới anchor của nguyên tắc (`#` + ID viết thường), đường dẫn tương đối từ `outputs/{x}/`:
 - chung: `../../rules/general.md#g-003`
 - domain: `../../rules/domains/{domain}.md#d-soc-001`
 - sản phẩm: `../../products/{x}/rules.md#p-zalo-001`
@@ -78,11 +78,11 @@ Title: …
 Body: …
 Buttons: … | …
 
-Ghi chú: (khác cấu trúc có chủ đích, luật bị phá có lý do, giả định cần xác nhận)
+Ghi chú: (khác cấu trúc có chủ đích, nguyên tắc bị phá có lý do, giả định cần xác nhận)
 
-## Luật đã áp dụng
-- [G-003](../../rules/general.md#g-003) [locked] {tóm tắt luật 1 dòng, kèm giới hạn số nếu có}.
+## Nguyên tắc đã áp dụng
+- [G-003](../../rules/general.md#g-003) [locked] {tóm tắt nguyên tắc 1 dòng, kèm giới hạn số nếu có}.
 - [P-ZALO-001](../../products/zalo/rules.md#p-zalo-001) {tóm tắt}.
 ```
 
-Chỉ ghi các trường component có. Trong chat chỉ hiện: copy vi + en, link file, ghi chú. Không liệt kê luật, không đếm ký tự (đã có trong file).
+Chỉ ghi các trường component có. Trong chat chỉ hiện: copy vi + en, link file, ghi chú. Không liệt kê nguyên tắc, không đếm ký tự (đã có trong file).

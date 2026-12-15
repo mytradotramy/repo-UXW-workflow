@@ -128,7 +128,7 @@ details summary { cursor: pointer; }
 .chip.st-wait { background: var(--yellow); color: var(--yellow-ink); }
 .rule-chip:hover { background: var(--ink); color: #fff; }
 
-/* Luật */
+/* Nguyên tắc */
 .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 48px; }
 .toc-item { background: var(--card); border-radius: 20px; padding: 16px 20px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
 .toc-item b { font-size: 32px; font-weight: 400; letter-spacing: -1px; }
@@ -144,8 +144,6 @@ details summary { cursor: pointer; }
 .rule h4 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.2px; }
 .rule .md { margin-left: 104px; color: var(--ink-2); font-size: 15px; }
 .rule .chips { margin-left: 104px; }
-.rule.overridden { opacity: .55; }
-.rule.overridden h4 { text-decoration: line-through; }
 .over { margin: 4px 0 0 104px; font-size: 14px; color: var(--red-ink); }
 
 /* Markdown */
@@ -194,12 +192,6 @@ td p { margin: 0 0 6px; }
 /* Sản phẩm */
 .product { margin-bottom: 72px; scroll-margin-top: 140px; }
 .product-head { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
-.meter { text-align: center; }
-.ring { width: 148px; height: 148px; border-radius: 50%; margin: 0 auto 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: radial-gradient(closest-side, var(--card) 78%, transparent 79% 100%), conic-gradient(var(--green-ink) calc(var(--p) * 1%), var(--bg) 0); }
-.ring b { font-size: 34px; font-weight: 400; letter-spacing: -1px; }
-.ring span { font-size: 12px; color: var(--ink-3); }
-.meter p { margin: 0; font-size: 14px; color: var(--ink-2); }
 .miss { margin-top: 14px; }
 .miss li { margin: 6px 0; }
 
@@ -257,7 +249,7 @@ footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 40px
 .step .cmd { flex-direction: column; align-items: flex-start; padding: 12px 14px; }
 html, body { overflow-x: clip; }
 
-/* Ba tầng luật */
+/* Ba tầng nguyên tắc */
 .layers { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: center; margin-bottom: 32px; }
 .layer-stack { display: flex; flex-direction: column; gap: 8px; }
 .layer { border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: 1fr auto; row-gap: 2px; }
@@ -277,7 +269,7 @@ html, body { overflow-x: clip; }
 .search-n { font-size: 14px; color: var(--ink-2); min-width: 120px; }
 .toc-item b small { font-size: 14px; color: var(--ink-3); letter-spacing: 0; }
 
-/* Luật thu gọn */
+/* Nguyên tắc thu gọn */
 details.rule { background: var(--card); border-radius: 22px; margin-bottom: 10px; scroll-margin-top: 140px; }
 details.rule > summary { list-style: none; display: grid; grid-template-columns: 92px 1fr 20px; gap: 12px; align-items: start; padding: 18px 24px; cursor: pointer; }
 details.rule > summary::-webkit-details-marker { display: none; }
@@ -290,8 +282,6 @@ details.rule > summary:focus-visible { outline: 3px solid var(--blue-ink); outli
 .rule-body { padding: 0 24px 20px 128px; }
 .rule-body .md, .rule-body .chips, .rule-body .over { margin-left: 0; }
 details.rule:target { box-shadow: 0 0 0 3px var(--blue-ink); }
-details.rule.overridden > summary { opacity: .55; }
-details.rule.overridden .rname b { text-decoration: line-through; }
 
 /* Copy đã viết */
 .applied { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; }
@@ -310,7 +300,6 @@ details.rule.overridden .rname b { text-decoration: line-through; }
 .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
 .facts dt { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
 .facts dd { margin: 0; color: var(--ink-2); }
-.meter { max-width: 220px; }
 .ptabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
 .ptabs .pill { padding: 9px 18px; }
 .views > .view.card { margin-bottom: 0; }
@@ -337,21 +326,26 @@ a[data-lightbox] { cursor: zoom-in; }
 .pick .lead { font-size: 16px; margin: 0 0 6px; }
 .pick .facts { margin: 8px 0; }
 .pick-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-.meter.sm .ring { width: 92px; height: 92px; margin: 0; }
-.meter.sm .ring b { font-size: 22px; letter-spacing: -.5px; }
-.meter.sm .ring span { font-size: 10.5px; }
 .mini { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0 6px; }
 .mini span { font-size: 14px; color: var(--ink-2); }
 .mini b { font-size: 26px; font-weight: 400; letter-spacing: -.6px; color: var(--ink); margin-right: 6px; }
 .pick-list { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
 .pick-list li { margin: 3px 0; }
 .pick-cta { margin-top: auto; padding-top: 16px; font-weight: 500; font-size: 15px; }
-.pick .c-close, .pick.on .c-open { display: none; }
-.pick.on .c-close { display: inline; }
-.pane { scroll-margin-top: 80px; padding-top: 8px; }
 .pane .toolbar { margin: 0 0 24px; justify-content: flex-start; }
 .pane-title { font-size: 44px; margin: 8px 0 20px; }
-.unpick { display: flex; margin: 24px auto 0; }
+.pane.modal { border: 0; padding: 0; border-radius: var(--radius); background: var(--bg); width: min(94vw, 1080px); max-height: 92vh; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.pane.modal[open] { display: flex; flex-direction: column; }
+.pane.modal::backdrop { background: rgba(31,31,31,.6); backdrop-filter: blur(4px); }
+.modal-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 16px; padding: 24px 28px 16px; border-bottom: 1px solid var(--line); }
+.modal-head .pane-title { margin: 0; }
+.modal-head .lb-close { margin: 0; }
+.modal-head .ptabs, .modal-head .toolbar { flex-basis: 100%; margin: 0; }
+.ptabs .pill small { color: inherit; opacity: .6; margin-left: 4px; }
+.ptabs .pill:disabled { opacity: .4; cursor: default; }
+.modal-body { overflow-y: auto; padding: 20px 28px 28px; }
+html:has(dialog[open]) { overflow: hidden; }
+.modal-body, .pane.modal { overscroll-behavior: contain; }
 
 /* Research: mỗi lần một khối */
 details.lan { padding: 0; margin-bottom: 14px; }
@@ -424,37 +418,46 @@ document.querySelectorAll('[data-tabs]').forEach(function (bar) {
     document.dispatchEvent(new Event('viewchange'));
   }
   bars[wrap.id] = show;
-  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
+  // Đổi tab trong popup: nội dung mới hiện từ đầu.
+  var sc = wrap.closest('.modal-body');
+  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); if (sc) sc.scrollTop = 0; }); });
 });
-// Thẻ chọn: bấm thẻ mở phần chi tiết của thẻ đó, bấm lại hoặc "Thu gọn" để đóng.
+// Thẻ chọn: bấm thẻ mở popup chi tiết của thẻ đó.
 var pickers = {};
 document.querySelectorAll('[data-picker]').forEach(function (pk) {
   var wrap = document.getElementById(pk.dataset.picker); if (!wrap) return;
   var cards = pk.querySelectorAll('[data-pick]');
-  function pick(id, scroll) {
-    cards.forEach(function (c) { var on = c.dataset.pick === id; c.classList.toggle('on', on); c.setAttribute('aria-expanded', on); });
-    Array.prototype.forEach.call(wrap.children, function (p) { p.hidden = p.id !== id; });
+  function pick(id) {
+    cards.forEach(function (c) { c.classList.toggle('on', c.dataset.pick === id); });
+    // Chỉ một popup mở một lúc, kể cả popup thuộc nhóm thẻ khác (link từ popup này sang popup kia).
+    document.querySelectorAll('dialog.pane[open]').forEach(function (p) { if (p.id !== id) p.close(); });
+    var t = id && document.getElementById(id); if (t && !t.open) t.showModal();
     document.dispatchEvent(new Event('viewchange'));
-    if (id && scroll) document.getElementById(id).scrollIntoView({ block: 'start' });
-    if (!id) pk.scrollIntoView({ block: 'start' });
   }
   pickers[wrap.id] = pick;
   cards.forEach(function (c) {
     c.addEventListener('click', function (e) {
       e.preventDefault();
-      var open = c.classList.contains('on');
-      pick(open ? null : c.dataset.pick, !open);
-      try { history.replaceState(null, '', open ? location.pathname : '#' + c.dataset.pick); } catch (err) {}
+      pick(c.dataset.pick);
+      try { history.replaceState(null, '', '#' + c.dataset.pick); } catch (err) {}
     });
   });
   wrap.querySelectorAll('[data-unpick]').forEach(function (b) { b.addEventListener('click', function () { pick(null); }); });
+  // Popup: đóng bằng nút, phím Esc hoặc bấm ra ngoài.
+  wrap.querySelectorAll('dialog').forEach(function (d) {
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('close', function () {
+      cards.forEach(function (c) { if (c.dataset.pick === d.id) { c.classList.remove('on'); c.focus(); } });
+      try { if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname); } catch (err) {}
+    });
+  });
 });
-// Mở đúng thẻ, đúng tab và đúng luật khi đi tới một #id đang bị ẩn.
+// Mở đúng thẻ, đúng tab và đúng nguyên tắc khi đi tới một #id đang bị ẩn.
 function reveal(el) {
   var s = el.closest('.view, .pane');
   while (s) {
     var w = s.parentElement;
-    if (s.hidden) { if (s.classList.contains('pane') && pickers[w.id]) pickers[w.id](s.id); else if (bars[w.id]) bars[w.id](s.dataset.view); }
+    if (s.hidden || (s.tagName === 'DIALOG' && !s.open)) { if (s.classList.contains('pane') && pickers[w.id]) pickers[w.id](s.id); else if (bars[w.id]) bars[w.id](s.dataset.view); }
     s = w.closest('.view, .pane');
   }
   if (el.tagName === 'DETAILS') el.open = true;
@@ -466,7 +469,7 @@ function goHash() {
   reveal(t); setTimeout(function () { t.scrollIntoView(); }, 0);
 }
 window.addEventListener('hashchange', goHash); window.addEventListener('load', goHash);
-// Tìm luật, không cần gõ dấu.
+// Tìm nguyên tắc, không cần gõ dấu.
 function fold(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase(); }
 document.querySelectorAll('[data-search]').forEach(function (inp) {
   var scope = document.getElementById(inp.dataset.search);
@@ -476,11 +479,11 @@ document.querySelectorAll('[data-search]').forEach(function (inp) {
     var q = fold(inp.value.trim()), hits = 0;
     scope.querySelectorAll('[data-q]').forEach(function (r) {
       var ok = !q || r._q.indexOf(q) >= 0; r.hidden = !ok;
-      if (ok && q && !r.closest('.view[hidden], .pane[hidden]')) hits++;
+      if (ok && q && !r.closest('.view[hidden]')) hits++;
     });
     scope.querySelectorAll('.grp, .file').forEach(function (g) { g.hidden = !!q && !g.querySelector('[data-q]:not([hidden])'); });
     var toc = scope.querySelector('.toc'); if (toc) toc.hidden = !!q;
-    n.textContent = q ? (hits ? hits + ' luật khớp' : 'Không có luật nào khớp') : '';
+    n.textContent = q ? (hits ? hits + ' nguyên tắc khớp' : 'Không có nguyên tắc nào khớp') : '';
   }
   inp.addEventListener('input', run);
   document.addEventListener('viewchange', run);

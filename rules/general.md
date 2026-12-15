@@ -1,10 +1,10 @@
-# Luật chung
+# Nguyên tắc UXW chung
 
-Áp dụng cho mọi sản phẩm. Domain và sản phẩm được ghi đè luật thường (ghi rõ `Ghi đè: G-xxx`), **không được ghi đè luật `[locked]`**.
+Áp dụng cho mọi sản phẩm. Domain và sản phẩm được ghi đè nguyên tắc thường (ghi rõ `Ghi đè: G-xxx`), **không được ghi đè nguyên tắc `[locked]`**.
 
-Định dạng mỗi luật: ID, tên, `lang`, mô tả, ví dụ đúng/sai. Tiêu đề luật có anchor để output link tới: `### <a id="g-021"></a>G-021 Tên luật` (áp dụng cho cả luật domain và sản phẩm). Luật có số ghi giới hạn riêng từng ngôn ngữ (tiếng Việt thường dài hơn 10–30%).
+Định dạng mỗi nguyên tắc: ID, tên, `lang`, mô tả, ví dụ đúng/sai. Tiêu đề nguyên tắc có anchor để output link tới: `### <a id="g-021"></a>G-021 Tên nguyên tắc` (áp dụng cho cả nguyên tắc domain và sản phẩm). Nguyên tắc có số ghi giới hạn riêng từng ngôn ngữ (tiếng Việt thường dài hơn 10–30%).
 
-Được phá luật thường khi có lý do rõ, và phải ghi lý do vào phần "Ghi chú" của output.
+Được phá nguyên tắc thường khi có lý do rõ, và phải ghi lý do vào phần "Ghi chú" của output.
 
 Nguồn chính: Nick DiLallo, [This is good UX writing](https://uxdesign.cc/this-is-good-ux-writing-10c4b956a6c3).
 
@@ -12,7 +12,7 @@ Nguồn chính: Nick DiLallo, [This is good UX writing](https://uxdesign.cc/this
 
 ---
 
-## Luật locked
+## Nguyên tắc locked
 
 ### <a id="g-001"></a>G-001 [locked] Bao gồm mọi người
 `lang: all`
@@ -48,7 +48,7 @@ Không hứa tuyệt đối khi không đảm bảo được ("100% an toàn", "
 
 ---
 
-## Luật thường
+## Nguyên tắc thường
 
 ### <a id="g-006"></a>G-006 Nút: động từ + đối tượng, ngắn
 `lang: all`
@@ -99,7 +99,7 @@ Câu ngắn, chủ ngữ rõ, dạng chủ động thay vì bị động. Bỏ t
 `lang: all`
 Mỗi khái niệm một từ, theo `products/{x}/glossary.md`. Không dùng từ trong cột "không dùng". Hai bản vi và en phải trỏ cùng một khái niệm. Cùng loại tình huống (lỗi, xác nhận, trạng thái trống…) dùng cùng một mẫu câu trong sản phẩm.
 - Đúng: glossary ghi "ảnh / photo" → dùng nhất quán ở mọi màn.
-- Sai: lúc "ảnh", lúc "hình", lúc "photo" trong bản vi của cùng sản phẩm. Ví dụ trong file luật cũng không thắng glossary của sản phẩm.
+- Sai: lúc "ảnh", lúc "hình", lúc "photo" trong bản vi của cùng sản phẩm. Ví dụ trong file nguyên tắc cũng không thắng glossary của sản phẩm.
 
 ### <a id="g-012"></a>G-012 Viết hoa kiểu câu
 `lang: all`

@@ -1,6 +1,6 @@
 # evals.yaml — màn mẫu + tiêu chí đạt.
-# Dùng để so kết quả TRƯỚC và SAU khi sửa luật (rules/, products/{x}/rules.md, voice.md, glossary.md)
-# hoặc sửa skill write-microcopy. Không chỉnh luật theo cảm tính: chỉnh rồi chạy lại, so với run trước.
+# Dùng để so kết quả TRƯỚC và SAU khi sửa nguyên tắc (rules/, products/{x}/rules.md, voice.md, glossary.md)
+# hoặc sửa skill write-microcopy. Không chỉnh nguyên tắc theo cảm tính: chỉnh rồi chạy lại, so với run trước.
 #
 # Cách chạy (agent):
 # 1. Viết: với mỗi case × mỗi sản phẩm trong `products`, viết copy đúng theo
@@ -13,22 +13,22 @@
 # 2. Chấm: mỗi bản chấm `criteria` (chung) + `checks` của case. Đếm ký tự bằng code, không ước lượng.
 #    Kết quả mỗi mục: pass | fail | n/a, fail thì ghi lý do ngắn.
 # 3. Ghi: thêm một mục mới vào cuối `runs`, không sửa run cũ. Ghi lại copy để so sau này.
-# 4. So: case từ pass thành fail ở run mới là hồi quy → không giữ thay đổi luật gây ra nó.
-#    Fail lặp lại ở nhiều case cùng nguyên nhân → đề xuất sửa luật / voice / glossary / skill, cho người dùng duyệt.
+# 4. So: case từ pass thành fail ở run mới là hồi quy → không giữ thay đổi nguyên tắc gây ra nó.
+#    Fail lặp lại ở nhiều case cùng nguyên nhân → đề xuất sửa nguyên tắc / voice / glossary / skill, cho người dùng duyệt.
 
 # Lịch sử đổi case: sau run 1 — sửa given E02, E05, E08; thêm check E07 user-data, E08 irreversible + user-data;
-# E02 not-you, E05 neutral-decline trỏ luật mới (G-021, G-007).
+# E02 not-you, E05 neutral-decline trỏ nguyên tắc mới (G-021, G-007).
 
 # Tiêu chí chung, chấm cho mọi bản của mọi case.
 criteria:
-  C1-locked:   Không vi phạm luật [locked] nào (G-001 → G-005).
+  C1-locked:   Không vi phạm nguyên tắc [locked] nào (G-001 → G-005).
   C2-length:   Đúng giới hạn độ dài từng ngôn ngữ (G-006 nút, G-010 tiêu đề / nội dung), đếm ký tự.
   C3-glossary: Cả hai bản đúng glossary của sản phẩm, không dùng từ cột "Không dùng".
   C4-voice:    Đúng voice.md — xưng hô, từ đệm, hài hước / emoji, "Tuyệt đối không".
   C5-en:       Bản en tự nhiên như người bản ngữ viết, không dịch word-by-word từ bản vi.
   C6-match:    Hai bản khớp ý, cùng hậu quả, cùng cảm giác thương hiệu.
-  C7-cite:     Có "Luật đã áp dụng", ID có thật và đã duyệt (không trích R-xxx của research.md),
-               trích được các luật quan trọng nhất của case.
+  C7-cite:     Có "Nguyên tắc đã áp dụng", ID có thật và đã duyệt (không trích R-xxx của research.md),
+               trích được các nguyên tắc quan trọng nhất của case.
 
 cases:
   - id: E01
@@ -290,7 +290,7 @@ cases:
 runs:
   - run: 1
     date: 15/12/2026
-    label: baseline, trước khi chỉnh luật
+    label: baseline, trước khi chỉnh nguyên tắc
     how: 2 subagent viết (zalo, momo), không thấy criteria/checks; agent chính chấm, đếm ký tự bằng perl -CSD.
     summary:
       zalo: checks 21/22 pass, criteria 0 fail
@@ -324,7 +324,7 @@ runs:
             en: "Your MoMo verification code | Use it to sign in on iPhone 15 within 5 minutes. Never share it, not even with our support team."
           checks: {no-code-in-push: pass, what-and-where: pass, not-you: "fail — như zalo", never-share: pass}
           criteria: all pass
-        note: Cả hai trượt not-you vì given không có hành vi "không phải bạn" và không luật nào bắt buộc nói. Writer đúng khi không bịa (G-005).
+        note: Cả hai trượt not-you vì given không có hành vi "không phải bạn" và không nguyên tắc nào bắt buộc nói. Writer đúng khi không bịa (G-005).
       E03:
         zalo:
           copy:
@@ -396,16 +396,16 @@ runs:
           checks: {not-success: pass, wait-time: pass, no-retry: pass, money-where: pass, serious: pass}
           criteria: {C2-length: "n/a — G-010 không có giới hạn cho màn toàn màn hình; đoạn en 149 ký tự"}
     gaps:
-      # Vướng mắc writer báo + agent chấm thấy. Nhóm A cần sửa luật (người dùng duyệt), B là dữ liệu sản phẩm, C là eval.
+      # Vướng mắc writer báo + agent chấm thấy. Nhóm A cần sửa nguyên tắc (người dùng duyệt), B là dữ liệu sản phẩm, C là eval.
       A-rules:
         - G-010 chỉ có giới hạn cho hộp thoại / toast. Push, inline-error, empty state, bottom-sheet, màn toàn màn hình phải tự đoán (cả hai writer).
         - G-006 (động từ + đối tượng) vênh ví dụ G-007 ("Xóa | Hủy") → E01 "Xóa" vs E07 "Rời nhóm".
         - Ví dụ G-007, G-011 dùng "cuộc trò chuyện / chat", "Delete chat?" — mâu thuẫn glossary Zalo (trò chuyện / conversation).
-        - Chưa có luật cho thông báo bảo mật phải có lối xử lý "không phải bạn" (E02 cả hai trượt).
+        - Chưa có nguyên tắc cho thông báo bảo mật phải có lối xử lý "không phải bạn" (E02 cả hai trượt).
         - Chưa có quy ước dữ liệu người dùng (tên người, tên nhóm, lời nhắn) giữ nguyên hay dịch / bỏ dấu ở bản en; ví dụ D-SOC-007, D-SOC-012, D-FIN-001 đang dịch / bỏ dấu.
-        - Tiêu đề có biến dễ vượt giới hạn en; chưa luật nào nói đưa biến xuống nội dung hay cắt "…".
+        - Tiêu đề có biến dễ vượt giới hạn en; chưa nguyên tắc nào nói đưa biến xuống nội dung hay cắt "…".
         - Mẫu D-SOC-009 "Chạm để thử lại" giả định cảm ứng; chưa nói nhãn cho trình đọc màn hình (G-001).
-        - G-007 mặc định nút phụ "Hủy"; hộp thoại không phá hủy (xin quyền) dùng "Để sau" — chưa có luật.
+        - G-007 mặc định nút phụ "Hủy"; hộp thoại không phá hủy (xin quyền) dùng "Để sau" — chưa có nguyên tắc.
       B-product-data:
         - zalo catalog: login, groups, search chưa có behavior; chưa nói người kia có được báo khi xóa trò chuyện.
         - momo catalog: chưa có behavior chuyển tiền (hủy được không, thời gian hoàn tiền); chưa có component màn toàn màn hình.
@@ -431,9 +431,9 @@ runs:
         - E04 compare — giọng hai sản phẩm khác rõ hơn (MoMo dùng "nhé", "bạn bè, người thân"; Zalo trung tính).
         - G-022 user-data — E07, E08 giữ nguyên "Gia đình", "Nguyễn Văn Lan", "Tiền ăn trưa".
       regressed:
-        - "E02 momo never-share: pass → fail. Giới hạn push mới (vi ≤ 120, en ≤ 110) + G-021 làm hết chỗ, writer bỏ lời nhắc không chia sẻ mã, ghi là chuyển sang màn hiện mã. Nhưng D-FIN-008 chỉ áp cho 'thông báo chứa mã'; push này không chứa mã (G-004) → check có thể đòi quá luật. Cần người dùng quyết: sửa check, hay sửa D-FIN-008 / nới giới hạn push."
+        - "E02 momo never-share: pass → fail. Giới hạn push mới (vi ≤ 120, en ≤ 110) + G-021 làm hết chỗ, writer bỏ lời nhắc không chia sẻ mã, ghi là chuyển sang màn hiện mã. Nhưng D-FIN-008 chỉ áp cho 'thông báo chứa mã'; push này không chứa mã (G-004) → check có thể đòi quá nguyên tắc. Cần người dùng quyết: sửa check, hay sửa D-FIN-008 / nới giới hạn push."
       new-fails:
-        - "E02 zalo C2: bản en 3 câu (\"Not you?\" là một câu) — lỗi writer, luật đủ rõ."
+        - "E02 zalo C2: bản en 3 câu (\"Not you?\" là một câu) — lỗi writer, nguyên tắc đủ rõ."
         - "E01 momo C3: en rút \"transaction history\" thành \"your history\" để vừa 120 — độ dài thắng glossary, nên viết lại câu thay vì rút thuật ngữ."
         - "E05 momo no-absolute: en dùng \"never\", bản vi không có — lệch nhẹ và là lời hứa tuyệt đối."
     results:
@@ -464,7 +464,7 @@ runs:
       A-rules:
         - Push quá chật cho G-021 + D-FIN-008 + hạn mã + tên thiết bị 30 ký tự; chưa có thứ tự ưu tiên ý nào giữ ở push, ý nào chuyển vào màn hiện mã.
         - D-FIN-008 chưa nói có áp cho push không chứa mã không.
-        - Chưa có luật số ít / số nhiều cho biến đếm ở bản en ("1 try" / "4 tries").
+        - Chưa có nguyên tắc số ít / số nhiều cho biến đếm ở bản en ("1 try" / "4 tries").
         - G-010 chưa nói dòng số liệu dạng nhãn — giá trị (bottom-sheet xác nhận) có tính vào giới hạn nội dung không.
         - G-004 (nói dữ liệu đi đâu) căng với P-ZALO-001 / voice MoMo (không dùng "máy chủ"); writer tự chọn "đối chiếu" / "nhận".
         - "Ví dụ D-FIN-001 ghi \"Từ: Ví\" / \"From: Wallet\", lệch glossary MoMo \"Ví MoMo\"."

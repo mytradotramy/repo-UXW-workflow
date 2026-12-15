@@ -1,13 +1,13 @@
 ---
 name: research-rules
-description: Research các sản phẩm tương tự (Mobbin, ảnh người dùng upload, web) để đề xuất luật UX writing có dẫn chứng cho một sản phẩm, rồi cho người dùng duyệt từng luật. Dùng khi người dùng nói "research luật", "tìm luật từ app tương tự", "duyệt luật đề xuất", hoặc đồng ý research sau setup-new-product.
+description: Research các sản phẩm tương tự (Mobbin, ảnh người dùng upload, web) để đề xuất nguyên tắc UX writing có dẫn chứng cho một sản phẩm, rồi cho người dùng duyệt từng nguyên tắc. Dùng khi người dùng nói "research nguyên tắc", "tìm nguyên tắc từ app tương tự", "duyệt nguyên tắc đề xuất" (hoặc nói "luật" thay cho "nguyên tắc"), hoặc đồng ý research sau setup-new-product.
 ---
 
 # research-rules
 
-Biến luật cảm tính thành luật có căn cứ. Đề xuất vào `products/{x}/research.md`; chỉ vào `rules.md` / `rules/domains/` sau khi người dùng duyệt.
+Biến nguyên tắc cảm tính thành nguyên tắc có căn cứ. Đề xuất vào `products/{x}/research.md`; chỉ vào `rules.md` / `rules/domains/` sau khi người dùng duyệt.
 
-Chỉ duyệt luật đã đề xuất → nhảy tới bước 7, lấy các lần có cột "Còn chờ" > 0 trong bảng Tổng quan.
+Chỉ duyệt nguyên tắc đã đề xuất → nhảy tới bước 7, lấy các lần có cột "Còn chờ" > 0 trong bảng Tổng quan.
 
 Lần research thứ `n` = dòng mới trong bảng Tổng quan. Ảnh của lần đó ở `products/{x}/research-images/lan-{n}-{yyyymmdd}/`.
 
@@ -54,10 +54,10 @@ Mobbin chưa kết nối hoặc lỗi → **báo người dùng**, dựa vào �
 
 Ghi bằng chứng theo **mẫu cấu trúc** ("tiêu đề = động từ + đối tượng + ?, 3 từ"), không chép nguyên văn: agent đọc chữ trên ảnh có thể sai.
 
-## 5. Rút luật
+## 5. Rút nguyên tắc
 
 - Chỉ đề xuất khi **≥ 2 sản phẩm làm giống nhau, trong đó ≥ 1 competitor mạnh**, hoặc có lý do rõ (accessibility, pháp lý). Còn lại ghi ở "Ghi chú" trong chi tiết lần research.
-- Luật phải kiểm tra được đúng/sai. Chỉ là cảm giác → đề xuất sửa `voice.md`.
+- Nguyên tắc phải kiểm tra được đúng/sai. Chỉ là cảm giác → đề xuất sửa `voice.md`.
 - Rút từ app tiếng Anh → `lang: all` + cờ **chưa kiểm chứng với tiếng Việt**.
 - Tầng: hợp mọi sản phẩm cùng domain → `domain`; chỉ hợp sản phẩm này → `product`.
 - Ví dụ đúng/sai do agent tự viết cho sản phẩm x. **Không chép text trong ảnh hay copy nguyên văn của sản phẩm khác.**
@@ -68,10 +68,10 @@ Vẽ khung (`box`) cho ảnh làm bằng chứng, mở xem lại. Ảnh không t
 
 Mỗi lần research một mục riêng. Dòng mới của bảng Tổng quan chèn **lên đầu bảng** (ngay sau dòng `| --- |`). Mục `## Lần n` chèn **sau dòng cuối cùng của bảng**, trước mục lần cũ mới nhất; không chèn vào giữa bảng. Không sửa lần cũ, trừ trạng thái và kết luận.
 
-- `R-xxx` đánh **liên tục giữa các lần**. Trùng chủ đề vẫn mở lần mới; luật mới ghi `Bổ sung R-xxx` / `Thay thế R-xxx` ở dòng "Tầng", luật cũ đổi trạng thái `thay bằng R-yyy`.
+- `R-xxx` đánh **liên tục giữa các lần**. Trùng chủ đề vẫn mở lần mới; nguyên tắc mới ghi `Bổ sung R-xxx` / `Thay thế R-xxx` ở dòng "Tầng", nguyên tắc cũ đổi trạng thái `thay bằng R-yyy`.
 - ponytail: một file cho mọi lần. Vượt ~5 lần hoặc ~500 dòng → đề xuất tách `research/{yyyymmdd}-{chủ-đề}.md`, `research.md` làm index.
 
-Viết ngắn, dễ hiểu cho người không rành kỹ thuật, nhưng không bỏ thông tin. Thứ tự trong mỗi lần: **kết luận → luật đề xuất → căn cứ (thu gọn) → chi tiết lần research (thu gọn)**. Thẻ `<details>` để đóng mở; giữ dòng trống ngay sau `<summary>…</summary>` và trước `</details>`.
+Viết ngắn, dễ hiểu cho người không rành kỹ thuật, nhưng không bỏ thông tin. Thứ tự trong mỗi lần: **kết luận → nguyên tắc đề xuất → căn cứ (thu gọn) → chi tiết lần research (thu gọn)**. Thẻ `<details>` để đóng mở; giữ dòng trống ngay sau `<summary>…</summary>` và trước `</details>`.
 
 ```markdown
 ## Tổng quan
@@ -81,14 +81,14 @@ Viết ngắn, dễ hiểu cho người không rành kỹ thuật, nhưng không
 
 ## <a id="lan-2"></a>Lần 2 — {dd/mm/yyyy} — {Chủ đề}
 
-> **Kết luận:** {số luật đề xuất, đã duyệt bao nhiêu}. {Một câu gom ý chính của các luật. Không đề xuất luật nào thì nói vì sao.}
+> **Kết luận:** {số nguyên tắc đề xuất, đã duyệt bao nhiêu}. {Một câu gom ý chính của các nguyên tắc. Không đề xuất nguyên tắc nào thì nói vì sao.}
 
-### Luật đề xuất
+### Nguyên tắc đề xuất
 
-#### <a id="r-005"></a>R-005 {Tên luật ngắn}
+#### <a id="r-005"></a>R-005 {Tên nguyên tắc ngắn}
 **Trạng thái:** đề xuất
 
-{Luật, 1–2 câu, kiểm tra được đúng/sai.}
+{Nguyên tắc, 1–2 câu, kiểm tra được đúng/sai.}
 - Đúng: "{vi}" / "{en}"
 - Sai: {…}
 
@@ -98,7 +98,7 @@ Viết ngắn, dễ hiểu cho người không rành kỹ thuật, nhưng không
 - Ảnh: `research-images/lan-{n}-{yyyymmdd}/{…}.png`
 - Nguồn: Mobbin — {app} | ảnh người dùng — {app} | web — {link}
 - Độ chắc: cao (≥3 app) | vừa (2 app) | thấp ({lý do vẫn đề xuất})
-- Tầng: lĩnh vực ({domain}) | riêng {sản phẩm}; {bổ sung / thay cho luật nào, nếu có}
+- Tầng: lĩnh vực ({domain}) | riêng {sản phẩm}; {bổ sung / thay cho nguyên tắc nào, nếu có}
 - Áp cho: cả vi + en (chưa kiểm chứng với tiếng Việt) | chỉ vi | chỉ en
 
 </details>
@@ -114,7 +114,7 @@ Viết ngắn, dễ hiểu cho người không rành kỹ thuật, nhưng không
 #### Chưa tìm được
 - {flow / trạng thái thiếu dữ liệu, cần nguồn gì}
 
-#### Ghi chú (chỉ một app làm, chưa thành luật)
+#### Ghi chú (chỉ một app làm, chưa thành nguyên tắc)
 - {…}
 
 </details>
@@ -124,10 +124,10 @@ Viết ngắn, dễ hiểu cho người không rành kỹ thuật, nhưng không
 
 **UI mẫu nằm ngay trong form duyệt**, cạnh nút chọn, không tách ra trước.
 
-- Có công cụ hiển thị HTML trong chat → dùng `approve.html` (cạnh file này): thay `{n}`, nhân thẻ `.r` mẫu thành một thẻ mỗi luật theo thứ tự R-xxx. Mỗi thẻ: tên luật; dòng phụ "Độ chắc · nguồn · lang"; mockup Đúng / Sai cạnh nhau (màn của sản phẩm x, copy vi); placeholder ô Sửa là một ví dụ sửa cụ thể. Giữ nguyên style và script (nút Duyệt / Sửa / Loại cao 32px nền nhạt theo màu, chọn thì đổ đặc; Sửa mở ô nhập; "Gửi kết quả" 44px nền đen, kiểm tra đủ rồi mới đưa kết quả vào ô chat).
-- Không có → form chữ: mỗi luật một câu hỏi Duyệt / Sửa / Loại, mockup vẽ bằng khung chữ đặt trong phần xem trước của lựa chọn (hoặc trong câu hỏi), kèm link Mobbin / tên ảnh.
+- Có công cụ hiển thị HTML trong chat → dùng `approve.html` (cạnh file này): thay `{n}`, nhân thẻ `.r` mẫu thành một thẻ mỗi nguyên tắc theo thứ tự R-xxx. Mỗi thẻ: tên nguyên tắc; dòng phụ "Độ chắc · nguồn · lang"; mockup Đúng / Sai cạnh nhau (màn của sản phẩm x, copy vi); placeholder ô Sửa là một ví dụ sửa cụ thể. Giữ nguyên style và script (nút Duyệt / Sửa / Loại cao 32px nền nhạt theo màu, chọn thì đổ đặc; Sửa mở ô nhập; "Gửi kết quả" 44px nền đen, kiểm tra đủ rồi mới đưa kết quả vào ô chat).
+- Không có → form chữ: mỗi nguyên tắc một câu hỏi Duyệt / Sửa / Loại, mockup vẽ bằng khung chữ đặt trong phần xem trước của lựa chọn (hoặc trong câu hỏi), kèm link Mobbin / tên ảnh.
 
 Sau khi nhận kết quả:
 
-- Duyệt / sửa → chép sang `products/{x}/rules.md` (`P-{MÃ}-xxx` kế tiếp) hoặc `rules/domains/{domain}.md` (`D-{DOMAIN}-xxx`). Tiêu đề có anchor `### <a id="p-zalo-003"></a>P-ZALO-003 Tên luật`. Dòng nguồn: `Nguồn: [research.md R-xxx](research.md#r-xxx)` (product) hoặc `Nguồn: [research.md R-xxx](../../products/{x}/research.md#r-xxx)` (domain). Domain chưa có file → hỏi tạo.
-- Dòng `**Trạng thái:**` của luật trong `research.md`: `đã duyệt → {ID}`, `sửa → {ID}: {đã sửa gì}`, `loại: {lý do}`. `{ID}` là link tới luật mới (ví dụ `[D-SOC-020](../../rules/domains/social.md#d-soc-020)`, `[P-ZALO-002](rules.md#p-zalo-002)`). Cập nhật "Kết luận" của lần đó và "Đã duyệt", "Còn chờ" trong Tổng quan.
+- Duyệt / sửa → chép sang `products/{x}/rules.md` (`P-{MÃ}-xxx` kế tiếp) hoặc `rules/domains/{domain}.md` (`D-{DOMAIN}-xxx`). Tiêu đề có anchor `### <a id="p-zalo-003"></a>P-ZALO-003 Tên nguyên tắc`. Dòng nguồn: `Nguồn: [research.md R-xxx](research.md#r-xxx)` (product) hoặc `Nguồn: [research.md R-xxx](../../products/{x}/research.md#r-xxx)` (domain). Domain chưa có file → hỏi tạo.
+- Dòng `**Trạng thái:**` của nguyên tắc trong `research.md`: `đã duyệt → {ID}`, `sửa → {ID}: {đã sửa gì}`, `loại: {lý do}`. `{ID}` là link tới nguyên tắc mới (ví dụ `[D-SOC-020](../../rules/domains/social.md#d-soc-020)`, `[P-ZALO-002](rules.md#p-zalo-002)`). Cập nhật "Kết luận" của lần đó và "Đã duyệt", "Còn chờ" trong Tổng quan.

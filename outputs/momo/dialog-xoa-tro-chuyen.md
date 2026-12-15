@@ -21,7 +21,7 @@ Ghi chú:
 - "trò chuyện / chat" trong glossary còn `[?]`, cần đối chiếu UI thật.
 - Độ dài: tiêu đề vi 23 / en 21; nội dung vi 113 / en 111 ký tự.
 
-## Luật đã áp dụng
+## Nguyên tắc đã áp dụng
 - [G-003](../../rules/general.md#g-003) [locked] Nói rõ điều gì mất đi và không lấy lại được trước hành động xóa.
 - [G-007](../../rules/general.md#g-007) Nút chính lặp động từ tiêu đề: "Xóa | Hủy".
 - [G-010](../../rules/general.md#g-010) Tiêu đề vi ≤ 50 / en ≤ 40; nội dung ≤ 2 câu, vi ≤ 140 / en ≤ 120 ký tự.

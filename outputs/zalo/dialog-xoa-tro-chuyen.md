@@ -15,7 +15,7 @@ Buttons: Delete | Cancel
 
 Ghi chú: Xóa chỉ ở phía người dùng, người khác vẫn thấy tin nhắn; tin nhắn đã xóa không khôi phục được (đã xác nhận, ghi trong `behavior`).
 
-## Luật đã áp dụng
+## Nguyên tắc đã áp dụng
 - [G-003](../../rules/general.md#g-003) [locked] Nói rõ hậu quả trước hành động không hoàn tác.
 - [G-006](../../rules/general.md#g-006) Nút: động từ + đối tượng, vi ≤ 25, en ≤ 20 ký tự.
 - [G-007](../../rules/general.md#g-007) Nút xác nhận lặp lại động từ của tiêu đề.

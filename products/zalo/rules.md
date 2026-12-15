@@ -1,6 +1,6 @@
-# Zalo — Luật riêng (đã duyệt)
+# Zalo — Nguyên tắc UXW của sản phẩm (đã duyệt)
 
-Chỉ chứa luật đã duyệt. Ghi đè luật chung thì ghi `Ghi đè: G-xxx`. Không ghi đè luật `[locked]`.
+Chỉ chứa nguyên tắc đã duyệt. Ghi đè nguyên tắc chung thì ghi `Ghi đè: G-xxx`. Không ghi đè nguyên tắc `[locked]`.
 
 ### <a id="p-zalo-001"></a>P-ZALO-001 Đọc là hiểu, không cần hướng dẫn
 `lang: all`

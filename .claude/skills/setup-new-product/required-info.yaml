@@ -8,7 +8,7 @@ profile.md:
     ask: Tên sản phẩm?
   rule_prefix:
     required: true
-    ask: Mã ngắn cho ID luật (ví dụ ZALO → P-ZALO-001)? Agent đề xuất từ tên.
+    ask: Mã ngắn cho ID nguyên tắc (ví dụ ZALO → P-ZALO-001)? Agent đề xuất từ tên.
   domain:
     required: true
     ask: Thuộc domain nào (social, finance, enterprise, e-commerce…)?
@@ -64,7 +64,7 @@ glossary.md:
 rules.md:
   known_rules:
     required: false
-    ask: Có luật viết riêng đã biết sẵn không (độ dài, cách viết lỗi, định dạng)? Có thể để trống.
+    ask: Có nguyên tắc viết riêng đã biết sẵn không (độ dài, cách viết lỗi, định dạng)? Có thể để trống.
 
 catalog.yaml:
   features:

@@ -1,7 +1,7 @@
 # Zalo — Profile
 
 - **Tên:** Zalo
-- **Mã luật:** `P-ZALO`
+- **Mã nguyên tắc:** `P-ZALO`
 - **Domain:** social
 - **Loại:** ứng dụng nhắn tin và gọi điện
 

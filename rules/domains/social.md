@@ -1,10 +1,10 @@
-# Luật domain: social
+# Nguyên tắc UXW theo domain: social
 
-Áp dụng cho sản phẩm có `domain: social` trong `profile.md` (nhắn tin, mạng xã hội, cộng đồng). ID dạng `D-SOC-xxx`. Ghi đè được luật chung thường, không ghi đè luật `[locked]`.
+Áp dụng cho sản phẩm có `domain: social` trong `profile.md` (nhắn tin, mạng xã hội, cộng đồng). ID dạng `D-SOC-xxx`. Ghi đè được nguyên tắc chung thường, không ghi đè nguyên tắc `[locked]`.
 
 Điểm chung của domain: copy luôn liên quan tới **người khác**. Mỗi hành động có thể ảnh hưởng, lộ thông tin, hoặc gửi tín hiệu tới người khác, nên người dùng cần biết rõ ai thấy gì, ai bị ảnh hưởng, ai được báo.
 
-Nguồn: D-SOC-001, 012 đến 021 từ research có dẫn chứng (`products/zalo/research.md`). D-SOC-002 đến 011 từ thông lệ phổ biến của Messenger, WhatsApp, Telegram, LINE, Instagram, Facebook. Chưa research có dẫn chứng từng luật.
+Nguồn: D-SOC-001, 012 đến 021 từ research có dẫn chứng (`products/zalo/research.md`). D-SOC-002 đến 011 từ thông lệ phổ biến của Messenger, WhatsApp, Telegram, LINE, Instagram, Facebook. Chưa research có dẫn chứng từng nguyên tắc.
 
 ---
 

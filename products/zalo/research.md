@@ -1,4 +1,4 @@
-# Zalo — Research (luật đề xuất, chưa duyệt)
+# Zalo — Research (nguyên tắc đề xuất, chưa duyệt)
 
 Không đọc file này khi viết copy.
 
@@ -13,9 +13,9 @@ Không đọc file này khi viết copy.
 
 ## <a id="lan-5"></a>Lần 5 — 14/12/2026 — Đặt tên gợi nhớ cho bạn bè
 
-> **Kết luận:** Đề xuất 2 luật, đã duyệt cả 2. Chỗ đặt tên gợi nhớ phải nói ai thấy tên đó; chưa đặt tên thì hiện nhãn hành động "Đặt tên gợi nhớ".
+> **Kết luận:** Đề xuất 2 nguyên tắc, đã duyệt cả 2. Chỗ đặt tên gợi nhớ phải nói ai thấy tên đó; chưa đặt tên thì hiện nhãn hành động "Đặt tên gợi nhớ".
 
-### Luật đề xuất
+### Nguyên tắc đề xuất
 
 #### <a id="r-012"></a>R-012 Nói rõ ai thấy tên gợi nhớ
 **Trạng thái:** đã duyệt → [D-SOC-020](../../rules/domains/social.md#d-soc-020)
@@ -31,7 +31,7 @@ Chỗ đặt tên gợi nhớ nói rõ ai thấy tên này và người kia có 
 - Nguồn: ảnh người dùng — Messenger; Mobbin — WeChat (đối chiếu)
 - Độ chắc: thấp (1 app chính). Vẫn đề xuất vì liên quan quyền riêng tư (G-004), cùng tinh thần D-SOC-002, D-SOC-003.
 - Đã xác nhận với người dùng: tên gợi nhớ trên Zalo chỉ người đặt thấy.
-- Tầng: lĩnh vực (social), bổ sung D-SOC-002 và D-SOC-003, không thay luật nào.
+- Tầng: lĩnh vực (social), bổ sung D-SOC-002 và D-SOC-003, không thay nguyên tắc nào.
 - Áp cho: cả vi + en (chưa kiểm chứng với tiếng Việt)
 
 </details>
@@ -68,7 +68,7 @@ Chỗ hiện tên gợi nhớ mà chưa đặt thì hiện nhãn "động từ +
 - Xóa tên gợi nhớ (quay về tên gốc); sau khi đặt, tên gốc còn hiện ở đâu. Cả hai app đều không có màn này.
 - LINE, KakaoTalk: không có màn đổi tên bạn bè trên Mobbin. Cần ảnh chụp từ app thật.
 
-#### Ghi chú (chỉ một app làm, chưa thành luật)
+#### Ghi chú (chỉ một app làm, chưa thành nguyên tắc)
 - Thuật ngữ: Messenger gọi là "nickname", WeChat gọi là "tên ghi chú" (remark). Đã chốt trong glossary: "tên gợi nhớ" / "alias".
 - WeChat: nút "Xong" mờ cho tới khi tên thay đổi; ô nhập điền sẵn tên hiện tại, có nút xóa nhanh. Messenger: hộp thoại Hủy / Lưu, ô nhập có nút xóa nhanh. Khớp G-006, G-007.
 - Messenger đặt lối vào "Biệt danh" ngay ở thông tin trò chuyện, cạnh Hồ sơ, Tìm kiếm, Tùy chỉnh (`messenger-nickname-01-chat-info.png`).
@@ -77,9 +77,9 @@ Chỗ hiện tên gợi nhớ mà chưa đặt thì hiện nhãn "động từ +
 
 ## <a id="lan-4"></a>Lần 4 — 14/12/2026 — Tìm kiếm trò chuyện
 
-> **Kết luận:** Đề xuất 4 luật, đã duyệt cả 4. Kết quả tìm kiếm chia nhóm theo loại và ghi số kết quả; kết quả khớp ngoài tên thì nói khớp ở đâu; có dòng riêng để tìm người chưa kết bạn.
+> **Kết luận:** Đề xuất 4 nguyên tắc, đã duyệt cả 4. Kết quả tìm kiếm chia nhóm theo loại và ghi số kết quả; kết quả khớp ngoài tên thì nói khớp ở đâu; có dòng riêng để tìm người chưa kết bạn.
 
-### Luật đề xuất
+### Nguyên tắc đề xuất
 
 #### <a id="r-008"></a>R-008 Kết quả chia nhóm theo loại, tên nhóm là danh từ chỉ loại
 **Trạng thái:** đã duyệt → [D-SOC-016](../../rules/domains/social.md#d-soc-016)
@@ -169,9 +169,9 @@ Mỗi nhóm hoặc tab kết quả ghi số kết quả ngay sau tên, để ng�
 - Tìm theo số điện thoại (người chưa kết bạn), chặn tìm theo số do cài đặt quyền riêng tư. Cần ảnh chụp từ app thật.
 - Chuyển qua lại kết quả khi tìm trong trò chuyện: chỉ LINE có (bộ đếm "vị trí / tổng").
 
-#### Ghi chú (chỉ một app làm, chưa thành luật)
-- Cả 4 app chính tô màu phần khớp từ khóa trong kết quả. Đây là cách hiển thị chung, không riêng social; cân nhắc đưa lên luật chung nếu muốn.
-- LINE: kết quả rỗng gồm một câu báo không có kết quả + 2 gợi ý cách tìm lại. Khớp G-009, không cần luật mới.
+#### Ghi chú (chỉ một app làm, chưa thành nguyên tắc)
+- Cả 4 app chính tô màu phần khớp từ khóa trong kết quả. Đây là cách hiển thị chung, không riêng social; cân nhắc đưa lên nguyên tắc chung nếu muốn.
+- LINE: kết quả rỗng gồm một câu báo không có kết quả + 2 gợi ý cách tìm lại. Khớp G-009, không cần nguyên tắc mới.
 - Ô tìm kiếm ghi chung chung "Tìm kiếm" ở WeChat, Discord (`discord-search-01-entry.png`). G-017 đã nói nên gợi ý cụ thể thay nhãn chung; không đổi.
 - WeChat: trước khi gõ, hiện các lối tắt tìm theo loại (ngày, ảnh, file, link). Chỉ một app.
 - Discord: kết quả kênh có dòng phụ thời gian hoạt động tương đối. D-SOC-008 đã có.
@@ -181,9 +181,9 @@ Mỗi nhóm hoặc tab kết quả ghi số kết quả ngay sau tên, để ng�
 
 ## <a id="lan-3"></a>Lần 3 — 14/12/2026 — Xóa tin nhắn (chạy thử luồng ảnh)
 
-> **Kết luận:** Không đề xuất luật. Lần này chỉ để chạy thử luồng lưu ảnh, chỉ có Instagram (không phải app tham chiếu chính), chưa đủ căn cứ. Một luật cần ít nhất 2 app làm giống nhau, trong đó có 1 app tham chiếu chính.
+> **Kết luận:** Không đề xuất nguyên tắc. Lần này chỉ để chạy thử luồng lưu ảnh, chỉ có Instagram (không phải app tham chiếu chính), chưa đủ căn cứ. Một nguyên tắc cần ít nhất 2 app làm giống nhau, trong đó có 1 app tham chiếu chính.
 
-### Luật đề xuất
+### Nguyên tắc đề xuất
 
 Chưa có.
 
@@ -200,18 +200,18 @@ Chưa có.
 #### Chưa tìm được
 - Không có app tham chiếu chính nào trong lần này.
 
-#### Ghi chú (chỉ một app làm, chưa thành luật)
+#### Ghi chú (chỉ một app làm, chưa thành nguyên tắc)
 - Củng cố D-SOC-001: nhãn xóa trong menu ghi rõ phạm vi theo mẫu "xóa + ở phía bạn", 3 từ. Trùng bằng chứng Instagram ở lần 2.
-- Menu của tin **nhận được** chỉ có xóa ở phía mình, không có thu hồi. Đúng logic, không cần luật copy.
-- Khi chọn nhiều tin, xác nhận xóa không có tiêu đề: chỉ một dòng giải thích và nút đỏ có số tin trong ngoặc. Không có tiêu đề nên G-007 (nút lặp động từ của tiêu đề) không áp được; chỉ một app, chưa thành luật.
+- Menu của tin **nhận được** chỉ có xóa ở phía mình, không có thu hồi. Đúng logic, không cần nguyên tắc copy.
+- Khi chọn nhiều tin, xác nhận xóa không có tiêu đề: chỉ một dòng giải thích và nút đỏ có số tin trong ngoặc. Không có tiêu đề nên G-007 (nút lặp động từ của tiêu đề) không áp được; chỉ một app, chưa thành nguyên tắc.
 
 </details>
 
 ## <a id="lan-2"></a>Lần 2 — 14/12/2026 — Xóa và thu hồi tin nhắn
 
-> **Kết luận:** Đề xuất 3 luật, đã duyệt cả 3. Thu hồi xong thì để dòng "… đã thu hồi một tin nhắn" ở chỗ tin cũ; thu hồi có giới hạn thì nói trước khi người dùng bấm; thêm dẫn chứng cho luật nút xóa ghi rõ phạm vi (D-SOC-001).
+> **Kết luận:** Đề xuất 3 nguyên tắc, đã duyệt cả 3. Thu hồi xong thì để dòng "… đã thu hồi một tin nhắn" ở chỗ tin cũ; thu hồi có giới hạn thì nói trước khi người dùng bấm; thêm dẫn chứng cho nguyên tắc nút xóa ghi rõ phạm vi (D-SOC-001).
 
-### Luật đề xuất
+### Nguyên tắc đề xuất
 
 #### <a id="r-005"></a>R-005 Sau khi thu hồi, để dòng hệ thống thay cho tin
 **Trạng thái:** đã duyệt → [D-SOC-014](../../rules/domains/social.md#d-soc-014)
@@ -233,7 +233,7 @@ Tin bị thu hồi không biến mất im lặng. Ở đúng vị trí đó hi�
 #### <a id="r-006"></a>R-006 Kiểm chứng D-SOC-001: nhãn nút ghi rõ phạm vi xóa
 **Trạng thái:** đã duyệt → dòng nguồn của [D-SOC-001](../../rules/domains/social.md#d-soc-001)
 
-Không phải luật mới. Thêm dẫn chứng cho D-SOC-001 (trước đó chỉ dựa vào thông lệ chung): không đổi nội dung luật, đổi dòng nguồn sang research này.
+Không phải nguyên tắc mới. Thêm dẫn chứng cho D-SOC-001 (trước đó chỉ dựa vào thông lệ chung): không đổi nội dung nguyên tắc, đổi dòng nguồn sang research này.
 
 <details><summary>Căn cứ</summary>
 
@@ -282,11 +282,11 @@ Thu hồi có giới hạn (thời hạn, phiên bản app của người nhận
 - KakaoTalk: chưa tìm (hết lượt Mobbin).
 - Thông báo khi hết thời hạn thu hồi; thu hồi tin đã được trả lời hoặc chuyển tiếp; thu hồi trong nhóm lớn. Cần ảnh chụp từ app thật.
 
-#### Ghi chú (chỉ một app làm, chưa thành luật)
+#### Ghi chú (chỉ một app làm, chưa thành nguyên tắc)
 - WhatsApp ghi số tin trong tiêu đề và nhãn nút khi xóa nhiều tin. Instagram ghi số tin trong ngoặc ở nút. Chưa có app tham chiếu chính nào làm.
 - Instagram báo ngay dưới nút xóa rằng tin vừa xóa vẫn được gửi kèm nếu trò chuyện bị báo cáo. Liên quan an toàn, đáng cân nhắc nếu Zalo cũng làm vậy.
 - Thuật ngữ en: LINE, Instagram dùng "unsend"; WeChat dùng nghĩa "recall". Glossary Zalo đang ghi "recall [?]".
-- WeChat, LINE: tiêu đề hỏi "Thu hồi…?", nút chính lặp động từ. Khớp G-007, không cần luật mới.
+- WeChat, LINE: tiêu đề hỏi "Thu hồi…?", nút chính lặp động từ. Khớp G-007, không cần nguyên tắc mới.
 
 </details>
 
@@ -294,7 +294,7 @@ Thu hồi có giới hạn (thời hạn, phiên bản app của người nhận
 
 > **Kết luận:** Đề xuất 4 mục, đã duyệt cả 4. Hiện số thành viên cạnh tên nhóm; phân biệt "mời" (chờ đồng ý) với "thêm" (vào ngay); dòng hệ thống nói rõ ai thêm ai; thêm "thành viên / member" vào bảng thuật ngữ.
 
-### Luật đề xuất
+### Nguyên tắc đề xuất
 
 #### <a id="r-001"></a>R-001 Hiện số thành viên cạnh tên nhóm
 **Trạng thái:** đã duyệt (kiểu dòng phụ "N thành viên") → [D-SOC-012](../../rules/domains/social.md#d-soc-012)
@@ -343,15 +343,15 @@ Khi có người được thêm vào nhóm, trong trò chuyện hiện một dò
 - Bằng chứng: WeChat hiện dòng hệ thống giữa trò chuyện theo mẫu "chủ thể ngôi thứ hai + động từ mời + danh sách tên + vào nhóm". WhatsApp hiện thông báo ngắn "tên + đã mời" khi thêm người vào cuộc gọi.
 - Nguồn: Mobbin — WeChat (Creating a group chat), WhatsApp (Adding a participant)
 - Độ chắc: thấp (1 app chính + 1 app phụ ở ngữ cảnh gọi). Vẫn đề xuất vì minh bạch, liên quan D-SOC-002 (nói rõ ai sẽ thấy).
-- Tầng: lĩnh vực (social) khi đề xuất; khi duyệt chuyển thành luật riêng Zalo.
+- Tầng: lĩnh vực (social) khi đề xuất; khi duyệt chuyển thành nguyên tắc riêng Zalo.
 - Áp cho: cả vi + en (chưa kiểm chứng với tiếng Việt)
 
 </details>
 
-#### <a id="r-004"></a>R-004 Thêm "thành viên" vào glossary (không phải luật)
+#### <a id="r-004"></a>R-004 Thêm "thành viên" vào glossary (không phải nguyên tắc)
 **Trạng thái:** đã duyệt → [glossary.md](glossary.md)
 
-Không phải luật. Thêm vào bảng thuật ngữ: người trong nhóm = **thành viên / member**, không dùng "người tham gia", "participant". Hành động: **thêm thành viên / add members**.
+Không phải nguyên tắc. Thêm vào bảng thuật ngữ: người trong nhóm = **thành viên / member**, không dùng "người tham gia", "participant". Hành động: **thêm thành viên / add members**.
 
 <details><summary>Căn cứ</summary>
 
@@ -378,7 +378,7 @@ Không phải luật. Thêm vào bảng thuật ngữ: người trong nhóm = **
 #### Chưa tìm được
 - Flow thêm người vào nhóm *chat* của WhatsApp (Mobbin chỉ có flow gọi nhóm); lỗi khi thêm (người dùng chặn mời, nhóm đầy); hộp xác nhận trước khi thêm. Cần ảnh chụp từ app thật.
 
-#### Ghi chú (chỉ một app làm, chưa thành luật)
+#### Ghi chú (chỉ một app làm, chưa thành nguyên tắc)
 - WeChat ghi số người đã chọn trong nút hoàn tất ở màn chọn bạn bè. Messenger thì không. Chưa đủ mẫu.
 - Messenger ghi rõ "(tùy chọn)" trong ô đặt tên nhóm. LINE tự điền tên nhóm từ tên thành viên. Chưa đủ mẫu.
 - Telegram hiện danh sách tính năng của nhóm ngay sau khi tạo nhóm. Khác giọng tối giản của Zalo, không đề xuất.

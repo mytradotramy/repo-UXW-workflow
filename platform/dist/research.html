@@ -128,7 +128,7 @@ details summary { cursor: pointer; }
 .chip.st-wait { background: var(--yellow); color: var(--yellow-ink); }
 .rule-chip:hover { background: var(--ink); color: #fff; }
 
-/* Luật */
+/* Nguyên tắc */
 .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 48px; }
 .toc-item { background: var(--card); border-radius: 20px; padding: 16px 20px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
 .toc-item b { font-size: 32px; font-weight: 400; letter-spacing: -1px; }
@@ -144,8 +144,6 @@ details summary { cursor: pointer; }
 .rule h4 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.2px; }
 .rule .md { margin-left: 104px; color: var(--ink-2); font-size: 15px; }
 .rule .chips { margin-left: 104px; }
-.rule.overridden { opacity: .55; }
-.rule.overridden h4 { text-decoration: line-through; }
 .over { margin: 4px 0 0 104px; font-size: 14px; color: var(--red-ink); }
 
 /* Markdown */
@@ -194,12 +192,6 @@ td p { margin: 0 0 6px; }
 /* Sản phẩm */
 .product { margin-bottom: 72px; scroll-margin-top: 140px; }
 .product-head { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
-.meter { text-align: center; }
-.ring { width: 148px; height: 148px; border-radius: 50%; margin: 0 auto 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: radial-gradient(closest-side, var(--card) 78%, transparent 79% 100%), conic-gradient(var(--green-ink) calc(var(--p) * 1%), var(--bg) 0); }
-.ring b { font-size: 34px; font-weight: 400; letter-spacing: -1px; }
-.ring span { font-size: 12px; color: var(--ink-3); }
-.meter p { margin: 0; font-size: 14px; color: var(--ink-2); }
 .miss { margin-top: 14px; }
 .miss li { margin: 6px 0; }
 
@@ -257,7 +249,7 @@ footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 40px
 .step .cmd { flex-direction: column; align-items: flex-start; padding: 12px 14px; }
 html, body { overflow-x: clip; }
 
-/* Ba tầng luật */
+/* Ba tầng nguyên tắc */
 .layers { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: center; margin-bottom: 32px; }
 .layer-stack { display: flex; flex-direction: column; gap: 8px; }
 .layer { border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: 1fr auto; row-gap: 2px; }
@@ -277,7 +269,7 @@ html, body { overflow-x: clip; }
 .search-n { font-size: 14px; color: var(--ink-2); min-width: 120px; }
 .toc-item b small { font-size: 14px; color: var(--ink-3); letter-spacing: 0; }
 
-/* Luật thu gọn */
+/* Nguyên tắc thu gọn */
 details.rule { background: var(--card); border-radius: 22px; margin-bottom: 10px; scroll-margin-top: 140px; }
 details.rule > summary { list-style: none; display: grid; grid-template-columns: 92px 1fr 20px; gap: 12px; align-items: start; padding: 18px 24px; cursor: pointer; }
 details.rule > summary::-webkit-details-marker { display: none; }
@@ -290,8 +282,6 @@ details.rule > summary:focus-visible { outline: 3px solid var(--blue-ink); outli
 .rule-body { padding: 0 24px 20px 128px; }
 .rule-body .md, .rule-body .chips, .rule-body .over { margin-left: 0; }
 details.rule:target { box-shadow: 0 0 0 3px var(--blue-ink); }
-details.rule.overridden > summary { opacity: .55; }
-details.rule.overridden .rname b { text-decoration: line-through; }
 
 /* Copy đã viết */
 .applied { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; }
@@ -310,7 +300,6 @@ details.rule.overridden .rname b { text-decoration: line-through; }
 .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
 .facts dt { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
 .facts dd { margin: 0; color: var(--ink-2); }
-.meter { max-width: 220px; }
 .ptabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
 .ptabs .pill { padding: 9px 18px; }
 .views > .view.card { margin-bottom: 0; }
@@ -337,21 +326,26 @@ a[data-lightbox] { cursor: zoom-in; }
 .pick .lead { font-size: 16px; margin: 0 0 6px; }
 .pick .facts { margin: 8px 0; }
 .pick-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-.meter.sm .ring { width: 92px; height: 92px; margin: 0; }
-.meter.sm .ring b { font-size: 22px; letter-spacing: -.5px; }
-.meter.sm .ring span { font-size: 10.5px; }
 .mini { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0 6px; }
 .mini span { font-size: 14px; color: var(--ink-2); }
 .mini b { font-size: 26px; font-weight: 400; letter-spacing: -.6px; color: var(--ink); margin-right: 6px; }
 .pick-list { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
 .pick-list li { margin: 3px 0; }
 .pick-cta { margin-top: auto; padding-top: 16px; font-weight: 500; font-size: 15px; }
-.pick .c-close, .pick.on .c-open { display: none; }
-.pick.on .c-close { display: inline; }
-.pane { scroll-margin-top: 80px; padding-top: 8px; }
 .pane .toolbar { margin: 0 0 24px; justify-content: flex-start; }
 .pane-title { font-size: 44px; margin: 8px 0 20px; }
-.unpick { display: flex; margin: 24px auto 0; }
+.pane.modal { border: 0; padding: 0; border-radius: var(--radius); background: var(--bg); width: min(94vw, 1080px); max-height: 92vh; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.pane.modal[open] { display: flex; flex-direction: column; }
+.pane.modal::backdrop { background: rgba(31,31,31,.6); backdrop-filter: blur(4px); }
+.modal-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 16px; padding: 24px 28px 16px; border-bottom: 1px solid var(--line); }
+.modal-head .pane-title { margin: 0; }
+.modal-head .lb-close { margin: 0; }
+.modal-head .ptabs, .modal-head .toolbar { flex-basis: 100%; margin: 0; }
+.ptabs .pill small { color: inherit; opacity: .6; margin-left: 4px; }
+.ptabs .pill:disabled { opacity: .4; cursor: default; }
+.modal-body { overflow-y: auto; padding: 20px 28px 28px; }
+html:has(dialog[open]) { overflow: hidden; }
+.modal-body, .pane.modal { overscroll-behavior: contain; }
 
 /* Research: mỗi lần một khối */
 details.lan { padding: 0; margin-bottom: 14px; }
@@ -401,18 +395,18 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
 <body>
 <header class="top">
   <a class="brand" href="index.html"><img src="logo.png?v=13b0af63" alt="" width="30" height="30">UX Writing Platform</a>
-  <nav aria-label="Trang"><a href="index.html">Cách dùng</a><a href="san-pham.html">Sản phẩm</a><a href="research.html" class=on>Research</a><a href="nguyen-tac.html">Luật</a><a href="ket-qua.html">Copy đã viết</a></nav>
+  <nav aria-label="Trang"><a href="index.html">Cách dùng</a><a href="san-pham.html">Sản phẩm</a><a href="research.html" class=on>Research</a><a href="nguyen-tac.html">Nguyên tắc UXW</a><a href="ket-qua.html">Copy đã viết</a></nav>
 </header>
 <main>
-<section class="hero sub d"><div class="blobs"><i class="b1"></i><i class="b2"></i></div><p class="eyebrow">Research</p><h1>Luật mới, có dẫn chứng từ app khác</h1><p class="lead">Claude xem các app tương tự, đề xuất luật kèm ảnh làm bằng chứng. Bạn duyệt từng luật. Chỉ luật đã duyệt mới được dùng khi viết copy. Việc này không bắt buộc.</p></section>
-<div class="picker" data-picker="research-panes"><a class="card pick" href="#momo" data-pick="momo" aria-expanded="false" aria-controls="momo"><p class="eyebrow">Lĩnh vực · Tài chính</p><h3>MoMo</h3><p class="lead">Chưa research lần nào.</p><div class="mini"><span><b>0</b>đề xuất</span><span><b>0</b>đã duyệt</span><span><b>0</b>chờ duyệt</span><span><b>0</b>ảnh</span></div><span class="pick-cta"><span class="c-open">Xem chi tiết ↓</span><span class="c-close">Thu gọn ↑</span></span></a><a class="card pick" href="#zalo" data-pick="zalo" aria-expanded="false" aria-controls="zalo"><p class="eyebrow">Lĩnh vực · Nhắn tin &amp; mạng xã hội</p><h3>Zalo</h3><p class="lead">Đã duyệt xong, không còn luật nào chờ.</p><div class="mini"><span><b>13</b>đề xuất</span><span><b>13</b>đã duyệt</span><span><b>0</b>chờ duyệt</span><span><b>10</b>ảnh</span></div><ul class="pick-list"><li>Đặt tên gợi nhớ cho bạn bè</li><li>Tìm kiếm trò chuyện</li><li>Xóa tin nhắn (chạy thử luồng ảnh)</li><li>Xóa và thu hồi tin nhắn</li></ul><span class="pick-cta"><span class="c-open">Xem chi tiết ↓</span><span class="c-close">Thu gọn ↑</span></span></a></div><div class="panes" id="research-panes"><section class="pane" id="momo" hidden><h2 class="pane-title">Research MoMo</h2><section class="card do"><p class="eyebrow">Làm trong Claude Code</p><h3>Gõ vào ô chat của Claude Code</h3><div class="do-row"><p>Bắt đầu research</p><div class="cmd"><span>“Research luật cho MoMo”</span><button type="button" class="copy" data-copy="Research luật cho MoMo">Sao chép</button></div></div></section><button type="button" class="pill unpick" data-unpick>Thu gọn ↑</button></section><section class="pane" id="zalo" hidden><h2 class="pane-title">Research Zalo</h2><p class="muted">Mỗi lần research một khối, mới nhất ở trên. Bấm vào để mở hoặc thu gọn.</p><details class="card lan" id="zalo-lan-5" open><summary><span class="lan-n">Lần 5<small>14/12/2026</small></span><span class="lan-t"><b>Đặt tên gợi nhớ cho bạn bè</b><span class="chips"><span class="chip">2 đề xuất</span><span class="chip st-ok">2 đã duyệt</span><span class="chip">3 ảnh</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Đề xuất 2 luật, đã duyệt cả 2. Chỗ đặt tên gợi nhớ phải nói ai thấy tên đó; chưa đặt tên thì hiện nhãn hành động &quot;Đặt tên gợi nhớ&quot;.</blockquote>
-<h4>Luật đề xuất</h4>
+<section class="hero sub d"><div class="blobs"><i class="b1"></i><i class="b2"></i></div><p class="eyebrow">Research</p><h1>Research UXW từ những sản phẩm tương tự</h1><p class="lead">Nhập yêu cầu hoặc đính kèm ảnh màn hình. Agent sẽ phân tích các sản phẩm tương tự và đề xuất nguyên tắc UXW để bạn duyệt.</p></section>
+<div class="picker" data-picker="research-panes"><a class="card pick" href="#momo" data-pick="momo" aria-haspopup="dialog" aria-controls="momo"><p class="eyebrow">Domain · Tài chính</p><h3>MoMo</h3><p class="lead">Chưa research lần nào.</p><div class="mini"><span><b>0</b>đề xuất</span><span><b>0</b>đã duyệt</span><span><b>0</b>chờ duyệt</span><span><b>0</b>ảnh</span></div><span class="pick-cta">Xem research →</span></a><a class="card pick" href="#zalo" data-pick="zalo" aria-haspopup="dialog" aria-controls="zalo"><p class="eyebrow">Domain · Nhắn tin &amp; mạng xã hội</p><h3>Zalo</h3><p class="lead">Đã duyệt xong, không còn nguyên tắc nào chờ.</p><div class="mini"><span><b>13</b>đề xuất</span><span><b>13</b>đã duyệt</span><span><b>0</b>chờ duyệt</span><span><b>10</b>ảnh</span></div><ul class="pick-list"><li>Đặt tên gợi nhớ cho bạn bè</li><li>Tìm kiếm trò chuyện</li><li>Xóa tin nhắn (chạy thử luồng ảnh)</li><li>Xóa và thu hồi tin nhắn</li></ul><span class="pick-cta">Xem research →</span></a></div><div class="panes" id="research-panes"><dialog class="pane modal" id="momo" aria-labelledby="momo-t"><div class="modal-head"><h2 class="pane-title" id="momo-t">Research MoMo</h2><button type="button" class="lb-close" data-unpick aria-label="Đóng">Đóng ✕</button></div><div class="modal-body"><section class="card do"><p class="eyebrow">Làm trong Claude Code</p><h3>Gõ vào ô chat của Claude Code</h3><div class="do-row"><p>Bắt đầu research</p><div class="cmd"><span>“Research nguyên tắc UXW cho MoMo”</span><button type="button" class="copy" data-copy="Research nguyên tắc UXW cho MoMo">Sao chép</button></div></div></section></div></dialog><dialog class="pane modal" id="zalo" aria-labelledby="zalo-t"><div class="modal-head"><h2 class="pane-title" id="zalo-t">Research Zalo</h2><button type="button" class="lb-close" data-unpick aria-label="Đóng">Đóng ✕</button></div><div class="modal-body"><p class="muted">Mỗi lần research một khối, mới nhất ở trên. Bấm vào để mở hoặc thu gọn.</p><details class="card lan" id="zalo-lan-5" open><summary><span class="lan-n">Lần 5<small>14/12/2026</small></span><span class="lan-t"><b>Đặt tên gợi nhớ cho bạn bè</b><span class="chips"><span class="chip">2 đề xuất</span><span class="chip st-ok">2 đã duyệt</span><span class="chip">3 ảnh</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Đề xuất 2 nguyên tắc, đã duyệt cả 2. Chỗ đặt tên gợi nhớ phải nói ai thấy tên đó; chưa đặt tên thì hiện nhãn hành động &quot;Đặt tên gợi nhớ&quot;.</blockquote>
+<h4>Nguyên tắc đề xuất</h4>
 <h5><a class="anchor" id="zalo-r-012"></a>R-012 Nói rõ ai thấy tên gợi nhớ</h5>
 <p><strong>Trạng thái:</strong> <span class="chip st-ok">đã duyệt</span> → <a href="nguyen-tac.html#d-soc-020">D-SOC-020</a></p>
 <p>Chỗ đặt tên gợi nhớ nói rõ ai thấy tên này và người kia có được báo không. Viết đúng hành vi thật của sản phẩm (G-005).</p>
 <ul><li>Đúng (Zalo chỉ cho người đặt thấy): &quot;Chỉ bạn thấy tên này. Lan không được thông báo.&quot; / &quot;Only you can see this name. Lan won&#x27;t be notified.&quot;</li><li>Sai: chỉ có ô nhập và nút &quot;Lưu&quot;, người dùng không biết người kia có thấy tên mình đặt không.</li></ul>
 <details class="sub"><summary>Căn cứ</summary>
-<ul><li>Bằng chứng: Messenger ghi ngay dưới tiêu đề hộp sửa một câu theo mẫu &quot;tên người kia + sẽ chỉ thấy tên này + trong trò chuyện này&quot; (nói ai thấy, thấy ở đâu). WeChat không nói.</li><li>Ảnh: <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-03-edit-dialog.png"><img src="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-03-edit-dialog.png" alt="messenger-nickname-03-edit-dialog.png" loading="lazy"></a></li><li>Nguồn: ảnh người dùng — Messenger; Mobbin — WeChat (đối chiếu)</li><li>Độ chắc: thấp (1 app chính). Vẫn đề xuất vì liên quan quyền riêng tư (G-004), cùng tinh thần D-SOC-002, D-SOC-003.</li><li>Đã xác nhận với người dùng: tên gợi nhớ trên Zalo chỉ người đặt thấy.</li><li>Tầng: lĩnh vực (social), bổ sung D-SOC-002 và D-SOC-003, không thay luật nào.</li><li>Áp cho: cả vi + en (chưa kiểm chứng với tiếng Việt)</li></ul>
+<ul><li>Bằng chứng: Messenger ghi ngay dưới tiêu đề hộp sửa một câu theo mẫu &quot;tên người kia + sẽ chỉ thấy tên này + trong trò chuyện này&quot; (nói ai thấy, thấy ở đâu). WeChat không nói.</li><li>Ảnh: <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-03-edit-dialog.png"><img src="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-03-edit-dialog.png" alt="messenger-nickname-03-edit-dialog.png" loading="lazy"></a></li><li>Nguồn: ảnh người dùng — Messenger; Mobbin — WeChat (đối chiếu)</li><li>Độ chắc: thấp (1 app chính). Vẫn đề xuất vì liên quan quyền riêng tư (G-004), cùng tinh thần D-SOC-002, D-SOC-003.</li><li>Đã xác nhận với người dùng: tên gợi nhớ trên Zalo chỉ người đặt thấy.</li><li>Tầng: lĩnh vực (social), bổ sung D-SOC-002 và D-SOC-003, không thay nguyên tắc nào.</li><li>Áp cho: cả vi + en (chưa kiểm chứng với tiếng Việt)</li></ul>
 </details>
 <h5><a class="anchor" id="zalo-r-013"></a>R-013 Chưa đặt tên gợi nhớ thì hiện nhãn hành động</h5>
 <p><strong>Trạng thái:</strong> <span class="chip st-ok">đã duyệt</span> → <a href="nguyen-tac.html#d-soc-021">D-SOC-021</a></p>
@@ -426,10 +420,10 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
 <ul><li>Tính năng: <code>chat-management</code> → đặt tên gợi nhớ (thêm vào catalog lần này)</li><li>Nguồn: 3 ảnh người dùng (<code>research-images/lan-5-20261214/</code>, đã che tên, ảnh đại diện, ảnh chia sẻ, biệt danh đang gõ); Mobbin (iOS). Chưa tìm trên web.</li><li>App tham chiếu chính: Messenger (ảnh người dùng), WeChat. LINE, KakaoTalk: Mobbin chỉ có màn hồ sơ của chính mình.</li><li>Màn đã xem:<ul><li>Messenger — thông tin trò chuyện, danh sách biệt danh, hộp sửa biệt danh: <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-01-chat-info.png"><img src="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-01-chat-info.png" alt="messenger-nickname-01-chat-info.png" loading="lazy"></a>, <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-02-nickname-list.png"><img src="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-02-nickname-list.png" alt="messenger-nickname-02-nickname-list.png" loading="lazy"></a>, <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-03-edit-dialog.png"><img src="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-03-edit-dialog.png" alt="messenger-nickname-03-edit-dialog.png" loading="lazy"></a></li><li>WeChat — hồ sơ bạn bè, màn đặt ghi chú, màn đặt tên: <a href="https://mobbin.com/screens/de89a739-4115-4338-bd58-12bc73d9789c" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/screens/4a2ea2a3-336c-4504-94ad-6e295b7d276c" target="_blank" rel="noopener">2</a>, <a href="https://mobbin.com/screens/f0eb5bcf-5759-4418-b966-0a5c798d63ea" target="_blank" rel="noopener">3</a></li></ul></li></ul>
 <h5>Chưa tìm được</h5>
 <ul><li>Xóa tên gợi nhớ (quay về tên gốc); sau khi đặt, tên gốc còn hiện ở đâu. Cả hai app đều không có màn này.</li><li>LINE, KakaoTalk: không có màn đổi tên bạn bè trên Mobbin. Cần ảnh chụp từ app thật.</li></ul>
-<h5>Ghi chú (chỉ một app làm, chưa thành luật)</h5>
+<h5>Ghi chú (chỉ một app làm, chưa thành nguyên tắc)</h5>
 <ul><li>Thuật ngữ: Messenger gọi là &quot;nickname&quot;, WeChat gọi là &quot;tên ghi chú&quot; (remark). Đã chốt trong glossary: &quot;tên gợi nhớ&quot; / &quot;alias&quot;.</li><li>WeChat: nút &quot;Xong&quot; mờ cho tới khi tên thay đổi; ô nhập điền sẵn tên hiện tại, có nút xóa nhanh. Messenger: hộp thoại Hủy / Lưu, ô nhập có nút xóa nhanh. Khớp G-006, G-007.</li><li>Messenger đặt lối vào &quot;Biệt danh&quot; ngay ở thông tin trò chuyện, cạnh Hồ sơ, Tìm kiếm, Tùy chỉnh (<a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-01-chat-info.png"><img src="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-01-chat-info.png" alt="messenger-nickname-01-chat-info.png" loading="lazy"></a>).</li></ul>
-</details></div></details><details class="card lan" id="zalo-lan-4"><summary><span class="lan-n">Lần 4<small>14/12/2026</small></span><span class="lan-t"><b>Tìm kiếm trò chuyện</b><span class="chips"><span class="chip">4 đề xuất</span><span class="chip st-ok">4 đã duyệt</span><span class="chip">3 ảnh</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Đề xuất 4 luật, đã duyệt cả 4. Kết quả tìm kiếm chia nhóm theo loại và ghi số kết quả; kết quả khớp ngoài tên thì nói khớp ở đâu; có dòng riêng để tìm người chưa kết bạn.</blockquote>
-<h4>Luật đề xuất</h4>
+</details></div></details><details class="card lan" id="zalo-lan-4"><summary><span class="lan-n">Lần 4<small>14/12/2026</small></span><span class="lan-t"><b>Tìm kiếm trò chuyện</b><span class="chips"><span class="chip">4 đề xuất</span><span class="chip st-ok">4 đã duyệt</span><span class="chip">3 ảnh</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Đề xuất 4 nguyên tắc, đã duyệt cả 4. Kết quả tìm kiếm chia nhóm theo loại và ghi số kết quả; kết quả khớp ngoài tên thì nói khớp ở đâu; có dòng riêng để tìm người chưa kết bạn.</blockquote>
+<h4>Nguyên tắc đề xuất</h4>
 <h5><a class="anchor" id="zalo-r-008"></a>R-008 Kết quả chia nhóm theo loại, tên nhóm là danh từ chỉ loại</h5>
 <p><strong>Trạng thái:</strong> <span class="chip st-ok">đã duyệt</span> → <a href="nguyen-tac.html#d-soc-016">D-SOC-016</a></p>
 <p>Kết quả tìm kiếm chung chia nhóm theo loại (bạn bè, nhóm, tin nhắn). Tên nhóm là danh từ chỉ loại, 1–2 từ; bản en dùng số nhiều. Nhóm dài thì chỉ hiện vài mục đầu kèm &quot;Xem thêm&quot;.</p>
@@ -463,20 +457,20 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
 <ul><li>Tính năng: <code>search</code> (thêm vào catalog lần này) → tìm bạn bè, nhóm, tin nhắn</li><li>Nguồn: Mobbin (iOS); 3 ảnh người dùng (<code>research-images/lan-4-20261214/</code>, đã che tên, ảnh đại diện, icon server, nội dung tin nhắn). Chưa tìm trên web.</li><li>App tham chiếu chính: Messenger, LINE, WeChat, KakaoTalk. Ngoài danh sách: Discord (ảnh người dùng).</li><li>Màn đã xem:<ul><li>Messenger — kết quả theo tab, nhóm người: <a href="https://mobbin.com/screens/dcc8a67b-4098-42e2-bad7-1738235e343e" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/screens/1aa9da89-e485-4cb3-9d87-9bcbb7f11fa5" target="_blank" rel="noopener">2</a></li><li>LINE — kết quả chung, tìm trong trò chuyện, không có kết quả: <a href="https://mobbin.com/screens/5b6f9869-e81e-4111-912c-4c208bd7ffa3" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/screens/f4757345-bae2-4637-8fe0-b2bccc9565fc" target="_blank" rel="noopener">2</a>, <a href="https://mobbin.com/screens/780a37b4-7e05-44ea-8a9b-947adddc2ffb" target="_blank" rel="noopener">3</a></li><li>WeChat — trước khi gõ, kết quả theo nhóm, tìm tài khoản trên mạng: <a href="https://mobbin.com/screens/3877d0b2-bd77-4275-811c-c83ed9b556b6" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/screens/a958d10e-18ad-4a38-8d09-305ec2b07d22" target="_blank" rel="noopener">2</a>, <a href="https://mobbin.com/screens/d64d32ab-fb62-4fc3-8600-ca44d035e452" target="_blank" rel="noopener">3</a></li><li>KakaoTalk — kết quả chung và tab tin nhắn: <a href="https://mobbin.com/screens/1e94bb10-7019-4fbd-924d-d5e889661dc5" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/screens/29ab1457-ee75-41cb-a1fe-2b8c0be1da3c" target="_blank" rel="noopener">2</a></li><li>Discord — ô tìm kiếm, kết quả theo tab có số, mở kết quả: <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-4-20261214/discord-search-01-entry.png"><img src="../../products/zalo/research-images/lan-4-20261214/discord-search-01-entry.png" alt="discord-search-01-entry.png" loading="lazy"></a>, <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-4-20261214/discord-search-02-results.png"><img src="../../products/zalo/research-images/lan-4-20261214/discord-search-02-results.png" alt="discord-search-02-results.png" loading="lazy"></a>, <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-4-20261214/discord-search-03-open-result.png"><img src="../../products/zalo/research-images/lan-4-20261214/discord-search-03-open-result.png" alt="discord-search-03-open-result.png" loading="lazy"></a></li></ul></li></ul>
 <h5>Chưa tìm được</h5>
 <ul><li>Kết quả rỗng: chỉ LINE có trên Mobbin.</li><li>Tìm theo số điện thoại (người chưa kết bạn), chặn tìm theo số do cài đặt quyền riêng tư. Cần ảnh chụp từ app thật.</li><li>Chuyển qua lại kết quả khi tìm trong trò chuyện: chỉ LINE có (bộ đếm &quot;vị trí / tổng&quot;).</li></ul>
-<h5>Ghi chú (chỉ một app làm, chưa thành luật)</h5>
-<ul><li>Cả 4 app chính tô màu phần khớp từ khóa trong kết quả. Đây là cách hiển thị chung, không riêng social; cân nhắc đưa lên luật chung nếu muốn.</li><li>LINE: kết quả rỗng gồm một câu báo không có kết quả + 2 gợi ý cách tìm lại. Khớp G-009, không cần luật mới.</li><li>Ô tìm kiếm ghi chung chung &quot;Tìm kiếm&quot; ở WeChat, Discord (<a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-4-20261214/discord-search-01-entry.png"><img src="../../products/zalo/research-images/lan-4-20261214/discord-search-01-entry.png" alt="discord-search-01-entry.png" loading="lazy"></a>). G-017 đã nói nên gợi ý cụ thể thay nhãn chung; không đổi.</li><li>WeChat: trước khi gõ, hiện các lối tắt tìm theo loại (ngày, ảnh, file, link). Chỉ một app.</li><li>Discord: kết quả kênh có dòng phụ thời gian hoạt động tương đối. D-SOC-008 đã có.</li><li><a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-4-20261214/discord-search-03-open-result.png"><img src="../../products/zalo/research-images/lan-4-20261214/discord-search-03-open-result.png" alt="discord-search-03-open-result.png" loading="lazy"></a>: màn mở kết quả, không dùng làm bằng chứng (không thấy chỗ khớp được đánh dấu). Giữ để lưu vết.</li></ul>
-</details></div></details><details class="card lan" id="zalo-lan-3"><summary><span class="lan-n">Lần 3<small>14/12/2026</small></span><span class="lan-t"><b>Xóa tin nhắn (chạy thử luồng ảnh)</b><span class="chips"><span class="chip">Không có đề xuất</span><span class="chip">2 ảnh</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Không đề xuất luật. Lần này chỉ để chạy thử luồng lưu ảnh, chỉ có Instagram (không phải app tham chiếu chính), chưa đủ căn cứ. Một luật cần ít nhất 2 app làm giống nhau, trong đó có 1 app tham chiếu chính.</blockquote>
-<h4>Luật đề xuất</h4>
+<h5>Ghi chú (chỉ một app làm, chưa thành nguyên tắc)</h5>
+<ul><li>Cả 4 app chính tô màu phần khớp từ khóa trong kết quả. Đây là cách hiển thị chung, không riêng social; cân nhắc đưa lên nguyên tắc chung nếu muốn.</li><li>LINE: kết quả rỗng gồm một câu báo không có kết quả + 2 gợi ý cách tìm lại. Khớp G-009, không cần nguyên tắc mới.</li><li>Ô tìm kiếm ghi chung chung &quot;Tìm kiếm&quot; ở WeChat, Discord (<a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-4-20261214/discord-search-01-entry.png"><img src="../../products/zalo/research-images/lan-4-20261214/discord-search-01-entry.png" alt="discord-search-01-entry.png" loading="lazy"></a>). G-017 đã nói nên gợi ý cụ thể thay nhãn chung; không đổi.</li><li>WeChat: trước khi gõ, hiện các lối tắt tìm theo loại (ngày, ảnh, file, link). Chỉ một app.</li><li>Discord: kết quả kênh có dòng phụ thời gian hoạt động tương đối. D-SOC-008 đã có.</li><li><a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-4-20261214/discord-search-03-open-result.png"><img src="../../products/zalo/research-images/lan-4-20261214/discord-search-03-open-result.png" alt="discord-search-03-open-result.png" loading="lazy"></a>: màn mở kết quả, không dùng làm bằng chứng (không thấy chỗ khớp được đánh dấu). Giữ để lưu vết.</li></ul>
+</details></div></details><details class="card lan" id="zalo-lan-3"><summary><span class="lan-n">Lần 3<small>14/12/2026</small></span><span class="lan-t"><b>Xóa tin nhắn (chạy thử luồng ảnh)</b><span class="chips"><span class="chip">Không có đề xuất</span><span class="chip">2 ảnh</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Không đề xuất nguyên tắc. Lần này chỉ để chạy thử luồng lưu ảnh, chỉ có Instagram (không phải app tham chiếu chính), chưa đủ căn cứ. Một nguyên tắc cần ít nhất 2 app làm giống nhau, trong đó có 1 app tham chiếu chính.</blockquote>
+<h4>Nguyên tắc đề xuất</h4>
 <p>Chưa có.</p>
 <div class="gal"><p class="eyebrow">Ảnh bằng chứng của lần này</p><div class="gal-row"><a data-lightbox href="../../products/zalo/research-images/lan-3-20261214/instagram-delete-message-01-menu.png"><img src="../../products/zalo/research-images/lan-3-20261214/instagram-delete-message-01-menu.png" alt="instagram-delete-message-01-menu" loading="lazy"></a><a data-lightbox href="../../products/zalo/research-images/lan-3-20261214/instagram-delete-message-02-confirm-sheet.png"><img src="../../products/zalo/research-images/lan-3-20261214/instagram-delete-message-02-confirm-sheet.png" alt="instagram-delete-message-02-confirm-sheet" loading="lazy"></a></div></div><details class="sub"><summary>Chi tiết lần research</summary>
 <h5>Phạm vi</h5>
 <ul><li>Tính năng: <code>chat-management</code> → xóa tin nhắn</li><li>Nguồn: 2 ảnh người dùng (<code>research-images/lan-3-20261214/</code>, đã che tên, ảnh đại diện, nội dung tin nhắn và bài đăng chia sẻ). Không dùng Mobbin, web theo yêu cầu người dùng.</li><li>App tham chiếu chính: không có. Ngoài danh sách: Instagram.</li><li>Màn đã xem:<ul><li>Instagram — menu tin nhắn nhận được: <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-01-menu.png"><img src="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-01-menu.png" alt="instagram-delete-message-01-menu.png" loading="lazy"></a></li><li>Instagram — chọn nhiều tin, nút xóa ở đáy màn: <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-02-confirm-sheet.png"><img src="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-02-confirm-sheet.png" alt="instagram-delete-message-02-confirm-sheet.png" loading="lazy"></a></li></ul></li></ul>
 <h5>Chưa tìm được</h5>
 <ul><li>Không có app tham chiếu chính nào trong lần này.</li></ul>
-<h5>Ghi chú (chỉ một app làm, chưa thành luật)</h5>
-<ul><li>Củng cố D-SOC-001: nhãn xóa trong menu ghi rõ phạm vi theo mẫu &quot;xóa + ở phía bạn&quot;, 3 từ. Trùng bằng chứng Instagram ở lần 2.</li><li>Menu của tin <strong>nhận được</strong> chỉ có xóa ở phía mình, không có thu hồi. Đúng logic, không cần luật copy.</li><li>Khi chọn nhiều tin, xác nhận xóa không có tiêu đề: chỉ một dòng giải thích và nút đỏ có số tin trong ngoặc. Không có tiêu đề nên G-007 (nút lặp động từ của tiêu đề) không áp được; chỉ một app, chưa thành luật.</li></ul>
-</details></div></details><details class="card lan" id="zalo-lan-2"><summary><span class="lan-n">Lần 2<small>14/12/2026</small></span><span class="lan-t"><b>Xóa và thu hồi tin nhắn</b><span class="chips"><span class="chip">3 đề xuất</span><span class="chip st-ok">3 đã duyệt</span><span class="chip">2 ảnh</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Đề xuất 3 luật, đã duyệt cả 3. Thu hồi xong thì để dòng &quot;… đã thu hồi một tin nhắn&quot; ở chỗ tin cũ; thu hồi có giới hạn thì nói trước khi người dùng bấm; thêm dẫn chứng cho luật nút xóa ghi rõ phạm vi (D-SOC-001).</blockquote>
-<h4>Luật đề xuất</h4>
+<h5>Ghi chú (chỉ một app làm, chưa thành nguyên tắc)</h5>
+<ul><li>Củng cố D-SOC-001: nhãn xóa trong menu ghi rõ phạm vi theo mẫu &quot;xóa + ở phía bạn&quot;, 3 từ. Trùng bằng chứng Instagram ở lần 2.</li><li>Menu của tin <strong>nhận được</strong> chỉ có xóa ở phía mình, không có thu hồi. Đúng logic, không cần nguyên tắc copy.</li><li>Khi chọn nhiều tin, xác nhận xóa không có tiêu đề: chỉ một dòng giải thích và nút đỏ có số tin trong ngoặc. Không có tiêu đề nên G-007 (nút lặp động từ của tiêu đề) không áp được; chỉ một app, chưa thành nguyên tắc.</li></ul>
+</details></div></details><details class="card lan" id="zalo-lan-2"><summary><span class="lan-n">Lần 2<small>14/12/2026</small></span><span class="lan-t"><b>Xóa và thu hồi tin nhắn</b><span class="chips"><span class="chip">3 đề xuất</span><span class="chip st-ok">3 đã duyệt</span><span class="chip">2 ảnh</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Đề xuất 3 nguyên tắc, đã duyệt cả 3. Thu hồi xong thì để dòng &quot;… đã thu hồi một tin nhắn&quot; ở chỗ tin cũ; thu hồi có giới hạn thì nói trước khi người dùng bấm; thêm dẫn chứng cho nguyên tắc nút xóa ghi rõ phạm vi (D-SOC-001).</blockquote>
+<h4>Nguyên tắc đề xuất</h4>
 <h5><a class="anchor" id="zalo-r-005"></a>R-005 Sau khi thu hồi, để dòng hệ thống thay cho tin</h5>
 <p><strong>Trạng thái:</strong> <span class="chip st-ok">đã duyệt</span> → <a href="nguyen-tac.html#d-soc-014">D-SOC-014</a></p>
 <p>Tin bị thu hồi không biến mất im lặng. Ở đúng vị trí đó hiện một dòng hệ thống: người thu hồi + &quot;đã thu hồi một tin nhắn&quot;. Chính người dùng thì gọi là &quot;Bạn&quot;. Không nhắc lại nội dung tin.</p>
@@ -486,7 +480,7 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
 </details>
 <h5><a class="anchor" id="zalo-r-006"></a>R-006 Kiểm chứng D-SOC-001: nhãn nút ghi rõ phạm vi xóa</h5>
 <p><strong>Trạng thái:</strong> <span class="chip st-ok">đã duyệt</span> → dòng nguồn của <a href="nguyen-tac.html#d-soc-001">D-SOC-001</a></p>
-<p>Không phải luật mới. Thêm dẫn chứng cho D-SOC-001 (trước đó chỉ dựa vào thông lệ chung): không đổi nội dung luật, đổi dòng nguồn sang research này.</p>
+<p>Không phải nguyên tắc mới. Thêm dẫn chứng cho D-SOC-001 (trước đó chỉ dựa vào thông lệ chung): không đổi nội dung nguyên tắc, đổi dòng nguồn sang research này.</p>
 <details class="sub"><summary>Căn cứ</summary>
 <ul><li>Bằng chứng: Messenger đặt hai lựa chọn xóa riêng, nhãn theo mẫu &quot;động từ + cho + phạm vi&quot;. WhatsApp cùng mẫu và thêm số tin. Telegram ghi thẳng tên người kia vào nhãn phạm vi. Instagram (ảnh người dùng) dùng nhãn &quot;xóa + ở phía bạn&quot;.</li><li>Ảnh: <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-01-menu.png"><img src="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-01-menu.png" alt="instagram-delete-message-01-menu.png" loading="lazy"></a></li><li>Nguồn: Mobbin — Messenger, WhatsApp, Telegram; ảnh người dùng — Instagram</li><li>Độ chắc: vừa (1 app chính + 2 app phụ + 1 app ngoài danh sách)</li><li>Tầng: lĩnh vực (social), bổ sung D-SOC-001</li><li>Áp cho: cả vi + en</li></ul>
 </details>
@@ -502,10 +496,10 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
 <ul><li>Tính năng: <code>chat-management</code> → xóa tin nhắn, thu hồi tin nhắn</li><li>Nguồn: Mobbin (iOS), 2 ảnh người dùng (<code>research-images/lan-2-20261214/</code>, đã cắt bỏ tên, ảnh đại diện, nội dung tin nhắn). Chưa tìm trên web.</li><li>App tham chiếu chính: Messenger, LINE, WeChat. Phụ: Telegram, WhatsApp. Ngoài danh sách: Instagram (ảnh người dùng).</li><li>Màn đã xem:<ul><li>Messenger — chọn phạm vi xóa: <a href="https://mobbin.com/screens/50be983c-b6b5-4812-b4cf-fc62f2dd5cea" target="_blank" rel="noopener">link</a></li><li>LINE — xác nhận thu hồi, dòng hệ thống sau thu hồi: <a href="https://mobbin.com/screens/cad2b5d6-01d1-4f8d-83f8-5445f39d21b0" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/screens/748a0138-47eb-4542-9b0c-fdc1fb0d0010" target="_blank" rel="noopener">2</a></li><li>WeChat — xác nhận thu hồi, dòng hệ thống sau thu hồi: <a href="https://mobbin.com/screens/b7beda2d-17fd-42e0-b7d3-4ce801854660" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/screens/48abcff2-5416-4edb-9297-8f373cdcb9ac" target="_blank" rel="noopener">2</a></li><li>Telegram — chọn phạm vi xóa: <a href="https://mobbin.com/screens/16aecf36-84ad-482e-91d8-f82be420805a" target="_blank" rel="noopener">link</a></li><li>WhatsApp — menu tin nhắn, xóa nhiều tin: <a href="https://mobbin.com/screens/1fdae439-54a4-4f89-bbe1-3e758775514e" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/screens/11ae6c12-5e25-4090-bbcc-b476f73aa3de" target="_blank" rel="noopener">2</a></li><li>Instagram — menu tin nhắn, nút xóa khi chọn nhiều tin (chụp 14/12/2026): <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-01-menu.png"><img src="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-01-menu.png" alt="instagram-delete-message-01-menu.png" loading="lazy"></a>, <a class="imgref" data-lightbox href="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-02-confirm-sheet.png"><img src="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-02-confirm-sheet.png" alt="instagram-delete-message-02-confirm-sheet.png" loading="lazy"></a></li></ul></li></ul>
 <h5>Chưa tìm được</h5>
 <ul><li>KakaoTalk: chưa tìm (hết lượt Mobbin).</li><li>Thông báo khi hết thời hạn thu hồi; thu hồi tin đã được trả lời hoặc chuyển tiếp; thu hồi trong nhóm lớn. Cần ảnh chụp từ app thật.</li></ul>
-<h5>Ghi chú (chỉ một app làm, chưa thành luật)</h5>
-<ul><li>WhatsApp ghi số tin trong tiêu đề và nhãn nút khi xóa nhiều tin. Instagram ghi số tin trong ngoặc ở nút. Chưa có app tham chiếu chính nào làm.</li><li>Instagram báo ngay dưới nút xóa rằng tin vừa xóa vẫn được gửi kèm nếu trò chuyện bị báo cáo. Liên quan an toàn, đáng cân nhắc nếu Zalo cũng làm vậy.</li><li>Thuật ngữ en: LINE, Instagram dùng &quot;unsend&quot;; WeChat dùng nghĩa &quot;recall&quot;. Glossary Zalo đang ghi &quot;recall [?]&quot;.</li><li>WeChat, LINE: tiêu đề hỏi &quot;Thu hồi…?&quot;, nút chính lặp động từ. Khớp G-007, không cần luật mới.</li></ul>
+<h5>Ghi chú (chỉ một app làm, chưa thành nguyên tắc)</h5>
+<ul><li>WhatsApp ghi số tin trong tiêu đề và nhãn nút khi xóa nhiều tin. Instagram ghi số tin trong ngoặc ở nút. Chưa có app tham chiếu chính nào làm.</li><li>Instagram báo ngay dưới nút xóa rằng tin vừa xóa vẫn được gửi kèm nếu trò chuyện bị báo cáo. Liên quan an toàn, đáng cân nhắc nếu Zalo cũng làm vậy.</li><li>Thuật ngữ en: LINE, Instagram dùng &quot;unsend&quot;; WeChat dùng nghĩa &quot;recall&quot;. Glossary Zalo đang ghi &quot;recall [?]&quot;.</li><li>WeChat, LINE: tiêu đề hỏi &quot;Thu hồi…?&quot;, nút chính lặp động từ. Khớp G-007, không cần nguyên tắc mới.</li></ul>
 </details></div></details><details class="card lan" id="zalo-lan-1"><summary><span class="lan-n">Lần 1<small>14/12/2026</small></span><span class="lan-t"><b>Thêm bạn bè vào nhóm</b><span class="chips"><span class="chip">4 đề xuất</span><span class="chip st-ok">4 đã duyệt</span></span></span></summary><div class="md research"><blockquote><strong>Kết luận:</strong> Đề xuất 4 mục, đã duyệt cả 4. Hiện số thành viên cạnh tên nhóm; phân biệt &quot;mời&quot; (chờ đồng ý) với &quot;thêm&quot; (vào ngay); dòng hệ thống nói rõ ai thêm ai; thêm &quot;thành viên / member&quot; vào bảng thuật ngữ.</blockquote>
-<h4>Luật đề xuất</h4>
+<h4>Nguyên tắc đề xuất</h4>
 <h5><a class="anchor" id="zalo-r-001"></a>R-001 Hiện số thành viên cạnh tên nhóm</h5>
 <p><strong>Trạng thái:</strong> <span class="chip st-ok">đã duyệt</span> (kiểu dòng phụ &quot;N thành viên&quot;) → <a href="nguyen-tac.html#d-soc-012">D-SOC-012</a></p>
 <p>Ở đầu màn trò chuyện nhóm và màn thông tin nhóm, luôn hiện số thành viên, theo một dạng cố định.</p>
@@ -525,11 +519,11 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
 <p>Khi có người được thêm vào nhóm, trong trò chuyện hiện một dòng hệ thống: người thêm + hành động + người được thêm. Chính người dùng thì gọi là &quot;Bạn&quot;. Mọi thành viên đều thấy ai đưa ai vào nhóm.</p>
 <ul><li>Đúng: &quot;Bạn đã thêm Lan và Minh vào nhóm&quot; / &quot;You added Lan and Minh&quot;</li><li>Sai: &quot;Có thành viên mới&quot; / &quot;New member joined&quot; (không nói ai thêm, ai được thêm).</li></ul>
 <details class="sub"><summary>Căn cứ</summary>
-<ul><li>Bằng chứng: WeChat hiện dòng hệ thống giữa trò chuyện theo mẫu &quot;chủ thể ngôi thứ hai + động từ mời + danh sách tên + vào nhóm&quot;. WhatsApp hiện thông báo ngắn &quot;tên + đã mời&quot; khi thêm người vào cuộc gọi.</li><li>Nguồn: Mobbin — WeChat (Creating a group chat), WhatsApp (Adding a participant)</li><li>Độ chắc: thấp (1 app chính + 1 app phụ ở ngữ cảnh gọi). Vẫn đề xuất vì minh bạch, liên quan D-SOC-002 (nói rõ ai sẽ thấy).</li><li>Tầng: lĩnh vực (social) khi đề xuất; khi duyệt chuyển thành luật riêng Zalo.</li><li>Áp cho: cả vi + en (chưa kiểm chứng với tiếng Việt)</li></ul>
+<ul><li>Bằng chứng: WeChat hiện dòng hệ thống giữa trò chuyện theo mẫu &quot;chủ thể ngôi thứ hai + động từ mời + danh sách tên + vào nhóm&quot;. WhatsApp hiện thông báo ngắn &quot;tên + đã mời&quot; khi thêm người vào cuộc gọi.</li><li>Nguồn: Mobbin — WeChat (Creating a group chat), WhatsApp (Adding a participant)</li><li>Độ chắc: thấp (1 app chính + 1 app phụ ở ngữ cảnh gọi). Vẫn đề xuất vì minh bạch, liên quan D-SOC-002 (nói rõ ai sẽ thấy).</li><li>Tầng: lĩnh vực (social) khi đề xuất; khi duyệt chuyển thành nguyên tắc riêng Zalo.</li><li>Áp cho: cả vi + en (chưa kiểm chứng với tiếng Việt)</li></ul>
 </details>
-<h5><a class="anchor" id="zalo-r-004"></a>R-004 Thêm &quot;thành viên&quot; vào glossary (không phải luật)</h5>
+<h5><a class="anchor" id="zalo-r-004"></a>R-004 Thêm &quot;thành viên&quot; vào glossary (không phải nguyên tắc)</h5>
 <p><strong>Trạng thái:</strong> <span class="chip st-ok">đã duyệt</span> → <a href="san-pham.html#zalo">glossary.md</a></p>
-<p>Không phải luật. Thêm vào bảng thuật ngữ: người trong nhóm = <strong>thành viên / member</strong>, không dùng &quot;người tham gia&quot;, &quot;participant&quot;. Hành động: <strong>thêm thành viên / add members</strong>.</p>
+<p>Không phải nguyên tắc. Thêm vào bảng thuật ngữ: người trong nhóm = <strong>thành viên / member</strong>, không dùng &quot;người tham gia&quot;, &quot;participant&quot;. Hành động: <strong>thêm thành viên / add members</strong>.</p>
 <details class="sub"><summary>Căn cứ</summary>
 <ul><li>Bằng chứng: KakaoTalk, LINE, Telegram, WhatsApp đều đặt dòng hành động thêm người lên đầu danh sách người trong nhóm, nhãn theo mẫu &quot;động từ + danh từ chỉ người&quot;, 2 từ. Mỗi app dùng một danh từ cố định cho người trong nhóm.</li><li>Nguồn: Mobbin — KakaoTalk (Chat room options), LINE, Telegram (Group detail), WhatsApp</li><li>Độ chắc: cao</li></ul>
 </details>
@@ -538,17 +532,17 @@ details.sub h5 { font-size: 15px; border-top: 0; padding-top: 0; margin: 14px 14
 <ul><li>Tính năng: <code>groups</code> → thêm thành viên</li><li>Nguồn: Mobbin (iOS). Không có ảnh người dùng. Chưa tìm trên web.</li><li>App tham chiếu chính: Messenger, LINE, WeChat, KakaoTalk. Phụ: Telegram, WhatsApp.</li><li>Flow đã xem:<ul><li>Messenger — Creating a group, Adding a friend: <a href="https://mobbin.com/flows/a51b1aff-30b7-45fc-8557-f9ae7fd69a5a" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/flows/af4904a5-64e3-4d95-843c-23fc3087f831" target="_blank" rel="noopener">2</a></li><li>LINE — Starting a group chat: <a href="https://mobbin.com/flows/16abb07b-bca8-45d9-9bf8-16a26dccf453" target="_blank" rel="noopener">link</a></li><li>WeChat — Creating a group chat, Starting a group chat: <a href="https://mobbin.com/flows/95b4ee93-0435-4c4f-8af6-19c91220a96f" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/flows/5942de55-2400-4169-b1b2-026478c0c7cb" target="_blank" rel="noopener">2</a></li><li>KakaoTalk — Chat room options, Joining an Open Chat: <a href="https://mobbin.com/flows/0972b36e-11dd-404b-9be2-ebf95d3eed28" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/flows/d4b1081f-62bb-4f3f-b645-4c690ae366b3" target="_blank" rel="noopener">2</a></li><li>Telegram — Group detail, Adding a member (gọi nhóm): <a href="https://mobbin.com/flows/fdf247db-a130-4289-a9dd-201af454846c" target="_blank" rel="noopener">1</a>, <a href="https://mobbin.com/flows/4bbaddf3-5bf2-44bc-b2f6-f62a4979d359" target="_blank" rel="noopener">2</a></li><li>WhatsApp — Adding a participant (gọi nhóm): <a href="https://mobbin.com/flows/d3a74d04-e28c-4911-bf31-a4eecc89db8d" target="_blank" rel="noopener">1</a></li></ul></li></ul>
 <h5>Chưa tìm được</h5>
 <ul><li>Flow thêm người vào nhóm <em>chat</em> của WhatsApp (Mobbin chỉ có flow gọi nhóm); lỗi khi thêm (người dùng chặn mời, nhóm đầy); hộp xác nhận trước khi thêm. Cần ảnh chụp từ app thật.</li></ul>
-<h5>Ghi chú (chỉ một app làm, chưa thành luật)</h5>
+<h5>Ghi chú (chỉ một app làm, chưa thành nguyên tắc)</h5>
 <ul><li>WeChat ghi số người đã chọn trong nút hoàn tất ở màn chọn bạn bè. Messenger thì không. Chưa đủ mẫu.</li><li>Messenger ghi rõ &quot;(tùy chọn)&quot; trong ô đặt tên nhóm. LINE tự điền tên nhóm từ tên thành viên. Chưa đủ mẫu.</li><li>Telegram hiện danh sách tính năng của nhóm ngay sau khi tạo nhóm. Khác giọng tối giản của Zalo, không đề xuất.</li></ul>
-</details></div></details><button type="button" class="pill unpick" data-unpick>Thu gọn ↑</button></section></div>
-<section class="card do"><p class="eyebrow">Làm trong Claude Code</p><h3>Gõ vào ô chat của Claude Code</h3><div class="do-row"><p>Research thêm cho một tính năng</p><div class="cmd"><span>“Research luật cho Zalo: tính năng gửi ảnh”</span><button type="button" class="copy" data-copy="Research luật cho Zalo: tính năng gửi ảnh">Sao chép</button></div></div><div class="do-row"><p>Duyệt luật đang chờ</p><div class="cmd"><span>“Duyệt luật đề xuất của Zalo”</span><button type="button" class="copy" data-copy="Duyệt luật đề xuất của Zalo">Sao chép</button></div></div></section>
+</details></div></details></div></dialog></div>
+<section class="card do"><p class="eyebrow">Làm trong Claude Code</p><h3>Gõ vào ô chat của Claude Code</h3><div class="do-row"><p>Research thêm cho một tính năng</p><div class="cmd"><span>“Research nguyên tắc UXW cho Zalo: tính năng gửi ảnh”</span><button type="button" class="copy" data-copy="Research nguyên tắc UXW cho Zalo: tính năng gửi ảnh">Sao chép</button></div></div><div class="do-row"><p>Duyệt nguyên tắc đang chờ</p><div class="cmd"><span>“Duyệt nguyên tắc đề xuất của Zalo”</span><button type="button" class="copy" data-copy="Duyệt nguyên tắc đề xuất của Zalo">Sao chép</button></div></div></section>
 </main>
 <dialog class="lightbox" aria-label="Ảnh bằng chứng">
   <button type="button" class="lb-close" aria-label="Đóng">Đóng ✕</button>
   <img alt="">
   <p class="lb-cap"></p>
 </dialog>
-<footer>Cập nhật lần cuối 15/12/2026 15:43 · Muốn cập nhật trang: gõ “Cập nhật platform” trong Claude Code, rồi tải lại trang.</footer>
+<footer>Cập nhật lần cuối 15/12/2026 23:24 · Muốn cập nhật trang: gõ “Cập nhật platform” trong Claude Code, rồi tải lại trang.</footer>
 <script>
 // Tab dùng chung: <nav data-tabs="id"> điều khiển các .view nằm trong #id.
 var bars = {};
@@ -561,37 +555,46 @@ document.querySelectorAll('[data-tabs]').forEach(function (bar) {
     document.dispatchEvent(new Event('viewchange'));
   }
   bars[wrap.id] = show;
-  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
+  // Đổi tab trong popup: nội dung mới hiện từ đầu.
+  var sc = wrap.closest('.modal-body');
+  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); if (sc) sc.scrollTop = 0; }); });
 });
-// Thẻ chọn: bấm thẻ mở phần chi tiết của thẻ đó, bấm lại hoặc "Thu gọn" để đóng.
+// Thẻ chọn: bấm thẻ mở popup chi tiết của thẻ đó.
 var pickers = {};
 document.querySelectorAll('[data-picker]').forEach(function (pk) {
   var wrap = document.getElementById(pk.dataset.picker); if (!wrap) return;
   var cards = pk.querySelectorAll('[data-pick]');
-  function pick(id, scroll) {
-    cards.forEach(function (c) { var on = c.dataset.pick === id; c.classList.toggle('on', on); c.setAttribute('aria-expanded', on); });
-    Array.prototype.forEach.call(wrap.children, function (p) { p.hidden = p.id !== id; });
+  function pick(id) {
+    cards.forEach(function (c) { c.classList.toggle('on', c.dataset.pick === id); });
+    // Chỉ một popup mở một lúc, kể cả popup thuộc nhóm thẻ khác (link từ popup này sang popup kia).
+    document.querySelectorAll('dialog.pane[open]').forEach(function (p) { if (p.id !== id) p.close(); });
+    var t = id && document.getElementById(id); if (t && !t.open) t.showModal();
     document.dispatchEvent(new Event('viewchange'));
-    if (id && scroll) document.getElementById(id).scrollIntoView({ block: 'start' });
-    if (!id) pk.scrollIntoView({ block: 'start' });
   }
   pickers[wrap.id] = pick;
   cards.forEach(function (c) {
     c.addEventListener('click', function (e) {
       e.preventDefault();
-      var open = c.classList.contains('on');
-      pick(open ? null : c.dataset.pick, !open);
-      try { history.replaceState(null, '', open ? location.pathname : '#' + c.dataset.pick); } catch (err) {}
+      pick(c.dataset.pick);
+      try { history.replaceState(null, '', '#' + c.dataset.pick); } catch (err) {}
     });
   });
   wrap.querySelectorAll('[data-unpick]').forEach(function (b) { b.addEventListener('click', function () { pick(null); }); });
+  // Popup: đóng bằng nút, phím Esc hoặc bấm ra ngoài.
+  wrap.querySelectorAll('dialog').forEach(function (d) {
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('close', function () {
+      cards.forEach(function (c) { if (c.dataset.pick === d.id) { c.classList.remove('on'); c.focus(); } });
+      try { if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname); } catch (err) {}
+    });
+  });
 });
-// Mở đúng thẻ, đúng tab và đúng luật khi đi tới một #id đang bị ẩn.
+// Mở đúng thẻ, đúng tab và đúng nguyên tắc khi đi tới một #id đang bị ẩn.
 function reveal(el) {
   var s = el.closest('.view, .pane');
   while (s) {
     var w = s.parentElement;
-    if (s.hidden) { if (s.classList.contains('pane') && pickers[w.id]) pickers[w.id](s.id); else if (bars[w.id]) bars[w.id](s.dataset.view); }
+    if (s.hidden || (s.tagName === 'DIALOG' && !s.open)) { if (s.classList.contains('pane') && pickers[w.id]) pickers[w.id](s.id); else if (bars[w.id]) bars[w.id](s.dataset.view); }
     s = w.closest('.view, .pane');
   }
   if (el.tagName === 'DETAILS') el.open = true;
@@ -603,7 +606,7 @@ function goHash() {
   reveal(t); setTimeout(function () { t.scrollIntoView(); }, 0);
 }
 window.addEventListener('hashchange', goHash); window.addEventListener('load', goHash);
-// Tìm luật, không cần gõ dấu.
+// Tìm nguyên tắc, không cần gõ dấu.
 function fold(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase(); }
 document.querySelectorAll('[data-search]').forEach(function (inp) {
   var scope = document.getElementById(inp.dataset.search);
@@ -613,11 +616,11 @@ document.querySelectorAll('[data-search]').forEach(function (inp) {
     var q = fold(inp.value.trim()), hits = 0;
     scope.querySelectorAll('[data-q]').forEach(function (r) {
       var ok = !q || r._q.indexOf(q) >= 0; r.hidden = !ok;
-      if (ok && q && !r.closest('.view[hidden], .pane[hidden]')) hits++;
+      if (ok && q && !r.closest('.view[hidden]')) hits++;
     });
     scope.querySelectorAll('.grp, .file').forEach(function (g) { g.hidden = !!q && !g.querySelector('[data-q]:not([hidden])'); });
     var toc = scope.querySelector('.toc'); if (toc) toc.hidden = !!q;
-    n.textContent = q ? (hits ? hits + ' luật khớp' : 'Không có luật nào khớp') : '';
+    n.textContent = q ? (hits ? hits + ' nguyên tắc khớp' : 'Không có nguyên tắc nào khớp') : '';
   }
   inp.addEventListener('input', run);
   document.addEventListener('viewchange', run);

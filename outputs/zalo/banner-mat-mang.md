@@ -17,7 +17,7 @@ Ghi chú:
 - Banner phải được trình đọc màn hình đọc khi xuất hiện (live region, mức polite); không chỉ báo bằng màu/icon (G-001).
 - Đã ghi hành vi "mất mạng" vào `products/zalo/catalog.yaml` theo xác nhận của người dùng.
 
-## Luật đã áp dụng
+## Nguyên tắc đã áp dụng
 - [G-001](../../rules/general.md#g-001) [locked] Không truyền thông tin chỉ bằng màu/icon; banner có chữ, đọc được bằng trình đọc màn hình.
 - [G-005](../../rules/general.md#g-005) [locked] Nói đúng hành vi đã xác nhận: tin tự gửi khi có mạng trở lại.
 - [G-008](../../rules/general.md#g-008) Nói chuyện gì xảy ra + hướng xử lý, không đổ lỗi, không chấm than.

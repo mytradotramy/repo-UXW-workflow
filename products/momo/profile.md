@@ -1,7 +1,7 @@
 # MoMo — Profile
 
 - **Tên:** MoMo
-- **Mã luật:** `P-MOMO`
+- **Mã nguyên tắc:** `P-MOMO`
 - **Domain:** finance
 - **Loại:** ví điện tử: chuyển tiền, thanh toán, nạp tiền và dịch vụ tài chính trên điện thoại.
 

@@ -22,7 +22,7 @@ PAGES = [  # thứ tự = thứ tự làm việc: (file, số bước, tên)
     ("index.html", "", "Cách dùng"),
     ("san-pham.html", "1", "Sản phẩm"),
     ("research.html", "2", "Research"),
-    ("nguyen-tac.html", "3", "Luật"),
+    ("nguyen-tac.html", "3", "Nguyên tắc UXW"),
     ("ket-qua.html", "4", "Copy đã viết"),
 ]
 
@@ -254,7 +254,7 @@ def parse_rules(path, tier, scope):
     title = (re.search(r"^#\s+(.+)$", text, re.M) or [None, path.stem])[1]
     first = re.search(r"^##\s", text, re.M)
     intro = text[text.index("\n") + 1:first.start()] if first else ""
-    if "<a id=" in intro:  # file không có nhóm ##: intro dừng ở luật đầu tiên
+    if "<a id=" in intro:  # file không có nhóm ##: intro dừng ở nguyên tắc đầu tiên
         intro = intro[:intro.index("###")]
     rules, group = [], ""
     blocks = re.split(r"^(#{2,3}\s.*)$", text, flags=re.M)
@@ -293,7 +293,7 @@ def load_products():
         p = {
             "slug": d.name, "dir": d,
             "name": field(prof, "Tên") or d.name,
-            "prefix": field(prof, "Mã luật"),
+            "prefix": field(prof, "Mã nguyên tắc"),
             "domain": field(prof, "Domain"),
             "type": field(prof, "Loại"),
             "files": {f: read(d / f) if (d / f).exists() else "" for f in
@@ -326,7 +326,7 @@ def completeness(p, req):
     cat = p["catalog"]
     checks = {
         ("profile.md", "name"): filled(field(prof, "Tên")),
-        ("profile.md", "rule_prefix"): filled(field(prof, "Mã luật")),
+        ("profile.md", "rule_prefix"): filled(field(prof, "Mã nguyên tắc")),
         ("profile.md", "domain"): filled(field(prof, "Domain")),
         ("profile.md", "type"): filled(field(prof, "Loại")),
         ("profile.md", "persona"): filled(section(prof, "Persona")),
@@ -384,7 +384,7 @@ def parse_output(path, product):
 
     vi, en = fields(secs.get("vi")), fields(secs.get("en"))
     applied = []
-    for line in (secs.get("luật đã áp dụng") or "").split("\n"):
+    for line in (secs.get("nguyên tắc đã áp dụng") or "").split("\n"):
         ids = re.findall(r"\[(" + RID + r")\]", line)
         if ids:
             summary = re.sub(r"^.*\]\([^)]*\)\s*", "", line).strip()
@@ -419,9 +419,9 @@ COMP_VI = {"dialog": "Hộp thoại", "bottom-sheet": "Bottom sheet", "toast": "
 STATE_VI = {"default": "Bình thường", "empty": "Chưa có dữ liệu", "loading": "Đang tải", "success": "Thành công",
             "error": "Lỗi", "offline": "Mất mạng / mạng yếu", "confirm": "Cần xác nhận", "pending": "Đang xử lý"}
 LANG_VI = {"all": "Cả vi + en", "vi": "Chỉ bản vi", "en": "Chỉ bản en"}
-TIER = {"general": ("Chung", "t-general"), "domain": ("Lĩnh vực", "t-domain"), "product": ("Riêng sản phẩm", "t-product")}
+TIER = {"general": ("Chung", "t-general"), "domain": ("Domain", "t-domain"), "product": ("Sản phẩm", "t-product")}
 PNAME = {}       # slug sản phẩm -> tên hiển thị
-RULE_NAMES = {}  # G-003 -> tên luật
+RULE_NAMES = {}  # G-003 -> tên nguyên tắc
 OUT_NAMES = {}   # (sản phẩm, slug output) -> tên màn
 
 
@@ -458,7 +458,7 @@ def do_box(items):
 
 
 def research_counts(text):
-    """(số luật đề xuất, đã duyệt, còn chờ) đọc từ research.md."""
+    """(số nguyên tắc đề xuất, đã duyệt, còn chờ) đọc từ research.md."""
     proposals = len(re.findall(r'^#### <a id="r-\d+"', text, re.M))
     ok = wait = 0
     for line in text.split("\n"):
@@ -479,22 +479,13 @@ def tier_chip(r):
     if r["tier"] == "domain":
         label = f"{label}: {dom_vi(r['scope'])}"
     elif r["tier"] == "product":
-        label = f"Riêng {PNAME.get(r['scope'], r['scope'])}"
+        label = f"Của {PNAME.get(r['scope'], r['scope'])}"
     return f'<span class="chip {cls}">{esc(label)}</span>'
-
-
-def file_title(f):
-    if f["tier"] == "general":
-        return "Luật chung"
-    if f["tier"] == "domain":
-        return f"Lĩnh vực: {dom_vi(f['scope'])}"
-    return f"Luật riêng {PNAME.get(f['scope'], f['scope'])}"
 
 
 TIER_DESC = {
     "general": "Áp dụng cho mọi sản phẩm.",
-    "domain": "Áp dụng cho các sản phẩm cùng lĩnh vực. Thêm vào hoặc thay luật chung thường, không thay được luật 🔒.",
-    "product": "Chỉ áp dụng cho một sản phẩm, ưu tiên cao nhất. Chỉ gồm luật bạn đã duyệt.",
+    "domain": "Các nguyên tắc đặc thù theo lĩnh vực sản phẩm. Bổ sung hoặc thay nguyên tắc chung thường, không thay được nguyên tắc 🔒.",
 }
 
 
@@ -511,12 +502,10 @@ def rule_card(r, id_prefix="", overridden_by=None):
     rel = [f'<a class="chip rel" href="#{id_prefix}{o.lower()}">Thay cho {o}</a>' for o in r["overrides"]]
     rel += [f'<a class="chip rel soft" href="#{id_prefix}{e.lower()}">Bổ sung cho {e}</a>' for e in sorted(set(r["extends"]))]
     over = ""
-    cls = "rule"
     if overridden_by:
-        cls += " overridden"
         over = '<p class="over">Đã được thay bởi ' + ", ".join(f'<a href="#{id_prefix}{x.lower()}">{x}</a>' for x in overridden_by) + "</p>"
     q = f'{r["id"]} {r["name"]} {r["body"]}'
-    return (f'<details class="{cls}" id="{id_prefix}{r["anchor"]}" data-q="{esc(q)}">'
+    return (f'<details class="rule" id="{id_prefix}{r["anchor"]}" data-q="{esc(q)}">'
             f'<summary><span class="rid">{r["id"]}</span><span class="rname"><b>{esc(r["name"])}</b>'
             f'<span class="chips">{"".join(chips)}</span></span></summary>'
             f'<div class="rule-body">{over}{f"<div class=chips>{chr(10).join(rel)}</div>" if rel else ""}'
@@ -524,7 +513,7 @@ def rule_card(r, id_prefix="", overridden_by=None):
 
 
 def rule_groups(rules, render):
-    """Gom luật theo nhóm (## trong file), mỗi nhóm một khối để ô tìm kiếm ẩn được cả nhóm."""
+    """Gom nguyên tắc theo nhóm (## trong file), mỗi nhóm một khối để ô tìm kiếm ẩn được cả nhóm."""
     out, group, buf = [], None, []
 
     def flush():
@@ -541,17 +530,22 @@ def rule_groups(rules, render):
     return "".join(out)
 
 
-def picker(panes_id, items):
-    """Thẻ to cho từng lựa chọn; bấm thẻ mới mở phần chi tiết. items: (pane_id, nội dung thẻ, nội dung phần mở)."""
+def picker(panes_id, items, cta):
+    """Thẻ to cho từng lựa chọn; bấm thẻ mở popup (<dialog>) có nút đóng.
+    items: (pane_id, nội dung thẻ, nội dung popup, tiêu đề). Nội dung popup có thể là (phần ghim trên đầu, phần cuộn)."""
     cards = "".join(
-        f'<a class="card pick" href="#{pid}" data-pick="{pid}" aria-expanded="false" aria-controls="{pid}">{inner}'
-        f'<span class="pick-cta"><span class="c-open">Xem chi tiết ↓</span><span class="c-close">Thu gọn ↑</span></span></a>'
+        f'<a class="card pick" href="#{pid}" data-pick="{pid}" aria-haspopup="dialog" aria-controls="{pid}">{inner}'
+        f'<span class="pick-cta">{esc(cta)}</span></a>'
         for pid, inner, _, _ in items)
-    panes = "".join(
-        f'<section class="pane" id="{pid}" hidden><h2 class="pane-title">{esc(title)}</h2>{body}'
-        f'<button type="button" class="pill unpick" data-unpick>Thu gọn ↑</button></section>'
-        for pid, _, body, title in items)
-    return f'<div class="picker" data-picker="{panes_id}">{cards}</div><div class="panes" id="{panes_id}">{panes}</div>'
+    panes = []
+    for pid, _, body, title in items:
+        head, body = body if isinstance(body, tuple) else ("", body)
+        panes.append(
+            f'<dialog class="pane modal" id="{pid}" aria-labelledby="{pid}-t"><div class="modal-head">'
+            f'<h2 class="pane-title" id="{pid}-t">{esc(title)}</h2>'
+            f'<button type="button" class="lb-close" data-unpick aria-label="Đóng">Đóng ✕</button>{head}</div>'
+            f'<div class="modal-body">{body}</div></dialog>')
+    return f'<div class="picker" data-picker="{panes_id}">{cards}</div><div class="panes" id="{panes_id}">{"".join(panes)}</div>'
 
 
 def mini(pairs):
@@ -560,83 +554,79 @@ def mini(pairs):
 
 def search_bar(scope):
     return (f'<div class="toolbar"><input type="search" class="search" data-search="{scope}" '
-            f'placeholder="Tìm luật: nút, lỗi, xóa, G-003…" aria-label="Tìm luật"><span class="search-n" aria-live="polite"></span></div>')
+            f'placeholder="Tìm nguyên tắc: nút, lỗi, xóa, G-003…" aria-label="Tìm nguyên tắc"><span class="search-n" aria-live="polite"></span></div>')
 
 
 def page_rules(general, domains, products):
     n_lock = sum(1 for r in general["rules"] if r["locked"])
-    n_dom = sum(len(d["rules"]) for d in domains)
     lock_names = [r["name"] for r in general["rules"] if r["locked"]][:2]
-    out = [hero("Luật", "Ba tầng luật, một thứ tự ưu tiên",
-                "Luật là những điều Claude phải theo khi viết copy. Có ba tầng: chung cho mọi sản phẩm, theo lĩnh vực, "
-                "và riêng từng sản phẩm. Chọn một thẻ bên dưới để xem luật.", blob="a")]
+    out = [hero("Nguyên tắc UXW", "Xây dựng bộ nguyên tắc UXW cho sản phẩm",
+                "Quản lý nguyên tắc UXW theo 3 tầng: chung, theo domain và riêng cho sản phẩm. Agent sẽ dựa trên đó để viết microcopy.", blob="a")]
     ex_prod = PNAME.get("zalo") or (products[0]["name"] if products else "sản phẩm")
     out.append(f'''
 <section class="card layers">
   <div class="layer-stack">
-    <div class="layer l-product"><b>Riêng sản phẩm</b><span>{" · ".join(esc(p["name"]) for p in products)}</span><em>Ưu tiên cao nhất</em></div>
-    <div class="layer l-domain"><b>Theo lĩnh vực</b><span>{" · ".join(esc(dom_vi(d["scope"])) for d in domains)}</span></div>
-    <div class="layer l-general"><b>Chung</b><span>Mọi sản phẩm</span><em>Nền</em></div>
+    <div class="layer l-product"><b>Nguyên tắc UXW của sản phẩm</b><span>{" · ".join(esc(p["name"]) for p in products)}</span><em>Ưu tiên cao nhất</em></div>
+    <div class="layer l-domain"><b>Nguyên tắc UXW theo domain</b><span>{" · ".join(esc(dom_vi(d["scope"])) for d in domains)}</span></div>
+    <div class="layer l-general"><b>Nguyên tắc UXW chung</b><span>Mọi sản phẩm</span><em>Nền</em></div>
   </div>
   <div class="layer-notes">
     <p class="eyebrow">Đọc thế nào</p>
-    <p><b>Khi hai tầng nói khác nhau, tầng trên thắng.</b> Ví dụ minh họa: luật chung cho phép nút chỉ có động từ ("Xóa").
-    Nếu {esc(ex_prod)} có luật riêng "nút luôn kèm đối tượng" ("Xóa ảnh"), Claude sẽ theo luật riêng khi viết cho {esc(ex_prod)}.</p>
-    <p><b>🔒 {n_lock} luật không đổi được</b> luôn thắng, không tầng nào thay được. Ví dụ: {esc(", ".join(f"“{n}”" for n in lock_names))}.</p>
-    <p>Luật tầng trên luôn ghi rõ nó thay cho luật nào, nên không có mâu thuẫn ngầm.</p>
+    <p><b>Khi hai tầng nói khác nhau, tầng trên thắng.</b> Ví dụ minh họa: nguyên tắc chung cho phép nút chỉ có động từ ("Xóa").
+    Nếu {esc(ex_prod)} có nguyên tắc riêng "nút luôn kèm đối tượng" ("Xóa ảnh"), Agent sẽ theo nguyên tắc của {esc(ex_prod)}.</p>
+    <p><b>🔒 {n_lock} nguyên tắc không đổi được</b> luôn thắng, không tầng nào thay được. Ví dụ: {esc(", ".join(f"“{n}”" for n in lock_names))}.</p>
+    <p>Nguyên tắc tầng trên luôn ghi rõ nó thay cho nguyên tắc nào, nên không có mâu thuẫn ngầm.</p>
   </div>
 </section>''')
 
-    items = []
-    files = [general] + domains + [p["rules"] for p in products if p["rules"]]
-    body = [search_bar("rules-all"), '<div class="toc">' + "".join(
-        f'<a class="toc-item" href="#file-{esc(f["scope"])}">{tier_chip({"tier": f["tier"], "scope": f["scope"]})}'
-        f'<span>{esc(file_title(f))}</span><b>{len(f["rules"])} <small>luật</small></b></a>' for f in files) + "</div>"]
-    for f in files:
-        body.append(f'<div class="file" id="file-{esc(f["scope"])}"><p class="eyebrow">{TIER[f["tier"]][0]}</p>'
-                    f'<h2>{esc(file_title(f))}</h2><p class="intro">{esc(TIER_DESC[f["tier"]])}</p>')
-        if f["rules"]:
-            body.append(rule_groups(f["rules"], rule_card))
-        else:
-            name = PNAME.get(f["scope"], f["scope"])
-            body.append(f'<p class="muted">Chưa có luật riêng. Muốn thêm: gõ “Research luật cho {esc(name)}” rồi duyệt luật đề xuất, '
-                        f'hoặc gõ “Thêm luật cho {esc(name)}: …”.</p>')
-        body.append("</div>")
-    items.append(("rules-all",
-                  '<p class="eyebrow">Mọi sản phẩm</p><h3>Tất cả luật</h3>'
-                  '<p class="muted">Cả ba tầng, xếp theo file: chung, từng lĩnh vực, riêng từng sản phẩm.</p>'
-                  + mini([(len(general["rules"]), "luật chung"), (n_dom, "luật lĩnh vực"), (n_lock, "🔒 không đổi được")]),
-                  "".join(body), "Tất cả luật"))
-
-    for p in products:
-        dom = next((d for d in domains if d["scope"] == p["domain"]), None)
-        layers = [general["rules"], dom["rules"] if dom else [], p["rules"]["rules"] if p["rules"] else []]
-        allr = [r for layer in layers for r in layer]
-        over = {}
-        for r in allr:
+    # Mỗi nguyên tắc chỉ hiện một lần, ở tầng của nó. Nguyên tắc bị tầng trên thay thì ghi chú ngay tại nguyên tắc đó.
+    over = {}
+    for f in domains + [p["rules"] for p in products if p["rules"]]:
+        for r in f["rules"]:
             for o in r["overrides"]:
                 over.setdefault(o, []).append(r["id"])
-        pre = f'{p["slug"]}-'
-        locked = [r for r in allr if r["locked"]]
-        normal = [r for r in allr if not r["locked"]]
+    card_rules = lambda r: rule_card(r, overridden_by=over.get(r["id"]))
+    dom_users = lambda d: [p["name"] for p in products if p["domain"] == d["scope"]]
+
+    items = [("rules-general",
+              '<p class="eyebrow">Mọi sản phẩm</p><h3>Nguyên tắc UXW chung</h3>'
+              '<p class="muted">Các nguyên tắc nền tảng áp dụng cho mọi sản phẩm.</p>'
+              + mini([(len(general["rules"]), "nguyên tắc"), (n_lock, "🔒 không đổi được")]),
+              (search_bar("rules-general"), rule_groups(general["rules"], card_rules)), "Nguyên tắc UXW chung")]
+    for d in domains:
+        users = " · ".join(dom_users(d)) or "chưa có sản phẩm nào"
+        items.append((f'rules-dom-{d["scope"]}',
+                      f'<p class="eyebrow">Domain</p><h3>{esc(dom_vi(d["scope"]))}</h3>'
+                      f'<p class="muted">Dùng cho: {esc(users)}</p>' + mini([(len(d["rules"]), "nguyên tắc")]),
+                      (search_bar(f'rules-dom-{d["scope"]}'),
+                       f'<p class="intro">{esc(TIER_DESC["domain"])} Dùng cho: {esc(users)}.</p>' + rule_groups(d["rules"], card_rules)),
+                      f'Nguyên tắc UXW domain {dom_vi(d["scope"])}'))
+    out.append('<p class="eyebrow mt">Áp dụng cho nhiều sản phẩm</p><h2>Nguyên tắc UXW chung và theo domain</h2>')
+    out.append(picker("rule-panes", items, "Xem nguyên tắc →"))
+
+    items = []
+    for p in products:
+        dom = next((d for d in domains if d["scope"] == p["domain"]), None)
+        mine = p["rules"]["rules"] if p["rules"] else []
         pid = f'rules-{p["slug"]}'
-        card = (f'<p class="eyebrow">Lĩnh vực · {esc(dom_vi(p["domain"]))}</p><h3>{esc(p["name"])}</h3>'
-                f'<p class="muted">Các luật Claude theo khi viết cho {esc(p["name"])}: chung + lĩnh vực + riêng.</p>'
-                + mini([(len(allr), "luật đang dùng"), (len(layers[2]), "luật riêng"), (len(over), "luật bị thay")]))
-        pane = (search_bar(pid) +
-                f'<div class="stats small">'
-                f'<div class="stat"><b>{len(layers[0])}</b><span>chung</span></div>'
-                f'<div class="stat"><b>{len(layers[1])}</b><span>lĩnh vực {esc(dom_vi(p["domain"]))}</span></div>'
-                f'<div class="stat"><b>{len(layers[2])}</b><span>riêng {esc(p["name"])}</span></div>'
-                f'<div class="stat"><b>{len(over)}</b><span>luật đã bị thay</span></div></div>'
-                '<div class="grp"><h3 class="group">🔒 Không đổi được — luôn thắng</h3>' + "".join(rule_card(r, pre) for r in locked) + "</div>"
-                '<div class="grp"><h3 class="group">Luật thường — tầng sau thắng tầng trước: chung → lĩnh vực → sản phẩm</h3>'
-                + "".join(rule_card(r, pre, over.get(r["id"])) for r in normal) + "</div>")
-        items.append((pid, card, pane, f'Luật {p["name"]} đang dùng'))
-    out.append(picker("rule-panes", items))
+        base = [("rules-general", "Nguyên tắc UXW chung", len(general["rules"]), "general", "")]
+        if dom:
+            base.append((f'rules-dom-{dom["scope"]}', f'Nguyên tắc UXW domain {dom_vi(dom["scope"])}', len(dom["rules"]), "domain", dom["scope"]))
+        entry = (f'<p class="eyebrow">Ngoài nguyên tắc riêng, {esc(p["name"])} còn theo</p><div class="toc">'
+                 + "".join(f'<a class="toc-item" href="#{h}">{tier_chip({"tier": t, "scope": sc})}<span>{esc(lb)} →</span>'
+                           f'<b>{n} <small>nguyên tắc</small></b></a>' for h, lb, n, t, sc in base) + "</div>")
+        body = (rule_groups(mine, card_rules) if mine else
+                f'<p class="muted">Chưa có nguyên tắc riêng. Muốn thêm: gõ “Research nguyên tắc UXW cho {esc(p["name"])}” rồi duyệt nguyên tắc đề xuất, '
+                f'hoặc gõ “Thêm nguyên tắc cho {esc(p["name"])}: …”.</p>')
+        card = (f'<p class="eyebrow">Domain · {esc(dom_vi(p["domain"]))}</p><h3>{esc(p["name"])}</h3>'
+                f'<p class="muted">Các nguyên tắc riêng phản ánh đặc điểm và định hướng của {esc(p["name"])}. Ưu tiên cao nhất.</p>'
+                + mini([(len(mine), "nguyên tắc riêng"), (sum(len(r["overrides"]) for r in mine), "nguyên tắc được thay")]))
+        items.append((pid, card, (search_bar(pid) if mine else "", entry + body), f'Nguyên tắc UXW của {p["name"]}'))
+    out.append('<p class="eyebrow mt">Áp dụng cho một sản phẩm</p><h2>Nguyên tắc UXW của từng sản phẩm</h2>')
+    out.append(picker("rule-product-panes", items, "Xem nguyên tắc →"))
     ex = products[0]["name"] if products else "Zalo"
-    out.append(do_box([("Thêm luật riêng cho một sản phẩm", f"Thêm luật cho {ex}: nút tối đa 2 từ"),
-                       ("Hỏi vì sao có một luật", "Giải thích luật G-007 bằng ví dụ")]))
+    out.append(do_box([("Thêm nguyên tắc cho một sản phẩm", f"Thêm nguyên tắc cho {ex}: nút tối đa 2 từ"),
+                       ("Hỏi vì sao có một nguyên tắc", "Giải thích nguyên tắc G-007 bằng ví dụ")]))
     return "\n".join(out)
 
 
@@ -678,7 +668,7 @@ def copy_pane(fields):
 
 
 LOCK_ICON = ('<svg class="lk" role="img" aria-label="không đổi được" viewBox="0 0 16 16" width="12" height="12">'
-             '<title>Luật không đổi được, không tầng nào thay được</title>'
+             '<title>Nguyên tắc không đổi được, không tầng nào thay được</title>'
              '<rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/>'
              '<path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>')
 
@@ -694,8 +684,8 @@ def applied_list(o, collapsed=False):
         return ""
     ul = f'<ul class="applied">{"".join(items)}</ul>'
     if collapsed:
-        return f'<details class="applied-d"><summary>Luật đã theo ({len(items)})</summary>{ul}</details>'
-    return f'<p class="eyebrow mt">Luật đã theo ({len(items)})</p>{ul}'
+        return f'<details class="applied-d"><summary>Nguyên tắc đã theo ({len(items)})</summary>{ul}</details>'
+    return f'<p class="eyebrow mt">Nguyên tắc đã theo ({len(items)})</p>{ul}'
 
 
 def request_of(o, pname):
@@ -742,9 +732,8 @@ def page_results(outputs, products):
     for o in outputs:
         by_slug.setdefault(o["slug"], []).append(o)
     shared = {s: os_ for s, os_ in by_slug.items() if len({o["product"] for o in os_}) > 1}
-    out = [hero("Copy đã viết", "Cùng một màn, hai giọng khác nhau",
-                "Mỗi màn có bản tiếng Việt và tiếng Anh, câu đã gõ để tạo ra nó, và các luật Claude đã theo. "
-                "Chọn một thẻ bên dưới để xem.", blob="b")]
+    out = [hero("Copy đã viết", "Thư viện UX Writing đã được tạo",
+                "Xem lại các microcopy đã được Agent tạo để tham khảo và đánh giá chất lượng output.", blob="b")]
     items = []
     if shared:
         secs = []
@@ -756,7 +745,7 @@ def page_results(outputs, products):
                 f'<a class="more" href="#{o["product"]}-{o["slug"]}">Xem chi tiết →</a></div>' for o in os_)
             secs.append(f'<section class="card compare"><p class="eyebrow">So sánh · {esc(comp_vi(head["component"]))}</p>'
                         f'<h2>{esc(head["name"])}</h2><p class="muted">Cùng một yêu cầu, viết cho {len(os_)} sản phẩm. '
-                        f'Khác nhau vì mỗi sản phẩm có giọng văn và luật riêng.</p>'
+                        f'Khác nhau vì mỗi sản phẩm có giọng văn và nguyên tắc riêng.</p>'
                         f'<div class="cmp-grid">{cols}</div></section>')
         names = sorted({PNAME.get(o["product"], o["product"]) for os_ in shared.values() for o in os_})
         items.append(("out-compare",
@@ -767,17 +756,17 @@ def page_results(outputs, products):
                       "".join(secs), "So sánh: cùng màn, khác sản phẩm"))
     for p in products:
         mine = [o for o in outputs if o["product"] == p["slug"]]
-        card = (f'<p class="eyebrow">Lĩnh vực · {esc(dom_vi(p["domain"]))}</p><h3>{esc(p["name"])}</h3>'
+        card = (f'<p class="eyebrow">Domain · {esc(dom_vi(p["domain"]))}</p><h3>{esc(p["name"])}</h3>'
                 + mini([(len(mine), "màn đã viết")])
                 + ('<ul class="pick-list">' + "".join(f"<li>{esc(comp_vi(o['component']))} · {esc(o['name'])}</li>" for o in mine[:5])
                    + (f"<li>và {len(mine) - 5} màn khác</li>" if len(mine) > 5 else "") + "</ul>" if mine else '<p class="muted">Chưa có màn nào.</p>'))
         pane = "".join(output_card(o, p["name"]) for o in mine) or do_box([("Viết màn đầu tiên", f"Viết copy hộp thoại xác nhận xóa cho {p['name']}")])
         items.append((f"out-{p['slug']}", card, pane, f"Copy đã viết cho {p['name']}"))
-    out.append(picker("out-panes", items))
+    out.append(picker("out-panes", items, "Xem copy →"))
     names = [p["name"] for p in products] or ["Zalo"]
     out.append(do_box([("Viết một màn mới", f"Viết copy thông báo lỗi khi gửi tin nhắn thất bại cho {names[-1]}"),
                        ("Sửa một màn đã viết", f"Sửa copy hộp thoại xóa trò chuyện của {names[0]}: ngắn hơn"),
-                       ("Rà copy bạn đang có", f"Rà copy này theo luật của {names[0]}: …")]))
+                       ("Rà copy bạn đang có", f"Rà copy này theo nguyên tắc UXW của {names[0]}: …")]))
     return "\n".join(out)
 
 
@@ -825,24 +814,23 @@ def page_products(products, req, outputs):
         views = f"views-{p['slug']}"
         card = f'''
     <div class="pick-head"><div>
-      <p class="eyebrow">Lĩnh vực · {esc(dom_vi(p["domain"]))}</p>
+      <p class="eyebrow">Domain · {esc(dom_vi(p["domain"]))}</p>
       <h3>{esc(p["name"])}</h3>
       <p class="lead">{esc(cap(p["type"]))}</p></div>
-      <div class="meter sm" style="--p:{pct}"><div class="ring"><b>{pct}%</b><span>thông tin</span></div></div>
     </div>
     <dl class="facts">
       {f"<div><dt>Người dùng</dt><dd>{inline(persona)}</dd></div>" if persona else ""}
       {f"<div><dt>Giọng văn</dt><dd>{esc(' · '.join(vw))}</dd></div>" if vw else ""}
       <div><dt>Tình trạng</dt><dd>{status}</dd></div>
     </dl>
-    <div class="chips"><span class="chip">{n_out} màn đã viết</span><span class="chip">{n_rules} luật riêng</span>
+    <div class="chips"><span class="chip">{n_out} màn đã viết</span><span class="chip">{n_rules} nguyên tắc riêng</span>
       <span class="chip">{len(feats)} tính năng</span>{f'<span class="chip warn">{unsure} chỗ cần xác nhận</span>' if unsure else ""}</div>'''
-        pane = f'''
-  {f'<details class="card"><summary>{"Có thể bổ sung" if pct == 100 else "Còn thiếu"} ({len(miss)}) · {sum(1 for c in opt if c[3])}/{len(opt)} mục nên có đã điền</summary><ul class="miss">{miss_html}</ul></details>' if miss else ""}
-  <nav class="ptabs" data-tabs="{views}">
+        tabs = f'''<nav class="ptabs" data-tabs="{views}">
     <button class="pill on" data-view="profile">Hồ sơ</button><button class="pill" data-view="voice">Giọng văn</button>
     <button class="pill" data-view="glossary">Thuật ngữ</button><button class="pill" data-view="catalog">Màn hình</button>
-  </nav>
+  </nav>'''
+        pane = f'''
+  {f'<details class="card"><summary>{"Có thể bổ sung" if pct == 100 else "Còn thiếu"} ({len(miss)}) · {sum(1 for c in opt if c[3])}/{len(opt)} mục nên có đã điền</summary><ul class="miss">{miss_html}</ul></details>' if miss else ""}
   <div class="views" id="{views}">
     <section class="view card md" data-view="profile">{md(strip_h1(f["profile.md"]), p["slug"])}</section>
     <section class="view card md" data-view="voice" hidden>{md(strip_h1(f["voice.md"]), p["slug"])}</section>
@@ -854,8 +842,8 @@ def page_products(products, req, outputs):
       <p class="eyebrow mt">Tình huống</p><div class="chips">{"".join(f'<span class="chip">{esc(STATE_VI.get(c, c))}</span>' for c in cat.get("states") or [])}</div>
     </section>
   </div>'''
-        items.append((p["slug"], card, pane, f'Hồ sơ {p["name"]}'))
-    out.append(picker("product-panes", items))
+        items.append((p["slug"], card, (tabs, pane), f'Hồ sơ {p["name"]}'))
+    out.append(picker("product-panes", items, "Xem hồ sơ →"))
     ex = products[0]["name"] if products else "Zalo"
     out.append(do_box([("Bổ sung hoặc sửa hồ sơ", f"Bổ sung thông tin cho {ex}: thêm tính năng thanh toán"),
                        ("Đổi giọng văn", f"Đổi cách xưng hô của {ex}: gọi người dùng là \"bạn\""),
@@ -869,9 +857,8 @@ def lan_label(folder):
 
 
 def page_research(products):
-    out = [hero("Research", "Luật mới, có dẫn chứng từ app khác",
-                "Claude xem các app tương tự, đề xuất luật kèm ảnh làm bằng chứng. Bạn duyệt từng luật. "
-                "Chỉ luật đã duyệt mới được dùng khi viết copy. Việc này không bắt buộc.", blob="d")]
+    out = [hero("Research", "Research UXW từ những sản phẩm tương tự",
+                "Nhập yêu cầu hoặc đính kèm ảnh màn hình. Agent sẽ phân tích các sản phẩm tương tự và đề xuất nguyên tắc UXW để bạn duyệt.", blob="d")]
     items = []
     for p in products:
         text = p["files"]["research.md"]
@@ -907,7 +894,7 @@ def page_research(products):
             n_r = len(re.findall(r'^#### <a id="r-\d+"', body, re.M))
             n_ok = len(re.findall(r"^\*\*Trạng thái:\*\*\s*(đã duyệt|sửa)", body, re.M))
             n_wait = len(re.findall(r"^\*\*Trạng thái:\*\*\s*đề xuất", body, re.M))
-            # ảnh của lần này nằm ngay sau phần luật, trước "Chi tiết lần research"
+            # ảnh của lần này nằm ngay sau phần nguyên tắc, trước "Chi tiết lần research"
             g = gal.get(n, [])
             gallery = ('<div class="gal"><p class="eyebrow">Ảnh bằng chứng của lần này</p><div class="gal-row">' + "".join(
                 f'<a data-lightbox href="{esc(rel(im))}"><img src="{esc(rel(im))}" alt="{esc(im.stem)}" loading="lazy"></a>' for im in g)
@@ -930,21 +917,21 @@ def page_research(products):
         if not proposals:
             summary = "Chưa research lần nào."
         elif pending:
-            summary = f"Còn {pending} luật chờ bạn duyệt."
+            summary = f"Còn {pending} nguyên tắc chờ bạn duyệt."
         else:
-            summary = "Đã duyệt xong, không còn luật nào chờ."
-        card = (f'<p class="eyebrow">Lĩnh vực · {esc(dom_vi(p["domain"]))}</p><h3>{esc(p["name"])}</h3><p class="lead">{summary}</p>'
+            summary = "Đã duyệt xong, không còn nguyên tắc nào chờ."
+        card = (f'<p class="eyebrow">Domain · {esc(dom_vi(p["domain"]))}</p><h3>{esc(p["name"])}</h3><p class="lead">{summary}</p>'
                 + mini([(proposals, "đề xuất"), (approved, "đã duyệt"), (pending, "chờ duyệt"), (len(imgs), "ảnh")])
                 + ('<ul class="pick-list">' + "".join(f"<li>{esc(t)}</li>" for t in topics[:4]) + "</ul>" if topics else ""))
         if lans:
             pane = '<p class="muted">Mỗi lần research một khối, mới nhất ở trên. Bấm vào để mở hoặc thu gọn.</p>' + "".join(lans)
         else:
-            pane = do_box([("Bắt đầu research", f"Research luật cho {p['name']}")])
+            pane = do_box([("Bắt đầu research", f"Research nguyên tắc UXW cho {p['name']}")])
         items.append((p["slug"], card, pane, f'Research {p["name"]}'))
-    out.append(picker("research-panes", items))
+    out.append(picker("research-panes", items, "Xem research →"))
     ex = products[-1]["name"] if products else "Zalo"
-    out.append(do_box([("Research thêm cho một tính năng", f"Research luật cho {ex}: tính năng gửi ảnh"),
-                       ("Duyệt luật đang chờ", f"Duyệt luật đề xuất của {ex}")]))
+    out.append(do_box([("Research thêm cho một tính năng", f"Research nguyên tắc UXW cho {ex}: tính năng gửi ảnh"),
+                       ("Duyệt nguyên tắc đang chờ", f"Duyệt nguyên tắc đề xuất của {ex}")]))
     return "\n".join(out)
 
 
@@ -958,20 +945,20 @@ def eval_totals(ev):
 
 
 def page_home(general, domains, products, outputs, ev):
-    n_dom = sum(len(d["rules"]) for d in domains)
     n_prod = sum(len(p["rules"]["rules"]) for p in products if p["rules"])
+    n_dom = sum(len(d["rules"]) for d in domains)
     n_lock = sum(1 for r in general["rules"] if r["locked"])
     pending = sum(research_counts(p["files"]["research.md"])[2] for p in products)
     ex = PNAME.get("zalo") or (products[0]["name"] if products else "Zalo")
     steps = [
         ("1", "Tạo hồ sơ sản phẩm", f"Setup sản phẩm mới: {ex}",
          f"Claude hỏi bạn về người dùng, giọng văn, thuật ngữ, các màn hình. Thay {ex} bằng tên sản phẩm của bạn.", "san-pham.html", "Xem hồ sơ mẫu"),
-        ("2", "Research luật", f"Research luật cho {ex}",
-         "Không bắt buộc. Claude xem app tương tự, đề xuất luật kèm ảnh, bạn duyệt từng luật.", "research.html", "Xem research mẫu"),
+        ("2", "Research nguyên tắc UXW", f"Research nguyên tắc UXW cho {ex}",
+         "Không bắt buộc. Agent xem app tương tự, đề xuất nguyên tắc kèm ảnh, bạn duyệt từng nguyên tắc.", "research.html", "Xem research mẫu"),
         ("3", "Viết copy", f"Viết copy hộp thoại xác nhận xóa trò chuyện cho {ex}",
-         "Nhận bản tiếng Việt và tiếng Anh, kèm các luật đã theo. Copy được lưu lại.", "ket-qua.html", "Xem copy đã viết"),
+         "Nhận bản tiếng Việt và tiếng Anh, kèm các nguyên tắc đã theo. Copy được lưu lại.", "ket-qua.html", "Xem copy đã viết"),
         ("4", "Cập nhật trang này", "Cập nhật platform",
-         "Sau khi thêm sản phẩm, duyệt luật hoặc viết màn mới, gõ câu này rồi tải lại trang.", None, None),
+         "Sau khi thêm sản phẩm, duyệt nguyên tắc hoặc viết màn mới, gõ câu này rồi tải lại trang.", None, None),
     ]
     step_html = "".join(
         f'<div class="card step"><span class="num">{n}</span><h3>{t}</h3>{cmd(c)}<p class="muted">{esc(d)}</p>'
@@ -986,24 +973,23 @@ def page_home(general, domains, products, outputs, ev):
         ev_html = (f'<section class="card eval"><p class="eyebrow">Kiểm tra chất lượng</p>'
                    f'<h3>{ok}/{tot} điểm kiểm tra đạt</h3>'
                    f'<p class="muted">Trên {ev["cases"]} màn mẫu, lần kiểm tra thứ {ev["last"]} ({esc(ev["date"])}). '
-                   f'Mỗi khi sửa luật, Claude viết lại các màn mẫu này để chắc luật mới không làm copy tệ đi.</p>'
+                   f'Mỗi khi sửa nguyên tắc, Agent viết lại các màn mẫu này để chắc nguyên tắc mới không làm copy tệ đi.</p>'
                    f'<details><summary>Chi tiết lần gần nhất</summary><p>{esc(ev["label"])}</p><ul>{rows}</ul></details></section>')
     return f'''
 <section class="hero home">
   <div class="blobs"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
   <p class="eyebrow">UX Writing Platform</p>
-  <h1>Dặn một lần.<br>Viết bao nhiêu màn cũng đúng giọng.</h1>
-  <p class="lead">Bộ hướng dẫn để Claude Code viết copy giao diện đúng giọng của từng sản phẩm, có cả tiếng Việt và tiếng Anh.
-  Trang này để xem lại. Mọi việc đều làm bằng cách chat trong Claude Code.</p>
+  <h1>Viết UXW nhất quán, dựa trên research và nguyên tắc rõ ràng</h1>
+  <p class="lead">Research UXW từ các sản phẩm tương tự, xây dựng nguyên tắc UXW và để Agent áp dụng chúng khi viết microcopy cho sản phẩm.</p>
   <div class="cta"><a class="pill dark" href="#bat-dau">Cách bắt đầu</a><a class="pill" href="ket-qua.html">Xem copy đã viết</a></div>
 </section>
 <section class="stats">
   <div class="stat"><b>{len(products)}</b><span>sản phẩm</span></div>
   <div class="stat"><b>{len(outputs)}</b><span>màn đã viết</span></div>
-  <div class="stat"><b>{len(general["rules"])}</b><span>luật chung, {n_lock} luật 🔒 không đổi được</span></div>
-  <div class="stat"><b>{n_dom}</b><span>luật theo lĩnh vực</span></div>
-  <div class="stat"><b>{n_prod}</b><span>luật riêng sản phẩm</span></div>
-  <div class="stat"><b>{pending}</b><span>luật đề xuất chờ duyệt</span></div>
+  <div class="stat"><b>{len(general["rules"])}</b><span>nguyên tắc UXW chung, {n_lock} nguyên tắc 🔒 không đổi được</span></div>
+  <div class="stat"><b>{n_dom}</b><span>nguyên tắc UXW theo domain</span></div>
+  <div class="stat"><b>{n_prod}</b><span>nguyên tắc UXW của sản phẩm</span></div>
+  <div class="stat"><b>{pending}</b><span>nguyên tắc đề xuất chờ duyệt</span></div>
 </section>
 <section id="bat-dau">
   <p class="eyebrow center">Cách dùng</p>
@@ -1026,10 +1012,10 @@ def page_home(general, domains, products, outputs, ev):
   <ol class="flow-list">
     <li><b>Hiểu yêu cầu</b><span>màn nào, sản phẩm nào</span></li>
     <li><b>Kiểm tra hồ sơ</b><span>thiếu thông tin bắt buộc thì hỏi bạn trước</span></li>
-    <li><b>Đọc luật chung</b><span>luôn đọc</span></li>
-    <li><b>Đọc luật lĩnh vực</b><span>nếu sản phẩm thuộc lĩnh vực đã có luật</span></li>
-    <li><b>Đọc hồ sơ sản phẩm</b><span>giọng văn, thuật ngữ, luật riêng. Không đọc luật research chưa duyệt</span></li>
-    <li><b>Viết và lưu</b><span>bản vi + en, tự kiểm, ghi lại luật đã theo</span></li>
+    <li><b>Đọc nguyên tắc UXW chung</b><span>luôn đọc</span></li>
+    <li><b>Đọc nguyên tắc UXW theo domain</b><span>nếu domain của sản phẩm đã có nguyên tắc</span></li>
+    <li><b>Đọc hồ sơ sản phẩm</b><span>giọng văn, thuật ngữ, nguyên tắc riêng. Không đọc nguyên tắc research chưa duyệt</span></li>
+    <li><b>Viết và lưu</b><span>bản vi + en, tự kiểm, ghi lại nguyên tắc đã theo</span></li>
   </ol>
 </section>
 {ev_html}'''
@@ -1079,7 +1065,7 @@ def main():
                 .replace("{{content}}", content).replace("{{built}}", built).replace("{{logo}}", logo_url))
         (DIST / fname).write_text(page, encoding="utf-8")
     print(f"Đã build {len(pages)} trang vào {DIST.relative_to(ROOT)}/ — mở platform/dist/index.html")
-    print(f"  {len(products)} sản phẩm, {len(general['rules'])} luật chung, {sum(len(d['rules']) for d in domains)} luật domain, {len(outputs)} màn đã viết")
+    print(f"  {len(products)} sản phẩm, {len(general['rules'])} nguyên tắc chung, {sum(len(d['rules']) for d in domains)} nguyên tắc domain, {len(outputs)} màn đã viết")
 
 
 if __name__ == "__main__":

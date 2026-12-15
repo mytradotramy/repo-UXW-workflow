@@ -1,10 +1,10 @@
-# Luật domain: finance
+# Nguyên tắc UXW theo domain: finance
 
-Áp dụng cho sản phẩm có `domain: finance` trong `profile.md` (ví điện tử, ngân hàng số, thanh toán, cho vay, đầu tư). ID dạng `D-FIN-xxx`. Ghi đè được luật chung thường, không ghi đè luật `[locked]`.
+Áp dụng cho sản phẩm có `domain: finance` trong `profile.md` (ví điện tử, ngân hàng số, thanh toán, cho vay, đầu tư). ID dạng `D-FIN-xxx`. Ghi đè được nguyên tắc chung thường, không ghi đè nguyên tắc `[locked]`.
 
 Điểm chung của domain: copy luôn liên quan tới **tiền và sự chắc chắn**. Người dùng cần biết chính xác bao nhiêu tiền, đi đâu, đã xong chưa, và lấy lại được không. Một chữ mơ hồ có thể thành tiền mất hoặc chuyển nhầm.
 
-Nguồn: thông lệ phổ biến của MoMo, ZaloPay, Alipay, GCash, Venmo, PayPal và các app ngân hàng số, chưa research có dẫn chứng từng luật.
+Nguồn: thông lệ phổ biến của MoMo, ZaloPay, Alipay, GCash, Venmo, PayPal và các app ngân hàng số, chưa research có dẫn chứng từng nguyên tắc.
 
 ---
 

@@ -1,7 +1,7 @@
 # {Tên} — Profile
 
 - **Tên:** {Tên}
-- **Mã luật:** `P-{MÃ}`
+- **Mã nguyên tắc:** `P-{MÃ}`
 - **Domain:** {domain}
 - **Loại:** {một câu}
 

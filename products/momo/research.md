@@ -1,4 +1,4 @@
-# MoMo — Research (luật đề xuất, chưa duyệt)
+# MoMo — Research (nguyên tắc đề xuất, chưa duyệt)
 
 Không đọc file này khi viết copy.
 

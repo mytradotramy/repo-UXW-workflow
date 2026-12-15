@@ -38,18 +38,18 @@ Người dùng đưa link, tài liệu, ảnh → đọc trước, điền nhữ
 
 Domain đã có `rules/domains/{domain}.md` → bỏ qua bước này.
 
-Domain mới → **soạn nháp bộ luật domain** từ thông lệ chung của thị trường, cho người dùng duyệt rồi mới ghi file. Mẫu tham khảo: `rules/domains/social.md`.
+Domain mới → **soạn nháp bộ nguyên tắc domain** từ thông lệ chung của thị trường, cho người dùng duyệt rồi mới ghi file. Mẫu tham khảo: `rules/domains/social.md`.
 
 1. **Xác định điểm chung của domain:** một câu nói copy trong domain này xoay quanh rủi ro gì (ví dụ social: ảnh hưởng tới người khác; tài chính: tiền và sự chắc chắn; doanh nghiệp: quyền hạn và dữ liệu tổ chức).
-2. **Soạn 8–12 luật**, chia 3–5 nhóm theo các vấn đề app trong domain nào cũng gặp. Dựa vào thông lệ của các sản phẩm dẫn đầu domain (kể cả competitor trong `profile.md`) và guideline công khai.
-   - Chỉ luật **riêng của domain**: không lặp `rules/general.md`. Liên quan luật chung thì ghi "Mở rộng G-xxx, không ghi đè".
-   - Không đưa luật chỉ đúng cho sản phẩm đang onboard: luật đó thuộc `products/{x}/rules.md`.
-   - Mỗi luật đủ định dạng: ID `D-{DOMAIN}-xxx`, anchor, `lang`, mô tả, ví dụ đúng/sai vi + en tự viết.
-3. **Cho duyệt:** hiện danh sách theo nhóm, mỗi luật một dòng (ID + tên + tóm tắt). Người dùng chọn duyệt tất cả, hoặc chỉ ra luật cần sửa / loại. Luật khó hình dung thì cho xem UI mẫu.
-4. **Ghi file** chỉ các luật đã duyệt, ID liên tục từ 001. Đầu file: phạm vi domain, câu điểm chung, và dòng nguồn: "thông lệ phổ biến của {các sản phẩm}, chưa research có dẫn chứng từng luật".
-5. Người dùng không muốn soạn luật lúc này → tạo file chỉ có tiêu đề và dòng "Chưa có.".
+2. **Soạn 8–12 nguyên tắc**, chia 3–5 nhóm theo các vấn đề app trong domain nào cũng gặp. Dựa vào thông lệ của các sản phẩm dẫn đầu domain (kể cả competitor trong `profile.md`) và guideline công khai.
+   - Chỉ nguyên tắc **riêng của domain**: không lặp `rules/general.md`. Liên quan nguyên tắc chung thì ghi "Mở rộng G-xxx, không ghi đè".
+   - Không đưa nguyên tắc chỉ đúng cho sản phẩm đang onboard: nguyên tắc đó thuộc `products/{x}/rules.md`.
+   - Mỗi nguyên tắc đủ định dạng: ID `D-{DOMAIN}-xxx`, anchor, `lang`, mô tả, ví dụ đúng/sai vi + en tự viết.
+3. **Cho duyệt:** hiện danh sách theo nhóm, mỗi nguyên tắc một dòng (ID + tên + tóm tắt). Người dùng chọn duyệt tất cả, hoặc chỉ ra nguyên tắc cần sửa / loại. Nguyên tắc khó hình dung thì cho xem UI mẫu.
+4. **Ghi file** chỉ các nguyên tắc đã duyệt, ID liên tục từ 001. Đầu file: phạm vi domain, câu điểm chung, và dòng nguồn: "thông lệ phổ biến của {các sản phẩm}, chưa research có dẫn chứng từng nguyên tắc".
+5. Người dùng không muốn soạn nguyên tắc lúc này → tạo file chỉ có tiêu đề và dòng "Chưa có.".
 
-Sau này `research-rules` kiểm chứng hoặc bổ sung luật domain bằng dẫn chứng thật.
+Sau này `research-rules` kiểm chứng hoặc bổ sung nguyên tắc domain bằng dẫn chứng thật.
 
 ## 6. Kết thúc
 
