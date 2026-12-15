@@ -488,7 +488,17 @@ def page_rules(general, domains, products):
     return "\n".join(out)
 
 
-def copy_mock(fields, lang, product_name):
+def copy_mock(vi, en, product_name):
+    """Một khung copy, chuyển qua lại bản vi / en bằng nút VI | EN."""
+    seg = ('<div class="seg" role="group" aria-label="Ngôn ngữ">'
+           '<button type="button" data-l="vi" aria-pressed="true">VI</button>'
+           '<button type="button" data-l="en" aria-pressed="false">EN</button></div>')
+    return (f'<div class="mock" data-lang="vi"><div class="mock-top"><span>{esc(product_name)}</span>{seg}</div>'
+            f'<div class="mock-pane" data-pane="vi" lang="vi">{copy_pane(vi)}</div>'
+            f'<div class="mock-pane" data-pane="en" lang="en" hidden>{copy_pane(en)}</div></div>')
+
+
+def copy_pane(fields):
     title = body = buttons = None
     rest = []
     for k, v in fields:
@@ -501,7 +511,7 @@ def copy_mock(fields, lang, product_name):
             buttons = v
         else:
             rest.append((k, v))
-    h = [f'<div class="mock"><div class="mock-top"><span>{esc(product_name)}</span><span class="lang-tag">{lang}</span></div>']
+    h = []
     if title:
         h.append(f'<p class="mock-title">{esc(title)}</p>')
     if body:
@@ -512,18 +522,23 @@ def copy_mock(fields, lang, product_name):
         bs = [b.strip() for b in re.split(r"\s*[|·]\s*", buttons) if b.strip()]
         h.append('<div class="mock-btns">' + "".join(
             f'<span class="btn {"primary" if i == 0 else ""}">{esc(b)}</span>' for i, b in enumerate(bs)) + "</div>")
-    h.append("</div>")
     return "".join(h)
+
+
+LOCK_ICON = ('<svg class="lk" role="img" aria-label="locked" viewBox="0 0 16 16" width="12" height="12">'
+             '<title>Luật locked, không tầng nào ghi đè được</title>'
+             '<rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/>'
+             '<path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>')
 
 
 def applied_chips(o, prefix=""):
     out = []
     for a in o["applied"]:
         for rid in a["ids"]:
-            lock = " locked" if a["locked"] else ""
-            out.append(f'<a class="chip rule-chip{lock}" href="nguyen-tac.html#{rid.lower()}" title="{esc(a["summary"])}">'
-                       f'{"🔒 " if a["locked"] else ""}{rid}</a>')
-    return '<div class="chips">' + "".join(out) + "</div>"
+            # Dạng chữ, không dạng viên thuốc, để không bị nhầm là nút bấm trong mock.
+            out.append(f'<a href="nguyen-tac.html#{rid.lower()}" title="{esc(a["summary"])}">{rid}</a>'
+                       + (LOCK_ICON if a["locked"] else ""))
+    return '<p class="applied">' + ", ".join(out) + "</p>"
 
 
 def output_card(o, pname):
@@ -533,7 +548,7 @@ def output_card(o, pname):
     return (f'<article class="card out" id="{o["product"]}-{o["slug"]}">'
             f'<header><p class="eyebrow">{esc(pname)} · {esc(o["component"])}</p><h3>{esc(o["name"])}</h3>'
             f'<p class="muted">{meta}</p></header>{intent}'
-            f'<div class="pair">{copy_mock(o["vi"], "vi", pname)}{copy_mock(o["en"], "en", pname)}</div>'
+            f'<div class="pair">{copy_mock(o["vi"], o["en"], pname)}</div>'
             f'<p class="eyebrow mt">Luật đã áp dụng</p>{applied_chips(o)}{notes}</article>')
 
 
@@ -555,7 +570,7 @@ def page_results(outputs, products):
         head = os_[0]
         cols = "".join(
             f'<div class="cmp-col"><p class="eyebrow">{esc(names.get(o["product"], o["product"]))}</p>'
-            f'{copy_mock(o["vi"], "vi", names.get(o["product"]))}{copy_mock(o["en"], "en", names.get(o["product"]))}'
+            f'{copy_mock(o["vi"], o["en"], names.get(o["product"]))}'
             f'<p class="eyebrow mt">Luật đã áp dụng</p>{applied_chips(o)}'
             f'<a class="more" href="#{o["product"]}-{o["slug"]}">Xem chi tiết →</a></div>' for o in os_)
         out.append(f'<section class="card compare" data-group="compare"><p class="eyebrow">So sánh · {esc(head["component"])}</p>'

@@ -165,10 +165,20 @@ td p { margin: 0 0 6px; }
 .out:target { box-shadow: 0 0 0 3px var(--blue-ink); }
 .intent { background: var(--bg); border-radius: 16px; padding: 12px 16px; font-size: 15px; color: var(--ink-2); }
 .intent span { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 2px; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.pair { margin-top: 18px; max-width: 640px; }
 .mock { background: var(--bg); border-radius: 22px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
-.mock-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); }
-.lang-tag { background: var(--card); padding: 2px 10px; border-radius: 999px; font-weight: 500; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; }
+.mock-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-3); }
+.mock-pane { display: flex; flex-direction: column; gap: 8px; }
+/* Nút chuyển VI | EN */
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.seg button { border: 0; background: transparent; font: 500 12px var(--font); letter-spacing: .08em; color: var(--ink-2); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.seg button:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 1px; }
+/* Luật đã áp dụng: chữ thường kèm gạch chân mảnh, không giống nút */
+.applied { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--ink-2); margin: 4px 0 0; line-height: 1.9; }
+.applied a { text-decoration: underline; text-decoration-color: #cfc6ba; text-underline-offset: 3px; }
+.applied a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.applied .lk { margin-left: 3px; vertical-align: -1px; color: var(--ink); }
 .mock-title { font-size: 20px; font-weight: 500; margin: 4px 0 0; letter-spacing: -.2px; }
 .mock-body { font-size: 15px; color: var(--ink-2); }
 .mock-body p { margin: 0 0 6px; }
@@ -323,7 +333,7 @@ footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 40px
   <div class="card"><h3>Ảnh tham chiếu</h3><div class="gal"><p class="eyebrow">lan-5-20261214</p><div class="gal-row"><a href="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-01-chat-info.png" target="_blank"><img src="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-01-chat-info.png" alt="messenger-nickname-01-chat-info.png" loading="lazy"><span>messenger-nickname-01-chat-info</span></a><a href="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-02-nickname-list.png" target="_blank"><img src="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-02-nickname-list.png" alt="messenger-nickname-02-nickname-list.png" loading="lazy"><span>messenger-nickname-02-nickname-list</span></a><a href="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-03-edit-dialog.png" target="_blank"><img src="../../products/zalo/research-images/lan-5-20261214/messenger-nickname-03-edit-dialog.png" alt="messenger-nickname-03-edit-dialog.png" loading="lazy"><span>messenger-nickname-03-edit-dialog</span></a></div></div><div class="gal"><p class="eyebrow">lan-4-20261214</p><div class="gal-row"><a href="../../products/zalo/research-images/lan-4-20261214/discord-search-01-entry.png" target="_blank"><img src="../../products/zalo/research-images/lan-4-20261214/discord-search-01-entry.png" alt="discord-search-01-entry.png" loading="lazy"><span>discord-search-01-entry</span></a><a href="../../products/zalo/research-images/lan-4-20261214/discord-search-02-results.png" target="_blank"><img src="../../products/zalo/research-images/lan-4-20261214/discord-search-02-results.png" alt="discord-search-02-results.png" loading="lazy"><span>discord-search-02-results</span></a><a href="../../products/zalo/research-images/lan-4-20261214/discord-search-03-open-result.png" target="_blank"><img src="../../products/zalo/research-images/lan-4-20261214/discord-search-03-open-result.png" alt="discord-search-03-open-result.png" loading="lazy"><span>discord-search-03-open-result</span></a></div></div><div class="gal"><p class="eyebrow">lan-3-20261214</p><div class="gal-row"><a href="../../products/zalo/research-images/lan-3-20261214/instagram-delete-message-01-menu.png" target="_blank"><img src="../../products/zalo/research-images/lan-3-20261214/instagram-delete-message-01-menu.png" alt="instagram-delete-message-01-menu.png" loading="lazy"><span>instagram-delete-message-01-menu</span></a><a href="../../products/zalo/research-images/lan-3-20261214/instagram-delete-message-02-confirm-sheet.png" target="_blank"><img src="../../products/zalo/research-images/lan-3-20261214/instagram-delete-message-02-confirm-sheet.png" alt="instagram-delete-message-02-confirm-sheet.png" loading="lazy"><span>instagram-delete-message-02-confirm-sheet</span></a></div></div><div class="gal"><p class="eyebrow">lan-2-20261214</p><div class="gal-row"><a href="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-01-menu.png" target="_blank"><img src="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-01-menu.png" alt="instagram-delete-message-01-menu.png" loading="lazy"><span>instagram-delete-message-01-menu</span></a><a href="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-02-confirm-sheet.png" target="_blank"><img src="../../products/zalo/research-images/lan-2-20261214/instagram-delete-message-02-confirm-sheet.png" alt="instagram-delete-message-02-confirm-sheet.png" loading="lazy"><span>instagram-delete-message-02-confirm-sheet</span></a></div></div></div>
 </section>
 </main>
-<footer>Sinh từ repo bằng <code>python3 platform/build.py</code> · 15/12/2026 13:19 · Chỉ để xem, mọi thao tác diễn ra trong Claude Code.</footer>
+<footer>Sinh từ repo bằng <code>python3 platform/build.py</code> · 15/12/2026 13:39 · Chỉ để xem, mọi thao tác diễn ra trong Claude Code.</footer>
 <script>
 // Tab "Ba tầng luật / Áp dụng cho X" ở trang Nguyên tắc.
 document.querySelectorAll('[data-tabs]').forEach(function (bar) {
@@ -343,9 +353,19 @@ document.querySelectorAll('[data-tabs]').forEach(function (bar) {
     var s = t.closest('section.view'); if (s && s.hidden) show(s.dataset.view);
   });
 });
+// Chuyển VI / EN cho từng khung copy.
+function setLang(mock, l) {
+  mock.dataset.lang = l;
+  mock.querySelectorAll('.mock-pane').forEach(function (p) { p.hidden = p.dataset.pane !== l; });
+  mock.querySelectorAll('.mock-top .seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.seg button'); if (!b) return;
+  setLang(b.closest('.mock'), b.dataset.l);
+});
 // Bộ lọc ở trang Kết quả.
 document.querySelectorAll('[data-filters]').forEach(function (bar) {
-  var btns = bar.querySelectorAll('[data-filter]');
+  var btns = bar.querySelectorAll('button[data-filter]');
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
       var f = b.dataset.filter;
