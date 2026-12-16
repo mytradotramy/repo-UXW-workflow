@@ -16,6 +16,7 @@ Một bộ giọng cho cả vi và en. Mâu thuẫn thì phần "Tính cách" th
 - Emoji trong giao diện.
 - Giọng ra lệnh cộc lốc hoặc đổ lỗi người dùng.
 - Thuật ngữ kỹ thuật (server, cache, token…).
+- Gắn Zalo với hình ảnh tiêu cực: chiếm bộ nhớ, làm nặng máy, chậm máy. Xem [P-ZALO-003](rules.md#p-zalo-003).
 
 ## Cách thể hiện theo ngôn ngữ
 

@@ -31,3 +31,4 @@ Mỗi khái niệm đúng một từ vi và một từ en. `[?]` = cần xác nh
 | Hành động lưu bản sao dữ liệu để khôi phục sau | sao lưu | back up | lưu dự phòng, backup (khi là động từ) |
 | Bản dữ liệu đã được sao lưu | bản sao lưu | backup | bản dự phòng, back-up |
 | Mã xác thực một lần | mã xác thực | verification code | OTP (trong câu), mã OTP |
+| Lưu ảnh, video ra album của điện thoại | lưu ảnh / lưu video | save photo / save video | tải về máy, download (khi nghĩa là lưu ra album) |

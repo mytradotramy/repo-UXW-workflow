@@ -15,3 +15,10 @@ Khi có người được thêm vào nhóm, trong trò chuyện hiện một dò
 - Đúng: "Bạn đã thêm Lan và Minh vào nhóm" / "You added Lan and Minh"
 - Sai: "Có thành viên mới" / "New member joined"
 Nguồn: [research.md R-003](research.md#r-003) (14/12/2026).
+
+### <a id="p-zalo-003"></a>P-ZALO-003 Không gắn Zalo với hình ảnh tiêu cực
+`lang: all`
+Không viết Zalo là chủ thể của điều tiêu cực với người dùng: chiếm bộ nhớ, làm nặng máy, chậm máy, tốn pin. Khi cần nói chi phí (dung lượng, dữ liệu), gắn con số với nội dung (video, file, bản sao lưu), không gắn với Zalo. Chi phí vẫn phải nói rõ trước khi người dùng làm (G-002, G-005); nguyên tắc này chỉ đổi cách nói, không cho giấu. Mở rộng `voice.md` ("Tuyệt đối không"), không ghi đè nguyên tắc chung.
+- Đúng: "Kích cỡ: 45 MB" / "Size: 45 MB" kèm nút xem video.
+- Sai: "Zalo sẽ chiếm thêm 45 MB trên máy." / "Zalo will take up 45 MB more on your device."
+Nguồn: người dùng duyệt khi viết [outputs/zalo/button-xem-video-nang.md](../../outputs/zalo/button-xem-video-nang.md) (16/12/2026).
