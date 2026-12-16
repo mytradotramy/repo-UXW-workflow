@@ -383,6 +383,15 @@ def parse_output(path, product):
         return [(k, v.strip()) for k, v in out]
 
     vi, en = fields(secs.get("vi")), fields(secs.get("en"))
+    # Màn nhiều trạng thái: "## Trạng thái X" chứa "### vi" / "### en"
+    states = []
+    for title, body in secs.items():
+        sub = re.split(r"^###\s+(vi|en)\s*$", body, flags=re.M)
+        if len(sub) > 1:
+            d = {sub[k]: sub[k + 1] for k in range(1, len(sub), 2)}
+            states.append((title, fields(d.get("vi")), fields(d.get("en"))))
+    if states and not (vi or en):
+        vi, en = states[0][1], states[0][2]
     applied = []
     for line in (secs.get("nguyên tắc đã áp dụng") or "").split("\n"):
         ids = re.findall(r"\[(" + RID + r")\]", line)
@@ -390,7 +399,7 @@ def parse_output(path, product):
             summary = re.sub(r"^.*\]\([^)]*\)\s*", "", line).strip()
             applied.append({"ids": ids, "locked": "[locked]" in line, "summary": summary.replace("[locked]", "").strip()})
     return {"slug": path.stem, "product": product, "component": comp.strip(), "name": name.strip() or comp,
-            "meta": meta, "vi": vi, "en": en, "notes": "\n".join(n for n in notes if n), "applied": applied}
+            "meta": meta, "vi": vi, "en": en, "states": states, "notes": "\n".join(n for n in notes if n), "applied": applied}
 
 
 def eval_summary():
@@ -725,8 +734,10 @@ def output_card(o, pname):
     return (f'<article class="card out" id="{o["product"]}-{o["slug"]}">'
             f'<header><p class="eyebrow">{esc(pname)} · {esc(meta)}</p><h3>{esc(o["name"])}</h3></header>'
             f'<p class="eyebrow mt">{req_label}</p>{cmd(req)}{intent}'
-            f'<div class="pair">{copy_mock(o["vi"], o["en"], pname)}</div>'
-            f'{applied_list(o)}{notes}</article>')
+            + ("".join(f'<p class="eyebrow mt">{esc(cap(t))}</p><div class="pair">{copy_mock(v, e, pname)}</div>'
+                       for t, v, e in o["states"]) if o["states"]
+               else f'<div class="pair">{copy_mock(o["vi"], o["en"], pname)}</div>')
+            + f'{applied_list(o)}{notes}</article>')
 
 
 def page_results(outputs, products):
