@@ -958,10 +958,6 @@ def eval_totals(ev):
 
 
 def page_home(general, domains, products, outputs, ev):
-    n_prod = sum(len(p["rules"]["rules"]) for p in products if p["rules"])
-    n_dom = sum(len(d["rules"]) for d in domains)
-    n_lock = sum(1 for r in general["rules"] if r["locked"])
-    pending = sum(research_counts(p["files"]["research.md"])[2] for p in products)
     ex = PNAME.get("zalo") or (products[0]["name"] if products else "Zalo")
     steps = [
         ("1", "Tạo hồ sơ sản phẩm", f"Setup sản phẩm mới: {ex}",
@@ -995,14 +991,6 @@ def page_home(general, domains, products, outputs, ev):
   <h1>Viết UXW nhất quán, dựa trên research và nguyên tắc rõ ràng</h1>
   <p class="lead">Research UXW từ các sản phẩm tương tự, xây dựng nguyên tắc UXW và để Agent áp dụng chúng khi viết microcopy cho sản phẩm.</p>
   <div class="cta"><a class="pill dark" href="#bat-dau">Cách bắt đầu</a><a class="pill" href="ket-qua.html">Xem copy đã viết</a></div>
-</section>
-<section class="stats">
-  <div class="stat"><b>{len(products)}</b><span>sản phẩm</span></div>
-  <div class="stat"><b>{len(outputs)}</b><span>màn đã viết</span></div>
-  <div class="stat"><b>{len(general["rules"])}</b><span>nguyên tắc UXW chung, {n_lock} nguyên tắc 🔒 không đổi được</span></div>
-  <div class="stat"><b>{n_dom}</b><span>nguyên tắc UXW theo domain</span></div>
-  <div class="stat"><b>{n_prod}</b><span>nguyên tắc UXW của sản phẩm</span></div>
-  <div class="stat"><b>{pending}</b><span>nguyên tắc đề xuất chờ duyệt</span></div>
 </section>
 <section id="bat-dau">
   <p class="eyebrow center">Cách dùng</p>
