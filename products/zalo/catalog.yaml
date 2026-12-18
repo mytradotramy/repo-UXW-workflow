@@ -18,13 +18,16 @@ features:
     screens:
       chat-detail: Màn cuộc trò chuyện
       media-viewer: Xem ảnh, video toàn màn hình
-    actions: [gửi tin nhắn, gửi ảnh, gửi file, trả lời, chuyển tiếp, xem video, hủy tải video, xóa video đã xem]
+      gallery: Gallery trong Zalo (chọn ảnh, video từ máy để gửi)
+    actions: [gửi tin nhắn, gửi ảnh, gửi file, trả lời, chuyển tiếp, xem video, hủy tải video, xóa video đã xem, lưu ảnh, lưu video]
     behavior:
       xem video nặng: không tự tải; trước khi bấm hiện "Kích cỡ: 45 MB" kèm icon Play; bấm Play thì video được lưu vào Zalo (không vào album ảnh của máy). Đang tải có vòng tiến độ, nhãn "Đang tải: 15/45 MB", bấm X ở giữa để hủy.
       dữ liệu di động: khi dùng dữ liệu di động có cảnh báo riêng (copy riêng, chưa viết).
       xóa video đã xem: xóa được để lấy lại dung lượng; xóa là mất hẳn, không xem lại được.
       mạng yếu: tin nhắn nằm chờ, Zalo tự gửi khi kết nối ổn định, người dùng không cần làm gì.
       mất mạng: tin nhắn nằm chờ, Zalo tự gửi khi có mạng trở lại, người dùng không cần làm gì.
+      lưu ảnh/video RAW: máy người nhận không mở được định dạng RAW. iOS không cho lưu (Zalo chặn nút Lưu, hiện toast); Android vẫn lưu được nhưng file lưu về báo lỗi, không hiển thị được.
+      gửi ảnh/video định dạng không hỗ trợ: chọn trong Gallery thì Zalo chặn, hiện toast; vẫn gửi được dưới dạng file.
   calls:
     name: Gọi điện
     screens:
